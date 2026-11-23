@@ -1,5 +1,8 @@
 # TenderCrawl Complete Integrated
 
+> **Company handoff:** the destination is the existing **PRIVATE** repository `Novalantis/TenderFilter`. This transfer is explicitly authorized by the requester; it is not a public release. Final handoff does not claim completed fresh-clone verification: that installation was stopped at the requester's instruction. No additional tests or installations were performed for the push.
+
+
 Company onboarding, GeM/GAIL tender collection, company-to-tender screening, and individual eligibility PDF reports in one local application. This repository is a **source-code handoff**, not a copy of an operator's installed environments or saved company data.
 
 The application and matching code are preserved from the integrated source at commit `92bfc43fe36b828c16d4d60ad675a527141f313c`. Packaging adds isolated Windows setup and portable launch configuration. It does not change extraction prompts, OCR implementation, matching/scoring/filtering algorithms, crawler behavior, or report rendering.
@@ -34,6 +37,8 @@ This loads `sentence-transformers/all-MiniLM-L6-v2`, the same model identifier u
 For a smaller installation, `--skip-semantic` omits only the libraries the existing matcher already treats as optional. Its existing fallback then applies; this is not equivalent to claiming semantic-model verification. Rerun setup without that option to install them later. Do not combine `--skip-semantic` and `--download-model`.
 
 All dependencies are installed through their package managers or documented public download endpoints. No machine-specific virtual environment, `node_modules`, browser binary, API key, document or model cache is copied from the original installation.
+
+The existing HTML also requests Inter/Source Serif interface fonts from Google Fonts; browser/system fallback fonts apply if that CDN is unavailable. The five PDF font files are bundled locally with their original notices and do not require that CDN.
 
 ## Private OpenAI configuration
 
@@ -153,4 +158,6 @@ Some preserved diagnostic/live-job scripts contact public portals or write their
 - The PDF fonts retain their SIL OFL notices under `frontend/src/reports/assets` and the public font notice. Runtime dependencies retain their separate upstream licenses; PyMuPDF has AGPL/commercial licensing terms that the project owners must review for their distribution/use.
 - A project-wide software license has **not** been invented or assigned. The team must confirm its authority to publicly release the combined code and choose any desired project license. Public visibility alone is not a new license grant.
 - Initial setup uses Node's official distribution, PyPI/npm, Microsoft Playwright browser downloads, and a pinned `tesseract-ocr/tessdata_fast` asset. Optional semantic-model loading contacts Hugging Face. No paid storage or Git LFS is needed for the source/resources in this handoff.
-- New public-repository creation/push is gated on explicit owner authorization after reviewing exclusions and publication risks.
+- Any future PUBLIC release remains gated on separate owner authorization. The current PRIVATE company-repository transfer is authorized.
+
+Legacy source helpers and launchers from the working project are retained for completeness. Use Setup-Windows.cmd and the prepared portable Start-Integrated.cmd for the documented workflow; older delivery launchers can reference obsolete local layouts.
