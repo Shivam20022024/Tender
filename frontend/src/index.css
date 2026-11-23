@@ -1,0 +1,178 @@
+@import "./styles/tokens.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  body {
+    @apply font-sans text-[14px] leading-[1.5] text-ink;
+    background: var(--dune-sand);
+    overflow-x: hidden;
+  }
+  ::selection {
+    background: var(--purple-pale);
+  }
+  input[type="number"]::-webkit-inner-spin-button {
+    opacity: 0.4;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-card border border-hairline bg-white shadow-card transition duration-200;
+  }
+  .card-hover:hover {
+    @apply -translate-y-0.5 shadow-lift;
+  }
+
+  .pill {
+    @apply inline-flex h-9 select-none items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-4 text-[13px] font-medium transition duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple/50 focus-visible:ring-offset-1 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .pill-primary {
+    @apply pill bg-ink text-white shadow-pill hover:bg-black;
+  }
+  .pill-secondary {
+    @apply pill border border-black/[0.08] bg-white text-ink shadow-[0_1px_2px_rgba(12,12,18,0.04)] hover:border-black/15 hover:bg-white;
+  }
+  .pill-sm {
+    @apply h-7 gap-1 px-2.5 text-[12px];
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-0.5 text-[12px] font-medium leading-5;
+  }
+
+  .field-input {
+    @apply w-full rounded-field border border-transparent bg-field px-3.5 py-2.5 text-[14px] text-ink transition duration-150 placeholder:text-muted/60 focus:border-purple/40 focus:bg-white focus:outline-none focus:ring-4 focus:ring-purple/15 disabled:opacity-60;
+  }
+  .field-label {
+    @apply mb-1.5 block text-[13px] font-medium text-ink;
+  }
+  .meta {
+    @apply text-[12px] text-muted;
+  }
+  .icon-square {
+    @apply inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-black/[0.08] bg-white text-ink/80;
+  }
+  .report-download {
+    @apply inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-black/10 bg-white text-ink transition hover:border-purple/40 hover:bg-purple-pale focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple/60 focus-visible:ring-offset-1 disabled:cursor-wait disabled:opacity-60;
+  }
+  .report-download-tooltip {
+    @apply pointer-events-none fixed z-[100] -translate-x-1/2 whitespace-nowrap rounded-md bg-ink px-2.5 py-1.5 text-[12px] text-white shadow-lg;
+  }
+  .assessment-table th, .assessment-table td {
+    @apply px-1.5;
+  }
+  .assessment-table .chip {
+    @apply max-w-full px-1.5;
+  }
+  .assessment-table .assessment-tender {
+    @apply min-w-0 py-0.5 leading-snug;
+  }
+  .assessment-table .assessment-tender p {
+    @apply truncate;
+  }
+  .serif-title {
+    @apply font-serif font-medium tracking-[-0.015em];
+  }
+
+  .glass-sidebar {
+    background: rgba(255, 255, 255, 0.55);
+    -webkit-backdrop-filter: blur(20px) saturate(140%);
+    backdrop-filter: blur(20px) saturate(140%);
+  }
+
+  /* Yellow hero with glossy light streaks and a curved glass ribbon. */
+  .hero-card {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background:
+      radial-gradient(110% 80% at 88% 6%, rgba(255, 251, 220, 0.95) 0%, rgba(255, 251, 220, 0) 55%),
+      radial-gradient(85% 70% at 6% 100%, rgba(246, 196, 64, 0.9) 0%, rgba(246, 196, 64, 0) 62%),
+      linear-gradient(135deg, #fff4bd 0%, var(--yellow) 46%, #f5c843 100%);
+  }
+  .hero-card::before {
+    content: "";
+    position: absolute;
+    inset: -30%;
+    z-index: -1;
+    background:
+      linear-gradient(118deg, transparent 37%, rgba(255, 255, 255, 0.6) 43%, transparent 49%),
+      linear-gradient(118deg, transparent 53%, rgba(255, 255, 255, 0.38) 57.5%, transparent 62%),
+      linear-gradient(118deg, transparent 65%, rgba(255, 255, 255, 0.26) 68%, transparent 72%);
+    filter: blur(6px);
+    transform: rotate(-6deg);
+  }
+  .hero-card::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: 115%;
+    aspect-ratio: 1;
+    right: -68%;
+    top: -48%;
+    border-radius: 50%;
+    border: 30px solid rgba(255, 255, 255, 0.3);
+    box-shadow:
+      inset 0 0 42px rgba(255, 255, 255, 0.5),
+      0 0 42px rgba(255, 255, 255, 0.35);
+    filter: blur(3px);
+  }
+
+  /* Pale blue-lavender glass for the matching assistant. */
+  .assistant-card {
+    background:
+      radial-gradient(90% 70% at 100% 0%, rgba(210, 224, 255, 0.95), rgba(210, 224, 255, 0) 60%),
+      radial-gradient(80% 60% at 0% 100%, rgba(233, 220, 255, 0.95), rgba(233, 220, 255, 0) 60%),
+      linear-gradient(160deg, #eef2ff 0%, #e9e8fb 55%, #f3ecfb 100%);
+  }
+  .glass-bubble {
+    background: rgba(255, 255, 255, 0.62);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
+
+  .striped-fill {
+    background-image: repeating-linear-gradient(90deg, var(--purple) 0 3px, transparent 3px 6px);
+  }
+  .striped-track {
+    background-image: repeating-linear-gradient(90deg, #e2e2e8 0 3px, transparent 3px 6px);
+  }
+
+  .skeleton {
+    @apply animate-pulse rounded-lg bg-black/[0.06];
+  }
+
+  /* Warm desert-sunset backdrop behind the app window. */
+  .backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    background-image:
+      radial-gradient(42% 26% at 66% 57%, rgba(255, 221, 150, 0.95), rgba(255, 221, 150, 0) 70%),
+      linear-gradient(
+        180deg,
+        #6c7184 0%,
+        #9b979c 16%,
+        #c7a383 34%,
+        var(--dune-amber) 50%,
+        #f2bf77 58%,
+        var(--dune-sand) 68%,
+        #b4977c 84%,
+        #8a7564 100%
+      );
+  }
+  .backdrop-photo {
+    position: absolute;
+    inset: 0;
+    background: url("/bg.jpg") center / cover no-repeat;
+  }
+}

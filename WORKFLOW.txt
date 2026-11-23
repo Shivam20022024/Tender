@@ -1,0 +1,407 @@
+TENDERCRAWL (TENDER INTELLIGENCE) - HOW IT WORKS AND WORKFLOW
+=============================================================
+
+Draft written from the project source files. No program file was changed.
+
+
+1. PURPOSE
+----------
+The program collects government tenders from the GeM portal
+(bidplus.gem.gov.in) for the keywords you choose, downloads the tender PDF
+documents, and compares every tender with your company profile. For each tender
+it gives a suitability score and a decision: SELECTED or REJECTED, with the
+reasons.
+
+It is a screening aid. It is not a legal eligibility decision. The official bid
+document must always be checked.
+
+There is no database. All data is stored as JSON files in the project folder.
+
+
+2. THE PARTS
+------------
+A. tender_scrapper.py      (tender crawler)
+   Opens GeM with headless Chromium (Playwright), searches each keyword with
+   GeM's own "Contains" search, reads the tender cards page by page and follows
+   the Next button.
+   Reads:  scheduler_config.json  (keywords, max_pages, max_results)
+   Writes: tender_results.json
+   Log:    dashboard_logs/crawler.log
+
+B. pdf_scrapper.py         (PDF scraper)
+   Takes the saved tenders (up to max_tenders_to_check), downloads each bid
+   document from its bid_url, checks it is a valid PDF and not too large
+   (max_pdf_size_mb), reads the page count and text, and saves the file.
+   Reads:  tender_results.json, scheduler_config.json
+   Writes: pdf_results.json, downloaded_pdfs/
+   Log:    dashboard_logs/pdf_scraper.log
+
+C. eligibility_matcher.py  (suitability and requirement checker)
+   Compares each tender (listing text plus PDF text) with company_profile.json.
+   Reads:  company_profile.json, tender_results.json, pdf_results.json,
+           downloaded_pdfs/
+   Writes: eligibility_results.json
+   Log:    dashboard_logs/eligibility_matcher.log
+
+D. scheduler.py            (optional automatic daily run)
+   A loop that checks scheduler_config.json every 20 seconds. At the set time,
+   if enabled, it runs the crawler once per day. If the crawl succeeds and
+   "run PDF scraper after crawl" is on, it then runs the PDF scraper.
+   Log: dashboard_logs/scheduler.log
+
+E. frontend/               (the website)
+   - React app (Vite, TypeScript, Tailwind): what you see in the browser.
+   - Node "bridge" (frontend/server/index.ts): a small local server. It reads
+     and writes the same JSON files, starts the three Python scripts, and
+     serves logs and PDFs. The React app talks only to the bridge (/api/...).
+
+F. dashboard.py            (older Streamlit dashboard)
+   Not used by the website. Kept as a fallback.
+
+
+3. DATA FILES
+-------------
+tender_results.json        tenders collected by the crawler
+pdf_results.json           audit of each PDF attempt (downloaded, skipped, error)
+downloaded_pdfs/           the saved tender PDFs
+company_profile.json       your company details (saved from the Profile page)
+eligibility_results.json   score, requirements and evidence for each tender
+scheduler_config.json      keywords, schedule, limits
+dashboard_logs/            one log file per script
+
+
+4. OVERALL FLOW
+---------------
+
+  Company Profile page --> company_profile.json ----------------------+
+  Schedule page -------> scheduler_config.json --+                    |
+                                                 v                    |
+  GeM portal --> tender_scrapper.py --> tender_results.json           |
+                                              |                       |
+                                              v                       |
+                  pdf_scrapper.py --> pdf_results.json + downloaded_pdfs/
+                                              |                       |
+                                              v                       v
+                                   eligibility_matcher.py --> eligibility_results.json
+                                              |
+                                              v
+                     Website: Decision (Selected / Rejected) + Diagnostic report
+
+The three scripts always run in this order, because each one needs the output of
+the one before it.
+
+
+5. HOW THE WEBSITE RUNS
+-----------------------
+Start:  cd frontend, then  npm run dev  (open http://localhost:5173)
+        or  npm run build  then  npm start  (open http://127.0.0.1:8787)
+
+The bridge listens only on 127.0.0.1. For safety:
+ - It can start only the three whitelisted scripts.
+ - It can read only the four log files and the PDFs in downloaded_pdfs/.
+ - Requests from other hosts or other websites are refused.
+ - A script is never started twice (it checks its own runs and any Python
+   process already running that script, such as the scheduler).
+Data is read fresh from the JSON files on every request. The pages refresh their
+status and logs every 10 seconds only while a job is running.
+
+
+6. PAGES AND WHAT EACH DOES
+---------------------------
+Overview
+  Summary numbers, latest tenders, pipeline status, top matches, and the main
+  button "Run crawler, PDFs + matching".
+
+Tender listings
+  Every tender in tender_results.json. Search, sort, filter by matched keyword,
+  open the GeM bid link or the saved PDF. Shows crawl details: when it ran, pages
+  visited, tenders per keyword and why each keyword search stopped.
+
+Company Profile
+  The form that creates company_profile.json: name, registration, entity type,
+  description, location and regions, years of experience, employees, sectors,
+  turnover, financial capacity, certifications, licences, tax registrations,
+  completed projects, staff, equipment, limitations, and extra fields for each
+  chosen business sector. Saving validates the form and writes the file.
+
+Eligibility matching
+  The results of the matcher (see section 8): score, Decision column
+  (Selected / Rejected), filters All / Selected / Rejected, a per-tender detail
+  panel, the Diagnostic report button, a "Run suitability matching" button, and a
+  JSON download.
+
+Schedule and keywords
+  Keywords, daily run time, on/off switch, "run PDF scraper after each scheduled
+  crawl", maximum listing pages, maximum tenders per crawl, maximum tenders to
+  check for PDFs. Saving writes scheduler_config.json. The scripts read this
+  file each time they start.
+
+Logs and tools
+  The "Run crawler, PDFs + matching" button and live log panels for the crawler,
+  PDF scraper, scheduler and matcher.
+
+
+7. THE MAIN BUTTON: "RUN CRAWLER, PDFs + MATCHING"
+---------------------------------------------------
+Pressing it calls the bridge, which does this:
+
+  1. Checks that the PDF scraper and the matcher are not already running.
+  2. Checks that a complete company profile is saved. If not, it stops and shows
+     "Save a complete Company Profile first."
+  3. Starts tender_scrapper.py.
+  4. When the crawler exits successfully, starts pdf_scrapper.py.
+  5. When the PDF scraper exits successfully, starts eligibility_matcher.py.
+  6. If any step fails, the next steps are skipped and a line saying so is added
+     to that step's log.
+
+While any step is running the button shows "Running...". The "Run suitability
+matching" button on the Eligibility page runs only step 5 (use it after editing
+the profile, without crawling again).
+
+
+8. WHAT EACH SCRIPT DOES INTERNALLY
+-----------------------------------
+
+8.1 Crawler (tender_scrapper.py)
+  1. Load keywords, max_pages and max_results from scheduler_config.json
+     (default keywords: solar, construction, electrical).
+  2. Open GeM in headless Chromium.
+  3. For each keyword: type it in the search box, press search, wait for GeM's
+     data response.
+  4. Read every tender card on the page: bid ID, item description, department,
+     quantity, start date, end date, bid link.
+  5. Click Next and repeat until a stop condition is met. The stop reason is
+     recorded per keyword:
+       maximum_results_reached, maximum_pages_reached,
+       next_button_missing_or_disabled, no_tender_cards_found,
+       page_did_not_change, pagination_http_<code>,
+       pagination_request_timeout, search_failed.
+  6. Remove duplicate bid IDs, keep the matched keywords for each tender, cut to
+     max_results, and save tender_results.json with details of every search.
+
+8.2 PDF scraper (pdf_scrapper.py)
+  1. Load tender_results.json; keep the first max_tenders_to_check tenders.
+  2. For each tender, request its bid_url (with delays between requests).
+  3. Skip it, with a recorded reason, if the response is not a PDF, is too large,
+     or is an invalid PDF. Otherwise save the PDF and record filename, size, pages.
+  4. Write pdf_results.json listing each tender's status
+     (downloaded, skipped_not_pdf, skipped_too_large, skipped_invalid_pdf, error).
+
+8.3 Matcher (eligibility_matcher.py)
+  1. Load the profile. Stop if the company name is missing or the profile has too
+     little capability text.
+  2. Load all tenders and the text of each downloaded PDF. Text comes from the PDF
+     directly, or by OCR (Tesseract) for scanned pages, up to 10 pages per PDF.
+  3. For each tender, build a suitability score (0-100) from:
+       - token overlap between profile terms and tender text   (weight 0.25)
+       - sector heuristics for the profile's chosen sectors    (weight 0.15)
+       - TF-IDF cosine similarity                              (weight 0.30)
+       - semantic similarity with a sentence-embedding model   (weight 0.30,
+         only if sentence-transformers is installed; otherwise the other
+         weights are scaled up to fill the gap)
+     The score is labelled: Strong text match (60+), Possible match - review
+     (30 to 60), Low text match (below 30).
+  4. Find requirement clauses in the tender text using text patterns: turnover,
+     experience, certification or registration, EMD, performance security,
+     prior similar work, technical staff or equipment, and location or site.
+  5. Compare the clauses it can with the profile. Each clause gets a status:
+       Potentially meets / Potentially does not meet / Needs verification
+     The comparisons are:
+       Turnover            vs annual_turnover_inr
+       Experience (years)  vs years_experience
+       Named certification (ISO 9001/14001/20000/27001/45001, CMMI, GST)
+                           vs certifications, licences, tax registrations
+       EMD and performance security (explicit rupee amount)
+                           vs financial_capacity or net_worth_inr
+       Similar work (required count)
+                           vs number of "Client:" entries in completed_projects
+       Technical staff (head-count) vs employee_count
+       Named state or UT   vs operating_regions and head_office
+     If a clause has no number or name to compare, or the profile field is empty,
+     it stays "Needs verification". Equipment lists and generic wording are never
+     judged.
+  6. Add evidence snippets, matched sector hints, matched capabilities and review
+     flags, sort by score, and save eligibility_results.json.
+
+
+9. THE DECISION RULE (SELECTED OR REJECTED)
+-------------------------------------------
+Applied by the website to each tender in eligibility_results.json:
+
+  - If ANY requirement is "Potentially does not meet"  ->  REJECTED.
+  - Otherwise                                          ->  SELECTED.
+
+"Needs verification" clauses never reject a tender. They are listed so you can
+check them by hand. The suitability score is shown as supporting evidence and
+does not change the decision.
+
+
+10. THE DIAGNOSTIC REPORT
+-------------------------
+Button on the Eligibility page. It lists every tender, rejected first:
+  - Rejected tenders: the failed criteria, which are the reasons for rejection.
+  - Selected tenders: the criteria met (reasons for selection), clauses that
+    could not be verified, and supporting evidence (score, matched sectors, PDF
+    text status).
+"Download report (.txt)" saves the same content as a text file.
+Clicking a single tender row shows the same breakdown in a Decision card.
+
+
+11. TYPICAL USER WORKFLOW
+-------------------------
+  1. Start the program (section 5).
+  2. Company Profile: fill in and save your company details.
+  3. Schedule and keywords: set keywords and the three limits, then save.
+  4. Click "Run crawler, PDFs + matching" (Overview or Logs page).
+  5. Follow progress on the Logs page until the button stops showing "Running...".
+  6. Tender listings: browse what was collected.
+  7. Eligibility matching: filter Rejected / Selected, open the Diagnostic report.
+  8. For tenders you want, read the official bid document and check every
+     "Needs verification" clause.
+  9. If the profile changes, save it and run "Run suitability matching" again.
+ 10. Optional: turn on the daily schedule and keep scheduler.py running in a
+     second terminal to repeat steps 4 onward automatically at the set time.
+
+
+12. SCHEDULED (AUTOMATIC) WORKFLOW
+---------------------------------
+  scheduler.py loop (every 20 seconds):
+    - read scheduler_config.json
+    - if enabled and the clock matches the set time and it has not run today:
+        run tender_scrapper.py
+        if it exited successfully and run_pdf_after_crawl is on:
+            run pdf_scrapper.py
+    - the scheduler does NOT run the matcher; run it from the website.
+
+
+13. IMPORTANT BEHAVIOURS AND LIMITS
+-----------------------------------
+ - Settings take effect on the next script start; a running script keeps the
+   values it began with.
+ - The matcher reads whatever is currently in the data files. Re-run it after a
+   new crawl or a profile change, otherwise the Eligibility page shows the old
+   results.
+ - A crawl stops at the first limit reached: pages or tenders.
+ - Only the checks listed in section 8.3 can reject a tender. Most clauses in
+   real tenders do not state a number or name the matcher can compare, so many
+   tenders will be SELECTED with several clauses marked "Needs verification".
+ - Scanned PDFs need Tesseract installed to give any text.
+ - Fields left empty in the profile are treated as "not provided".
+
+
+14. FILE MAP (SHORT)
+--------------------
+tender_scrapper.py, pdf_scrapper.py, eligibility_matcher.py, scheduler.py
+frontend/server/index.ts            bridge: API, job launching, security checks
+frontend/server/pyjson.ts           writes JSON in the same format as Python
+frontend/src/routes/                Overview, Tenders, Profile, Eligibility,
+                                    Schedule, Logs pages
+frontend/src/lib/decision.ts        selected / rejected rule and report text
+frontend/src/components/            shared UI parts, RunPipelineButton,
+                                    DiagnosticReport
+README.md, SOP.md                   installation, running, step-by-step use
+
+
+15. CORRIGENDA, BID PARAMETERS AND MSE/STARTUP CHECKS (ADDED)
+-------------------------------------------------------------
+Corrigenda (step B, pdf_scrapper.py + gem_corrigendum.py)
+ - After the bid PDFs are downloaded, one browser session asks GeM for each
+   tender's corrigenda, one tender at a time, with request_delay_seconds
+   between tenders. Set "fetch_corrigenda": false in scheduler_config.json to
+   skip this (default true).
+ - Date extensions are recorded. Corrigendum PDFs are saved in
+   downloaded_pdfs/corrigenda/ (a subfolder, so they are never mistaken for the
+   main bid PDF).
+ - pdf_results.json gets a "corrigendum" object per tender, plus the counters
+   corrigenda_checked, tenders_with_corrigendum, corrigendum_pdfs_downloaded.
+ - Lines such as "Corrigendum 3/45: GEM/... -> 2 entries, 1 PDF" appear in
+   dashboard_logs/pdf_scraper.log. A failure never stops the PDF step.
+
+Bid parameters (step C, eligibility_matcher.py + gem_bid_parser.py)
+ - The bid PDF text is parsed for dates, buyer, turnover/experience criteria,
+   MSE/Startup relaxations, EMD/ePBG, preferences, documents and locations.
+ - Corrigendum values win; the old value is kept as original_value.
+ - Result: "bid_parameters" and "corrigendum" on each tender in
+   eligibility_results.json. The suitability score is NOT affected.
+
+Structured checks (rows with category gem_*)
+ - Added to potential_requirements using the same three statuses, so the
+   Selected/Rejected rule is unchanged: any "Potentially does not meet" row
+   rejects the tender.
+ - Company is treated as MSE / Startup when the profile mentions
+   MSME/Udyam/NSIC or Startup/DPIIT. Granted relaxations make turnover,
+   experience and EMD checks pass; ePBG has no exemption.
+ - A closed bid (after any extension) is rejected. Purchase-preference and MII
+   rows never reject.
+ - Old pattern-based turnover/experience/similar-work "does not meet" rows
+   become "Needs verification" when a relaxation applies.
+ - Always verify the Udyam/DPIIT certificate; Medium enterprises do not get MSE
+   benefits.
+
+Screen: the Eligibility drawer has a card "Bid parameters & corrigenda"
+(corrigendum PDFs open through /api/corrigendum/<filename>).
+
+
+16. GAIL TENDERS (ADDED)
+------------------------
+Two separate folders: TenderCrawl (this project) and the GAIL crawler folder
+named in gail_config.json ("gail_root"; TENDERCRAWL_GAIL_ROOT overrides it).
+The GAIL folder is never edited. The same Node bridge serves both sources
+(/api/gail/* next to the GeM routes).
+
+The six GAIL steps (button: "Run GAIL crawler, documents + matching"):
+ 1. run_listing_crawler.py             list of active tenders
+ 2. run_detail_crawler.py              tender details and corrigenda
+ 3. run_document_downloader.py         tender and corrigendum PDFs
+ 4. run_pdf_extraction.py              text from the PDFs (OCR when needed)
+ 5. run_tender_information_extractor.py   evidence snippets
+ 6. gail_matcher.py                    matching with company_profile.json
+ Steps 1-5 run in the GAIL folder with its own Python; step 6 runs here.
+ Each step starts only if the previous one exited 0; a skipped step is noted
+ in the previous step's log. Logs: dashboard_logs/gail_*.log.
+
+Matching
+ - gail_matcher.py maps GAIL data into the inputs of
+   eligibility_matcher.score_tender and calls it. Same score, same checks,
+   same Selected/Rejected rule, same company_profile.json as GeM.
+ - Output: gail_eligibility_results.json (same format as
+   eligibility_results.json, plus GAIL documents, corrigenda and evidence).
+ - GeM-format GAIL bid sheets give full bid parameters; other GAIL documents
+   use the text-pattern requirement checks. A later closing date on the GAIL
+   detail page overrides the one in the PDF.
+
+Screens: "GAIL tenders" and "GAIL eligibility" in the sidebar. The GeM and GAIL
+pipelines can run at the same time.
+
+
+17. Startup / MSE exemption checks and the GAIL keyword gate
+------------------------------------------------------------
+Exemption checks (GeM and GAIL, same code in eligibility_matcher.py)
+ - exemption_detector.py finds, separately for Startups and for MSEs, whether
+   the tender relaxes turnover and/or years of experience (complete, partial,
+   none, unclear). Priority: corrigendum > structured GeM field > semantic text.
+   The language model can only confirm a rule match, never create a denial.
+ - Two checks run: Startup check, MSE check. Rows: startup_exemption_turnover /
+   _experience, mse_exemption_turnover / _experience, startup_exemption_check,
+   mse_exemption_check, exemption_review. Each check uses only its own
+   beneficiary's evidence and the company's own status (profile mentions
+   STARTUP/DPIIT or MSME/Udyam/NSIC).
+ - Startup company + no Startup relaxation = Rejected (matching_policy.json:
+   startup_reject_without_exemption, default true). MSE company + no MSE
+   relaxation = normal comparison (mse_reject_without_exemption, default false).
+ - Complete exemption: the original turnover/experience rows become
+   Potentially meets (original_status kept). Partial: Needs verification, the
+   check's own comparison decides. Unclear: exemption_review, never rejects.
+ - New result key exemption_assessment; shown in the Eligibility drawers as
+   "Startup exemption check" and "MSE (MSME) exemption check".
+ - Suitability score and all other checks are unchanged.
+
+GAIL keyword gate (gail_matcher.py)
+ - Keywords come from scheduler_config.json (the same list GeM uses).
+ - The service type (subject, type, category, product category, GeM
+   categories, first scope-of-work evidence) is matched: exact phrase, all
+   words, then semantic. No match = row gail_keyword_match "Potentially does
+   not meet" (first row), so the tender is Rejected. GeM is not affected.
+ - New result key keyword_match; "Keyword match" column and filter on the
+   GAIL eligibility page. Report counters gail_keyword_matched /
+   gail_keyword_not_matched.

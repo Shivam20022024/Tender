@@ -1,0 +1,4 @@
+# Existing optional semantic matching dependencies; no scoring logic is changed.
+torch==2.8.0
+transformers==4.57.6
+sentence-transformers==5.1.2

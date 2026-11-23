@@ -1,0 +1,8 @@
+{
+  "startup_reject_without_exemption": true,
+  "mse_reject_without_exemption": false,
+  "semantic_threshold": 0.55,
+  "gail_keyword_semantic_threshold": 0.50,
+  "prefilter_skip_stage2": true,
+  "oem_authorization_gem_list_mandatory": false
+}

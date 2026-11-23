@@ -1,0 +1,4 @@
+-r Gail_crawler/Gail_crawler2/requirements.txt
+PyMuPDF==1.26.5
+pytesseract==0.3.13
+Pillow==13.0.0

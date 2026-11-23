@@ -1,0 +1,15 @@
+
+{
+  "include_keywords": [],
+  "exclude_keywords": [],
+  "mandatory_keywords": [],
+  "optional_keywords": [],
+  "search_in": [
+    "tender_title",
+    "tender_description",
+    "scope_of_work",
+    "tender_documents",
+    "corrigendum"
+  ],
+  "case_sensitive": false
+}

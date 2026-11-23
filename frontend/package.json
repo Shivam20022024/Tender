@@ -1,0 +1,41 @@
+{
+  "name": "tendercrawl-frontend",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -k -n bridge,vite -c magenta,cyan \"tsx watch server/index.ts\" \"vite\"",
+    "build": "tsc -b && vite build",
+    "start": "tsx server/index.ts --static",
+    "test:reports": "tsx --test tests/tenderReport.test.ts",
+    "verify:report-pdfs": "tsx tests/generateReportExamples.ts",
+    "extract:sectors": "python3 -I scripts/extract_sector_fields.py"
+  },
+  "dependencies": {
+    "@tanstack/react-query": "5.62.0",
+    "express": "4.21.2",
+    "lucide-react": "0.460.0",
+    "multer": "2.5.0",
+    "pdfmake": "0.3.7",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "react-router-dom": "6.28.0",
+    "recharts": "2.13.3",
+    "tsx": "4.19.2"
+  },
+  "devDependencies": {
+    "@types/express": "4.17.21",
+    "@types/multer": "2.3.0",
+    "@types/node": "22.10.1",
+    "@types/pdfmake": "0.3.3",
+    "@types/react": "18.3.12",
+    "@types/react-dom": "18.3.1",
+    "@vitejs/plugin-react": "4.3.4",
+    "autoprefixer": "10.4.20",
+    "concurrently": "9.1.0",
+    "postcss": "8.4.49",
+    "tailwindcss": "3.4.17",
+    "typescript": "5.6.3",
+    "vite": "5.4.11"
+  }
+}

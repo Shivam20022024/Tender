@@ -1,0 +1,36 @@
+/* Design tokens from the reference palette sheet. */
+:root {
+  --purple: #bd47f2;
+  --lime: #91fe00;
+  --yellow: #fce36a;
+  --ink: #0c0c12;
+  --white: #ffffff;
+  --muted: #6b6b76;
+  --hairline: rgba(12, 12, 18, 0.06);
+  --thead: #f3f3f5;
+  --canvas: #f7f7f8;
+  --field: #f2f2f5;
+
+  /* Pale tints and their readable text colours, used by chips and callouts. */
+  --purple-pale: #f6e8fd;
+  --purple-ink: #7a1fa5;
+  --lime-pale: #ecffd0;
+  --lime-ink: #2c6600;
+  --amber-pale: #fff0d2;
+  --amber-ink: #8a5300;
+  --danger-pale: #fdecec;
+  --danger-ink: #a4262c;
+
+  /* Desert backdrop. */
+  --dune-amber: #e9a54b;
+  --dune-sand: #d9b48a;
+  --dune-taupe: #9a8573;
+
+  /* RGB channels for Tailwind opacity modifiers. */
+  --c-purple: 189 71 242;
+  --c-lime: 145 254 0;
+  --c-yellow: 252 227 106;
+  --c-ink: 12 12 18;
+  --c-muted: 107 107 118;
+  --c-canvas: 247 247 248;
+}

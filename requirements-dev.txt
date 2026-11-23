@@ -1,0 +1,3 @@
+# Optional existing diagnostic/live-verification tools. Not needed for application startup.
+pytest==9.2.0
+psutil==7.1.3

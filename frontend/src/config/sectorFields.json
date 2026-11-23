@@ -1,0 +1,469 @@
+{
+  "IT services": [
+    {
+      "key": "it_service_lines",
+      "label": "IT service lines offered",
+      "type": "multiselect",
+      "options": [
+        "Software development",
+        "Web development",
+        "Mobile applications",
+        "Cloud services",
+        "Cybersecurity",
+        "Networking and infrastructure",
+        "AI / Machine Learning",
+        "Data analytics",
+        "Database administration",
+        "IT support and maintenance",
+        "System integration",
+        "ERP / CRM implementation",
+        "IT consulting",
+        "Hardware supply"
+      ]
+    },
+    {
+      "key": "technologies",
+      "label": "Technologies, platforms and tools",
+      "type": "textarea",
+      "help": "Example: Python, Java, AWS, Azure, SQL, Linux."
+    },
+    {
+      "key": "delivery_models",
+      "label": "Delivery models",
+      "type": "multiselect",
+      "options": [
+        "On-site",
+        "Off-site",
+        "Hybrid",
+        "Managed services",
+        "SaaS",
+        "Project-based"
+      ]
+    },
+    {
+      "key": "it_standards",
+      "label": "IT/security standards and certifications",
+      "type": "textarea"
+    },
+    {
+      "key": "team_roles",
+      "label": "Available technical roles and team size",
+      "type": "textarea"
+    },
+    {
+      "key": "support_sla",
+      "label": "Support coverage / SLA capability",
+      "type": "text"
+    },
+    {
+      "key": "data_center_cloud",
+      "label": "Cloud, hosting or data-centre capability",
+      "type": "textarea"
+    },
+    {
+      "key": "software_authorizations",
+      "label": "OEM / reseller / technology partner authorizations",
+      "type": "textarea"
+    }
+  ],
+  "Electrical contracting": [
+    {
+      "key": "electrical_work_types",
+      "label": "Electrical work categories",
+      "type": "multiselect",
+      "options": [
+        "LT installation",
+        "HT installation",
+        "Substations",
+        "Transformers",
+        "Cabling",
+        "Panels and switchgear",
+        "Street lighting",
+        "Solar / renewable electrical works",
+        "Earthing and lightning protection",
+        "Testing and commissioning",
+        "Maintenance"
+      ]
+    },
+    {
+      "key": "electrical_license_class",
+      "label": "Electrical contractor licence class / category",
+      "type": "text"
+    },
+    {
+      "key": "licensed_supervisors",
+      "label": "Licensed supervisors / wiremen and qualifications",
+      "type": "textarea"
+    },
+    {
+      "key": "voltage_range",
+      "label": "Voltage levels / capacity handled",
+      "type": "text"
+    },
+    {
+      "key": "electrical_safety",
+      "label": "Safety approvals, permits and certifications",
+      "type": "textarea"
+    },
+    {
+      "key": "electrical_equipment",
+      "label": "Tools, testing instruments and equipment",
+      "type": "textarea"
+    },
+    {
+      "key": "electrical_oem",
+      "label": "OEM authorizations / approved makes",
+      "type": "textarea"
+    }
+  ],
+  "Civil construction": [
+    {
+      "key": "civil_work_types",
+      "label": "Construction work categories",
+      "type": "multiselect",
+      "options": [
+        "Buildings",
+        "Roads and highways",
+        "Bridges",
+        "Water and drainage",
+        "Earthworks",
+        "Industrial structures",
+        "Renovation",
+        "Interior works",
+        "Public infrastructure",
+        "Repairs and maintenance"
+      ]
+    },
+    {
+      "key": "contractor_class",
+      "label": "Contractor registration class / category",
+      "type": "text"
+    },
+    {
+      "key": "civil_project_values",
+      "label": "Largest completed project values and scope",
+      "type": "textarea"
+    },
+    {
+      "key": "civil_equipment",
+      "label": "Owned / leased construction equipment",
+      "type": "textarea"
+    },
+    {
+      "key": "civil_engineers",
+      "label": "Engineers, supervisors and technical staff",
+      "type": "textarea"
+    },
+    {
+      "key": "civil_safety_quality",
+      "label": "Safety, quality and environmental certifications",
+      "type": "textarea"
+    },
+    {
+      "key": "civil_material_approvals",
+      "label": "Material / vendor approvals",
+      "type": "textarea"
+    }
+  ],
+  "Equipment supply": [
+    {
+      "key": "equipment_categories",
+      "label": "Equipment / product categories supplied",
+      "type": "textarea"
+    },
+    {
+      "key": "brands_makes",
+      "label": "Brands / makes supplied",
+      "type": "textarea"
+    },
+    {
+      "key": "dealer_status",
+      "label": "OEM / authorized dealer / distributor status",
+      "type": "text"
+    },
+    {
+      "key": "authorization_documents",
+      "label": "Product authorizations and supporting documents",
+      "type": "textarea"
+    },
+    {
+      "key": "supply_capacity",
+      "label": "Supply capacity, lead time and geographic reach",
+      "type": "textarea"
+    },
+    {
+      "key": "warranty_service",
+      "label": "Warranty, installation and after-sales service",
+      "type": "textarea"
+    },
+    {
+      "key": "product_standards",
+      "label": "Product standards, test reports and quality approvals",
+      "type": "textarea"
+    },
+    {
+      "key": "inventory_facilities",
+      "label": "Inventory, warehouse and logistics facilities",
+      "type": "textarea"
+    }
+  ],
+  "Consultancy & professional services": [
+    {
+      "key": "consultancy_domains",
+      "label": "Consulting / professional service domains",
+      "type": "textarea"
+    },
+    {
+      "key": "professional_qualifications",
+      "label": "Professional qualifications and memberships",
+      "type": "textarea"
+    },
+    {
+      "key": "consultancy_assignments",
+      "label": "Relevant assignments and deliverables",
+      "type": "textarea"
+    },
+    {
+      "key": "consultancy_methodologies",
+      "label": "Methods, standards and specialist tools",
+      "type": "textarea"
+    }
+  ],
+  "Manufacturing": [
+    {
+      "key": "manufactured_products",
+      "label": "Products manufactured",
+      "type": "textarea"
+    },
+    {
+      "key": "manufacturing_capacity",
+      "label": "Production capacity and facilities",
+      "type": "textarea"
+    },
+    {
+      "key": "factory_locations",
+      "label": "Factory / plant locations",
+      "type": "textarea"
+    },
+    {
+      "key": "quality_certifications",
+      "label": "Quality certifications and inspection capability",
+      "type": "textarea"
+    },
+    {
+      "key": "testing_lab",
+      "label": "Testing laboratory / quality control facilities",
+      "type": "textarea"
+    },
+    {
+      "key": "manufacturing_approvals",
+      "label": "Industry approvals, registrations and standards",
+      "type": "textarea"
+    }
+  ],
+  "Healthcare & medical supplies": [
+    {
+      "key": "healthcare_categories",
+      "label": "Medical products / healthcare service categories",
+      "type": "textarea"
+    },
+    {
+      "key": "drug_device_licenses",
+      "label": "Drug, medical-device or facility licences (where applicable)",
+      "type": "textarea"
+    },
+    {
+      "key": "regulatory_approvals",
+      "label": "Regulatory approvals and product registrations",
+      "type": "textarea"
+    },
+    {
+      "key": "cold_chain",
+      "label": "Cold-chain, storage and handling capability",
+      "type": "textarea"
+    },
+    {
+      "key": "clinical_technical_staff",
+      "label": "Qualified clinical / technical staff",
+      "type": "textarea"
+    },
+    {
+      "key": "healthcare_service_network",
+      "label": "Service network, installation and maintenance",
+      "type": "textarea"
+    }
+  ],
+  "Facility management": [
+    {
+      "key": "facility_services",
+      "label": "Facility services offered",
+      "type": "multiselect",
+      "options": [
+        "Housekeeping",
+        "Building maintenance",
+        "Electrical maintenance",
+        "Plumbing",
+        "HVAC",
+        "Pest control",
+        "Waste management",
+        "Landscaping",
+        "Helpdesk",
+        "Integrated facility management"
+      ]
+    },
+    {
+      "key": "facility_staffing",
+      "label": "Staffing capacity, supervisors and training",
+      "type": "textarea"
+    },
+    {
+      "key": "facility_equipment",
+      "label": "Equipment and cleaning / maintenance machinery",
+      "type": "textarea"
+    },
+    {
+      "key": "facility_compliance",
+      "label": "Labour, safety and statutory compliance",
+      "type": "textarea"
+    },
+    {
+      "key": "facility_sites",
+      "label": "Sites / contract sizes currently serviced",
+      "type": "textarea"
+    }
+  ],
+  "Transport & logistics": [
+    {
+      "key": "fleet_types",
+      "label": "Vehicle / fleet types and counts",
+      "type": "textarea"
+    },
+    {
+      "key": "transport_routes",
+      "label": "Geographic routes and operating regions",
+      "type": "textarea"
+    },
+    {
+      "key": "transport_licenses",
+      "label": "Transport permits, registrations and licences",
+      "type": "textarea"
+    },
+    {
+      "key": "warehouse_capacity",
+      "label": "Warehouse, storage and handling capacity",
+      "type": "textarea"
+    },
+    {
+      "key": "tracking_systems",
+      "label": "Fleet tracking, logistics systems and reporting",
+      "type": "textarea"
+    },
+    {
+      "key": "special_handling",
+      "label": "Special handling / hazardous / temperature-controlled capability",
+      "type": "textarea"
+    }
+  ],
+  "Security services": [
+    {
+      "key": "security_services",
+      "label": "Security services offered",
+      "type": "multiselect",
+      "options": [
+        "Manned guarding",
+        "Access control",
+        "CCTV monitoring",
+        "Event security",
+        "Electronic security systems",
+        "Escort services",
+        "Control room operations"
+      ]
+    },
+    {
+      "key": "security_licenses",
+      "label": "Security agency licences / approvals",
+      "type": "textarea"
+    },
+    {
+      "key": "security_staff",
+      "label": "Guard / supervisor strength and training",
+      "type": "textarea"
+    },
+    {
+      "key": "security_equipment",
+      "label": "Security equipment and monitoring capability",
+      "type": "textarea"
+    },
+    {
+      "key": "security_compliance",
+      "label": "Labour, police verification and statutory compliance",
+      "type": "textarea"
+    }
+  ],
+  "Education & training": [
+    {
+      "key": "training_domains",
+      "label": "Courses, training or education domains",
+      "type": "textarea"
+    },
+    {
+      "key": "accreditations",
+      "label": "Accreditations, affiliations and approvals",
+      "type": "textarea"
+    },
+    {
+      "key": "faculty_profiles",
+      "label": "Faculty / trainer qualifications and experience",
+      "type": "textarea"
+    },
+    {
+      "key": "training_facilities",
+      "label": "Classrooms, labs, equipment and online platforms",
+      "type": "textarea"
+    },
+    {
+      "key": "training_capacity",
+      "label": "Learner capacity and delivery modes",
+      "type": "textarea"
+    }
+  ],
+  "Agriculture & food supply": [
+    {
+      "key": "agri_products",
+      "label": "Agricultural / food products and services",
+      "type": "textarea"
+    },
+    {
+      "key": "food_agri_licenses",
+      "label": "Food safety, agricultural and trade licences",
+      "type": "textarea"
+    },
+    {
+      "key": "storage_processing",
+      "label": "Storage, processing, packaging and cold-chain capability",
+      "type": "textarea"
+    },
+    {
+      "key": "sourcing_capacity",
+      "label": "Sourcing, production and seasonal supply capacity",
+      "type": "textarea"
+    },
+    {
+      "key": "food_quality",
+      "label": "Quality testing, traceability and standards",
+      "type": "textarea"
+    }
+  ],
+  "Other / custom sector": [
+    {
+      "key": "custom_sector_description",
+      "label": "Describe the business sector and work performed",
+      "type": "textarea"
+    },
+    {
+      "key": "custom_sector_capabilities",
+      "label": "Specialist capabilities, equipment, approvals or qualifications",
+      "type": "textarea"
+    }
+  ]
+}
