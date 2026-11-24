@@ -1,0 +1,300 @@
+{
+  "source_file": "/Users/akshayanurag/Desktop/TenderCrawl/TenderCrawl-FINAL-INTEGRATED/tender_results.json",
+  "checked_at": "2026-11-24T10:27:22.749326+00:00",
+  "keywords": [
+    "software development"
+  ],
+  "max_tenders_to_check": 10,
+  "max_pdf_size_mb": 20,
+  "tenders_checked": 10,
+  "pdfs_downloaded": 10,
+  "results": [
+    {
+      "bid_id": "GEM/2026/B/8041925",
+      "url": "https://bidplus.gem.gov.in/showbidDocument/9899232",
+      "status": "downloaded",
+      "filename": "GeM-Bidding-9899232.pdf",
+      "size_bytes": 153003,
+      "pages": 14,
+      "matched_keywords": [],
+      "saved_path": "/Users/akshayanurag/Desktop/TenderCrawl/TenderCrawl-FINAL-INTEGRATED/downloaded_pdfs/GEM_2026_B_8041925_GeM-Bidding-9899232.pdf",
+      "error": null,
+      "http_status": 200,
+      "content_type": "application/pdf",
+      "corrigendum": {
+        "checked": true,
+        "available": true,
+        "doc_id": "9899232",
+        "entries": [
+          {
+            "corrigendum_id": "4774205",
+            "modified_on": "2026-11-17T15:13:58",
+            "bid_extended_to": null,
+            "bid_opening_date": null,
+            "pdf_url": "https://bidplus.gem.gov.in/bidding/bid/showcorrigendumpdf/4774205/9899232",
+            "saved_path": "/Users/akshayanurag/Desktop/TenderCrawl/TenderCrawl-FINAL-INTEGRATED/downloaded_pdfs/corrigenda/GEM_2026_B_8041925_corr_4774205.pdf",
+            "status": "downloaded",
+            "error": null
+          },
+          {
+            "corrigendum_id": "4774078",
+            "modified_on": "2026-11-17T14:40:21",
+            "bid_extended_to": "2026-11-24T16:00:00",
+            "bid_opening_date": "2026-11-25T16:00:00",
+            "pdf_url": null,
+            "saved_path": null,
+            "status": "date_extension",
+            "error": null
+          },
+          {
+            "corrigendum_id": "4728434",
+            "modified_on": "2026-11-02T15:10:36",
+            "bid_extended_to": "2026-11-20T17:00:00",
+            "bid_opening_date": "2026-11-21T17:00:00",
+            "pdf_url": null,
+            "saved_path": null,
+            "status": "date_extension",
+            "error": null
+          }
+        ],
+        "error": null
+      }
+    },
+    {
+      "bid_id": "GEM/2026/B/7848527",
+      "url": "https://bidplus.gem.gov.in/showbidDocument/9677257",
+      "status": "downloaded",
+      "filename": "GeM-Bidding-9677257.pdf",
+      "size_bytes": 200707,
+      "pages": 19,
+      "matched_keywords": [],
+      "saved_path": "/Users/akshayanurag/Desktop/TenderCrawl/TenderCrawl-FINAL-INTEGRATED/downloaded_pdfs/GEM_2026_B_7848527_GeM-Bidding-9677257.pdf",
+      "error": null,
+      "http_status": 200,
+      "content_type": "application/pdf",
+      "corrigendum": {
+        "checked": true,
+        "available": false,
+        "doc_id": "9677257",
+        "entries": [],
+        "error": null
+      }
+    },
+    {
+      "bid_id": "GEM/2026/B/8194428",
+      "url": "https://bidplus.gem.gov.in/showbidDocument/10073829",
+      "status": "downloaded",
+      "filename": "GeM-Bidding-10073829.pdf",
+      "size_bytes": 165545,
+      "pages": 14,
+      "matched_keywords": [],
+      "saved_path": "/Users/akshayanurag/Desktop/TenderCrawl/TenderCrawl-FINAL-INTEGRATED/downloaded_pdfs/GEM_2026_B_8194428_GeM-Bidding-10073829.pdf",
+      "error": null,
+      "http_status": 200,
+      "content_type": "application/pdf",
+      "corrigendum": {
+        "checked": true,
+        "available": true,
+        "doc_id": "10073829",
+        "entries": [
+          {
+            "corrigendum_id": "4776099",
+            "modified_on": "2026-11-17T22:30:23",
+            "bid_extended_to": "2026-11-24T17:00:00",
+            "bid_opening_date": "2026-11-25T17:00:00",
+            "pdf_url": null,
+            "saved_path": null,
+            "status": "date_extension",
+            "error": null
+          }
+        ],
+        "error": null
+      }
+    },
+    {
+      "bid_id": "GEM/2026/B/8235359",
+      "url": "https://bidplus.gem.gov.in/showbidDocument/10121446",
+      "status": "downloaded",
+      "filename": "GeM-Bidding-10121446.pdf",
+      "size_bytes": 112034,
+      "pages": 8,
+      "matched_keywords": [],
+      "saved_path": "/Users/akshayanurag/Desktop/TenderCrawl/TenderCrawl-FINAL-INTEGRATED/downloaded_pdfs/GEM_2026_B_8235359_GeM-Bidding-10121446.pdf",
+      "error": null,
+      "http_status": 200,
+      "content_type": "application/pdf",
+      "corrigendum": {
+        "checked": true,
+        "available": false,
+        "doc_id": "10121446",
+        "entries": [],
+        "error": null
+      }
+    },
+    {
+      "bid_id": "GEM/2026/B/8158378",
+      "url": "https://bidplus.gem.gov.in/showbidDocument/10032372",
+      "status": "downloaded",
+      "filename": "GeM-Bidding-10032372.pdf",
+      "size_bytes": 114296,
+      "pages": 8,
+      "matched_keywords": [],
+      "saved_path": "/Users/akshayanurag/Desktop/TenderCrawl/TenderCrawl-FINAL-INTEGRATED/downloaded_pdfs/GEM_2026_B_8158378_GeM-Bidding-10032372.pdf",
+      "error": null,
+      "http_status": 200,
+      "content_type": "application/pdf",
+      "corrigendum": {
+        "checked": true,
+        "available": true,
+        "doc_id": "10032372",
+        "entries": [
+          {
+            "corrigendum_id": "4776051",
+            "modified_on": "2026-11-17T22:30:21",
+            "bid_extended_to": "2026-11-24T17:00:00",
+            "bid_opening_date": "2026-11-25T17:00:00",
+            "pdf_url": null,
+            "saved_path": null,
+            "status": "date_extension",
+            "error": null
+          }
+        ],
+        "error": null
+      }
+    },
+    {
+      "bid_id": "GEM/2026/B/8234975",
+      "url": "https://bidplus.gem.gov.in/showbidDocument/10121030",
+      "status": "downloaded",
+      "filename": "GeM-Bidding-10121030.pdf",
+      "size_bytes": 125351,
+      "pages": 10,
+      "matched_keywords": [],
+      "saved_path": "/Users/akshayanurag/Desktop/TenderCrawl/TenderCrawl-FINAL-INTEGRATED/downloaded_pdfs/GEM_2026_B_8234975_GeM-Bidding-10121030.pdf",
+      "error": null,
+      "http_status": 200,
+      "content_type": "application/pdf",
+      "corrigendum": {
+        "checked": true,
+        "available": true,
+        "doc_id": "10121030",
+        "entries": [
+          {
+            "corrigendum_id": "4774162",
+            "modified_on": "2026-11-17T15:05:46",
+            "bid_extended_to": null,
+            "bid_opening_date": null,
+            "pdf_url": "https://bidplus.gem.gov.in/bidding/bid/showcorrigendumpdf/4774162/10121030",
+            "saved_path": "/Users/akshayanurag/Desktop/TenderCrawl/TenderCrawl-FINAL-INTEGRATED/downloaded_pdfs/corrigenda/GEM_2026_B_8234975_corr_4774162.pdf",
+            "status": "downloaded",
+            "error": null
+          },
+          {
+            "corrigendum_id": "4774155",
+            "modified_on": "2026-11-17T15:03:47",
+            "bid_extended_to": "2026-11-24T18:00:00",
+            "bid_opening_date": "2026-11-25T18:00:00",
+            "pdf_url": null,
+            "saved_path": null,
+            "status": "date_extension",
+            "error": null
+          },
+          {
+            "corrigendum_id": "4774143",
+            "modified_on": "2026-11-17T15:02:34",
+            "bid_extended_to": "2026-11-23T17:00:00",
+            "bid_opening_date": "2026-11-24T17:00:00",
+            "pdf_url": null,
+            "saved_path": null,
+            "status": "date_extension",
+            "error": null
+          }
+        ],
+        "error": null
+      }
+    },
+    {
+      "bid_id": "GEM/2026/B/8235858",
+      "url": "https://bidplus.gem.gov.in/showbidDocument/10121997",
+      "status": "downloaded",
+      "filename": "GeM-Bidding-10121997.pdf",
+      "size_bytes": 172856,
+      "pages": 15,
+      "matched_keywords": [],
+      "saved_path": "/Users/akshayanurag/Desktop/TenderCrawl/TenderCrawl-FINAL-INTEGRATED/downloaded_pdfs/GEM_2026_B_8235858_GeM-Bidding-10121997.pdf",
+      "error": null,
+      "http_status": 200,
+      "content_type": "application/pdf",
+      "corrigendum": {
+        "checked": true,
+        "available": false,
+        "doc_id": "10121997",
+        "entries": [],
+        "error": null
+      }
+    },
+    {
+      "bid_id": "GEM/2026/B/8276587",
+      "url": "https://bidplus.gem.gov.in/showbidDocument/10168660",
+      "status": "downloaded",
+      "filename": "GeM-Bidding-10168660.pdf",
+      "size_bytes": 132628,
+      "pages": 11,
+      "matched_keywords": [],
+      "saved_path": "/Users/akshayanurag/Desktop/TenderCrawl/TenderCrawl-FINAL-INTEGRATED/downloaded_pdfs/GEM_2026_B_8276587_GeM-Bidding-10168660.pdf",
+      "error": null,
+      "http_status": 200,
+      "content_type": "application/pdf",
+      "corrigendum": {
+        "checked": true,
+        "available": false,
+        "doc_id": "10168660",
+        "entries": [],
+        "error": null
+      }
+    },
+    {
+      "bid_id": "GEM/2026/B/8276609",
+      "url": "https://bidplus.gem.gov.in/showbidDocument/10168686",
+      "status": "downloaded",
+      "filename": "GeM-Bidding-10168686.pdf",
+      "size_bytes": 108912,
+      "pages": 7,
+      "matched_keywords": [],
+      "saved_path": "/Users/akshayanurag/Desktop/TenderCrawl/TenderCrawl-FINAL-INTEGRATED/downloaded_pdfs/GEM_2026_B_8276609_GeM-Bidding-10168686.pdf",
+      "error": null,
+      "http_status": 200,
+      "content_type": "application/pdf",
+      "corrigendum": {
+        "checked": true,
+        "available": false,
+        "doc_id": "10168686",
+        "entries": [],
+        "error": null
+      }
+    },
+    {
+      "bid_id": "GEM/2026/B/8232200",
+      "url": "https://bidplus.gem.gov.in/showbidDocument/10117914",
+      "status": "downloaded",
+      "filename": "GeM-Bidding-10117914.pdf",
+      "size_bytes": 123949,
+      "pages": 9,
+      "matched_keywords": [],
+      "saved_path": "/Users/akshayanurag/Desktop/TenderCrawl/TenderCrawl-FINAL-INTEGRATED/downloaded_pdfs/GEM_2026_B_8232200_GeM-Bidding-10117914.pdf",
+      "error": null,
+      "http_status": 200,
+      "content_type": "application/pdf",
+      "corrigendum": {
+        "checked": true,
+        "available": false,
+        "doc_id": "10117914",
+        "entries": [],
+        "error": null
+      }
+    }
+  ],
+  "corrigenda_checked": 10,
+  "tenders_with_corrigendum": 4,
+  "corrigendum_pdfs_downloaded": 2
+}

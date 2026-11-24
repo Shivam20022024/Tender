@@ -1,0 +1,34 @@
+{
+  "files": [
+    {
+      "stored_name": "fd35e4bb-9769-4d8b-989f-76ff10a67676.pdf",
+      "filename": "dummy_gst_pan (1).pdf",
+      "section": "company"
+    },
+    {
+      "stored_name": "029c98bb-46c3-4356-a620-f2889c1978c9.pdf",
+      "filename": "dummy_ca_turnover_certificate (1).pdf",
+      "section": "financials"
+    },
+    {
+      "stored_name": "ec9dc1d7-60b2-47db-8475-4da66b360efa.pdf",
+      "filename": "dummy_epf_registration_payment (1).pdf",
+      "section": "company"
+    },
+    {
+      "stored_name": "f2004032-1ea7-43ca-bf3e-8a4e8395c7c0.pdf",
+      "filename": "dummy_experience_completion_reports (1).pdf",
+      "section": "experience"
+    },
+    {
+      "stored_name": "a8ee24c3-a3e0-4af2-9a7c-e8c57692086f.pdf",
+      "filename": "dummy_annexure_vi (1).pdf",
+      "section": "credentials"
+    },
+    {
+      "stored_name": "24501548-655f-449c-ac06-51b1a34d91a9.pdf",
+      "filename": "dummy_bid_security_emd (1).pdf",
+      "section": "financials"
+    }
+  ]
+}

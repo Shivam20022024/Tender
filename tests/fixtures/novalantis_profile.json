@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "company_name": "Novalantis LLP",
+  "registration_number": "345666",
+  "legal_entity_type": "LLP",
+  "description": "Software development, AI, Agentic Ai, Software Services, Training",
+  "head_office": "noida",
+  "operating_regions": "India",
+  "website": "https://novalantis.com",
+  "contact_email": "",
+  "years_experience": 1,
+  "employee_count": 10,
+  "business_sectors": [
+    "IT services"
+  ],
+  "annual_turnover_inr": null,
+  "turnover_financial_years": "2025-2026",
+  "net_worth_inr": null,
+  "bank_solvency": "",
+  "financial_capacity": "500000",
+  "tax_registrations": "DEMO-PAN-NOT-VALID.",
+  "completed_projects": "Not any",
+  "certifications": "Not any",
+  "licenses_approvals": "MSME REGISTERED,\nSTARTUP REGISTERED",
+  "technical_staff": "CEO: 25+ YEARS OF IT AND AI EXPERIENCE \nPROFESSIONAL EMPLOYEES WITH MULTIPLE YEARS OF EXP",
+  "equipment_facilities": "euipment, facilities, tools , infra available - AVAILABLE",
+  "known_limitations": "",
+  "sector_details": {
+    "IT services": {
+      "it_service_lines": [
+        "Software development",
+        "AI / Machine Learning"
+      ],
+      "technologies": "",
+      "delivery_models": [
+        "Hybrid"
+      ],
+      "it_standards": "",
+      "team_roles": "",
+      "support_sla": "",
+      "data_center_cloud": "",
+      "software_authorizations": ""
+    }
+  },
+  "custom_fields_text": "",
+  "custom_fields": [],
+  "updated_at": "2026-10-30T10:20:34"
+}

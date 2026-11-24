@@ -1,0 +1,76 @@
+{
+  "website": "https://gem.gov.in/",
+  "checked_at": "2026-10-18T07:56:29.994926+00:00",
+  "robots": {
+    "url": "https://gem.gov.in/robots.txt",
+    "status_code": 200,
+    "content": "User-agent: Googlebot\nDisallow: \nUser-agent: AdsBot-Google\nDisallow: \nUser-agent: googlebot-mobile\nDisallow: \nUser-agent: *\nDisallow: \nDisallow: /cgi-bin/\nDisallow: /resources/\nSitemap: https://gem.gov.in/sitemap.xml\n"
+  },
+  "page": {
+    "requested_url": "https://gem.gov.in/",
+    "final_url": "https://gem.gov.in/",
+    "status_code": 200,
+    "content_type": "text/html; charset=UTF-8",
+    "body_length": 159445,
+    "title": "Government e Marketplace | National Public Procurement Portal"
+  },
+  "possible_tender_links": [
+    {
+      "text": "FA Buyer Registration",
+      "url": "https://forwardauction.gem.gov.in/eprocure/bidder-registration"
+    },
+    {
+      "text": "Bids",
+      "url": "javascript: void(0)"
+    },
+    {
+      "text": "Ongoing Bids",
+      "url": "https://gem.gov.in/page/url_track/?q=https://bidplus.gem.gov.in/advance-search "
+    },
+    {
+      "text": "Bid/RA Status",
+      "url": "https://gem.gov.in/page/url_track/?q=https://bidplus.gem.gov.in/bidresultlists"
+    },
+    {
+      "text": "CPPP tenders",
+      "url": "https://gem.gov.in/cppp"
+    },
+    {
+      "text": "FA Buyer Registration",
+      "url": "https://forwardauction.gem.gov.in/eprocure/bidder-registration"
+    },
+    {
+      "text": "Bids",
+      "url": "javascript:void(0);"
+    },
+    {
+      "text": "List of Bids",
+      "url": "https://bidplus.gem.gov.in/all-bids"
+    },
+    {
+      "text": "Railways Bids",
+      "url": "https://bidnext.gem.gov.in/bidnext/public.jsp"
+    },
+    {
+      "text": "Custom Bid for Services",
+      "url": "https://mkp.gem.gov.in/services#!/browse/services_home_cust/open"
+    },
+    {
+      "text": "CPPP tenders",
+      "url": "https://gem.gov.in/cppp"
+    },
+    {
+      "text": "Procurement Data",
+      "url": "https://gem.gov.in/cppp-procurement-data"
+    },
+    {
+      "text": "CPPP State Tender",
+      "url": "https://gem.gov.in/cppp_state"
+    },
+    {
+      "text": "",
+      "url": "https://www.slideshare.net/GeMProcurementReimag"
+    }
+  ],
+  "errors": []
+}

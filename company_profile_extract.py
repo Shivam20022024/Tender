@@ -20,9 +20,14 @@ Extract relevant information from ANY page, regardless of its upload section. Ke
 separate; buyers, clients, issuers and OEMs are not the bidder. Keep different projects, financial years
 and credential holders separate. Preserve third-party ownership. Do not infer startup/MSME status from
 mode, age, sector or a number mention alone. Distinguish Micro, Small and Medium.
+Recognition: a DPIIT startup recognition certificate naming the bidder gives recognition.startup status yes with its
+certificate number and the quoted certificate lines; a Udyam registration certificate gives recognition.msme status yes
+with its Udyam number and the Micro, Small or Medium category printed on it (quote the category line). A statement of
+years in business or an incorporation date gives experience.stated_business_years (whole years, quoted) and
+identity.incorporation_date. Leave these unknown when no certificate or statement names the bidder.
 Annual turnover is not profit or an average. amount_raw is ONE exact source amount literal, financial_year
-is its printed year; currency/scale must be explicit in the source or a cited table heading. Do not guess
-currency from an I glyph. Preserve negative and zero values. Never assign OEM figures to the bidder.
+is its printed year; currency/scale must be explicit in the source or a cited table heading. A capital I stuck to
+Indian-grouped digits (I2,00,00,000) is the rupee sign: keep it in amount_raw and set currency INR. Preserve negative and zero values. Never assign OEM figures to the bidder.
 A purchase order is ordered work, not completed work. Do not derive experience from age or employee CVs.
 Keep contract and executed values distinct. Do not turn covered EPF employees into total headcount.
 Keep credentials' holder, scope, number and issue/expiry distinct. Preserve negative or qualified statuses.
@@ -136,6 +141,15 @@ def recover_explicit_net_worth(companies, documents):
     return drafts
 
 
+def suggest_mode(normalized):
+    """Onboarding mode the documents point to (the user still chooses): Startup for a DPIIT recognition, MSME for a Micro/Small Udyam
+    registration, else Experienced Company."""
+    recognition=normalized['recognition']
+    if recognition['startup']['status']=='yes':return {'suggested_mode':'Startup','mode_basis':'DPIIT recognition found in the documents'}
+    if recognition['msme']['status']=='yes' and recognition['msme']['category'] in (None,'Micro','Small'):return {'suggested_mode':'MSME','mode_basis':'Udyam registration found in the documents'}
+    return {'suggested_mode':'Experienced Company','mode_basis':'no DPIIT or Udyam recognition found in the documents'}
+
+
 def extract_job(job):
     started=time.perf_counter();request=json.loads((job/'request.json').read_text(encoding='utf-8'))
     files=[]
@@ -151,11 +165,14 @@ def extract_job(job):
     companies=[]
     for draft in recover_explicit_net_worth([c.model_dump() for c in batch.companies],documents):
         normalized=normalize_company(draft,documents,draft)
-        companies.append({'draft':draft,'preview':normalized,'legacy':projection(normalized)})
+        companies.append({'draft':draft,'preview':normalized,'legacy':projection(normalized),**suggest_mode(normalized)})
     timing.update(api);timing['total_seconds']=time.perf_counter()-started
     result={'companies':companies,'warnings':warnings+batch.warnings,'timing':timing,'sources':[{'document_id':d['document_id'],'filename':d['filename'],'section':d.get('section')} for d in documents]}
     write(job/'result.json',result)
     return result
+
+
+SOURCE_QUALIFIER=re.compile(r'labels this count as assumed or unverified|marks this financial information as assumed, fictional or uncertified',re.I)
 
 
 def prepare(body,job):
@@ -166,8 +183,19 @@ def prepare(body,job):
         if not isinstance(index,int) or isinstance(index,bool) or not 0<=index<len(batch['companies']):raise ValueError('Select a valid extracted subject.')
         documents=json.loads((job/'documents.json').read_text(encoding='utf-8'))
         baseline=recover_explicit_net_worth(batch['companies'],documents)[index]
-    normalized=normalize_company(raw,documents,baseline,body.get('skipped',[]),body.get('manual_paths',[]),body.get('reviewed') is True)
-    return {'profile':normalized,'legacy':projection(normalized),'sources':[{'document_id':d['document_id'],'filename':d['filename'],'section':d.get('section')} for d in documents]}
+    skipped,manual,reviewed=body.get('skipped',[]),list(body.get('manual_paths',[])),body.get('reviewed') is True
+    normalized=normalize_company(raw,documents,baseline,skipped,manual,reviewed)
+    auto=[]
+    if reviewed:
+        # A value the user left in the reviewed form that is held back only because its SOURCE labels it assumed / illustrative / unverified is the
+        # user's own declaration: it is kept as self-declared (never as verified). Values the user skipped, and every other kind of problem
+        # (missing quotation, unreadable currency, unknown owner, wrong year), stay unresolved.
+        for item in normalized['issues']:
+            path=item.get('input_path') or item['path']
+            if SOURCE_QUALIFIER.search(item['message']) and path not in manual and path not in auto and not any(path==p or path.startswith(p+'.') or p.startswith(path+'.') for p in skipped):
+                auto.append(path)
+        if auto:normalized=normalize_company(raw,documents,baseline,skipped,manual+auto,reviewed)
+    return {'profile':normalized,'auto_self_declared':auto,'legacy':projection(normalized),'sources':[{'document_id':d['document_id'],'filename':d['filename'],'section':d.get('section')} for d in documents]}
 
 
 def main():

@@ -1,0 +1,105 @@
+{
+  "companies": [
+    {
+      "identity": {
+        "legal_name": "NOVALANTIS LLP",
+        "entity_type": "Limited Liability Partnership",
+        "registration_number": "09AAYFN9345D1ZL",
+        "incorporation_date": "2025-10-13",
+        "registered_address": "Building No./Flat No.: B-2/717, Name Of Premises/Building: Tower 15, Road/Street: Purvanchal Silver City 2, Nearby Landmark: Birondi Chakrasenpur Kasna, Locality/Sub Locality: PI 1 & PI 2, City/Town/Village: Greater Noida, District: Gautambuddha Nagar, State: Uttar Pradesh, PIN Code: 201310",
+        "head_office": "",
+        "pan": "",
+        "gstin": "09AAYFN9345D1ZL"
+      },
+      "business": {
+        "description": "Services",
+        "products_services": [],
+        "capabilities": [],
+        "operating_regions": [
+          "Uttar Pradesh"
+        ],
+        "roles": []
+      },
+      "recognition": {
+        "startup": {
+          "status": "yes",
+          "number": "DIPP227097",
+          "category": null,
+          "registration_date": "2025-10-30",
+          "classification_date": null,
+          "valid_until": "2035-10-12",
+          "scope": "recognized as a startup by the Department for Promotion of Industry and Internal Trade. The startup is working in 'AI' Industry and 'NLP' sector as self-certified by them.",
+          "evidence": [
+            {
+              "document_id": "b4e941cb4b319f2c33b0ec4ae3b2642e9cf7a81a7de0c8b19159c7e4c351a83e",
+              "page": 1,
+              "quote": "CERTIFICATE NO: DIPP227097 ... NOVALANTIS LLP ... startup ... AI Industry and NLP sector ... valid upto 12-10-2035 ... 30-10-2025"
+            }
+          ]
+        },
+        "msme": {
+          "status": "unknown",
+          "number": "",
+          "category": null,
+          "registration_date": null,
+          "classification_date": null,
+          "valid_until": null,
+          "scope": "",
+          "evidence": []
+        }
+      },
+      "financials": [],
+      "experience": {
+        "stated_business_years": 0,
+        "domain_experience": "",
+        "projects": []
+      },
+      "credentials": [],
+      "resources": {
+        "employee_count": null,
+        "technical_staff": "",
+        "equipment_facilities": "",
+        "epf_esi_references": ""
+      },
+      "evidence": [
+        {
+          "document_id": "56f1ba09e120f81bcefeffddee5c702f175245a696771ffed7f844c998f91b00",
+          "page": 1,
+          "quote": "Legal Name NOVALANTIS LLP",
+          "path": "identity.legal_name"
+        },
+        {
+          "document_id": "56f1ba09e120f81bcefeffddee5c702f175245a696771ffed7f844c998f91b00",
+          "page": 1,
+          "quote": "Limited Liability Partnership",
+          "path": "identity.entity_type"
+        },
+        {
+          "document_id": "56f1ba09e120f81bcefeffddee5c702f175245a696771ffed7f844c998f91b00",
+          "page": 1,
+          "quote": "Building No./Flat No.: B-2/717 ... Greater Noida ... Uttar Pradesh ... PIN Code: 201310",
+          "path": "identity.registered_address"
+        },
+        {
+          "document_id": "56f1ba09e120f81bcefeffddee5c702f175245a696771ffed7f844c998f91b00",
+          "page": 1,
+          "quote": "Registration Number : 09AAYFN9345D1ZL",
+          "path": "identity.registration_number"
+        },
+        {
+          "document_id": "b4e941cb4b319f2c33b0ec4ae3b2642e9cf7a81a7de0c8b19159c7e4c351a83e",
+          "page": 1,
+          "quote": "incorporated as a Limited Liability Partnership on 13-10-2025",
+          "path": "identity.incorporation_date"
+        },
+        {
+          "document_id": "56f1ba09e120f81bcefeffddee5c702f175245a696771ffed7f844c998f91b00",
+          "page": 1,
+          "quote": "Services",
+          "path": "business.description"
+        }
+      ]
+    }
+  ],
+  "warnings": []
+}

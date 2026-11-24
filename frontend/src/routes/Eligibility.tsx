@@ -1,12 +1,12 @@
 import { AlertTriangle, ArrowUpRight, ClipboardList, Download, FileSearch, Info, ListChecks, Quote, ScanSearch, ShieldCheck } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { useEligibility, type DeepAnalysis, type ExemptionBeneficiary, type ExemptionScope, type MatchResult, type PrequalStage } from "../api/client";
+import { useEligibility, type DeepAnalysis, type ExemptionBeneficiary, type ExemptionScope, type MatchResult, type PrequalStage, type Requirement } from "../api/client";
 import { Card } from "../components/Card";
 import { Chip, RecommendationChip, requirementTone, StageChip } from "../components/Chip";
 import { filterByStage, StageFilter, type StageFilterValue } from "../components/StageFilter";
 import { DataTable, type Column } from "../components/DataTable";
-import { DecisionBlock, DiagnosticReport, VerdictChip } from "../components/DiagnosticReport";
+import { DecisionBlock, DiagnosticReport, groupByTier, hasTiers, VerdictChip } from "../components/DiagnosticReport";
 import { Drawer } from "../components/Drawer";
 import { DownloadReportButton } from "../components/DownloadReportButton";
 import { Callout, EmptyState, PageHeader, SkeletonBlock, Warnings } from "../components/Feedback";
@@ -266,6 +266,36 @@ function DeepAnalysisCard({ row }: { row: MatchResult }) {
   );
 }
 
+function RequirementsTable({ items }: { items: Requirement[] }) {
+  return (
+    <div className="-mx-1 overflow-x-auto px-1">
+      <table className="w-full min-w-[560px] border-separate border-spacing-0 text-left text-[13px]">
+        <thead>
+          <tr>
+            {["Category", "Clause", "Status", "Reason"].map((heading, index, all) => (
+              <th key={heading} className={`h-9 bg-thead px-3 text-[12px] font-medium text-muted ${index === 0 ? "rounded-l-xl" : ""} ${index === all.length - 1 ? "rounded-r-xl" : ""}`}>
+                {heading}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {items.map((item, index) => (
+            <tr key={`${item.category}-${index}`}>
+              <td className="border-b border-hairline px-3 py-2.5 align-top text-muted">{humanize(item.category ?? "")}</td>
+              <td className="border-b border-hairline px-3 py-2.5 align-top">{item.clause}</td>
+              <td className="border-b border-hairline px-3 py-2.5 align-top">
+                <Chip tone={requirementTone(item.status)}>{item.status}</Chip>
+              </td>
+              <td className="meta border-b border-hairline px-3 py-2.5 align-top">{item.reason}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
 export function EvidenceDetail({ row }: { row: MatchResult }) {
   const requirements = Array.isArray(row.potential_requirements) ? row.potential_requirements : [];
   const snippets = row.evidence_snippets ?? [];
@@ -340,32 +370,17 @@ export function EvidenceDetail({ row }: { row: MatchResult }) {
         )}
         {requirements.length === 0 ? (
           <Callout tone="info">No potential requirement clauses were extracted from the available text. This does not mean the tender has no mandatory conditions.</Callout>
+        ) : hasTiers(requirements) ? (
+          groupByTier(requirements).map((group) => (
+            <div key={group.tier} className="mt-4 first:mt-0">
+              <p className="mb-1.5 text-[13px] font-medium">
+                {group.title} <span className="meta">({group.items.length})</span>
+              </p>
+              <RequirementsTable items={group.items} />
+            </div>
+          ))
         ) : (
-          <div className="-mx-1 overflow-x-auto px-1">
-            <table className="w-full min-w-[560px] border-separate border-spacing-0 text-left text-[13px]">
-              <thead>
-                <tr>
-                  {["Category", "Clause", "Status", "Reason"].map((heading, index, all) => (
-                    <th key={heading} className={`h-9 bg-thead px-3 text-[12px] font-medium text-muted ${index === 0 ? "rounded-l-xl" : ""} ${index === all.length - 1 ? "rounded-r-xl" : ""}`}>
-                      {heading}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {requirements.map((item, index) => (
-                  <tr key={`${item.category}-${index}`}>
-                    <td className="border-b border-hairline px-3 py-2.5 align-top text-muted">{humanize(item.category ?? "")}</td>
-                    <td className="border-b border-hairline px-3 py-2.5 align-top">{item.clause}</td>
-                    <td className="border-b border-hairline px-3 py-2.5 align-top">
-                      <Chip tone={requirementTone(item.status)}>{item.status}</Chip>
-                    </td>
-                    <td className="meta border-b border-hairline px-3 py-2.5 align-top">{item.reason}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <RequirementsTable items={requirements} />
         )}
       </Card>
 

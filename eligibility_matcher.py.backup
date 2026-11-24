@@ -1,0 +1,351 @@
+"""Local, explainable company–tender screening for TenderCrawl.
+
+This script does not determine legal eligibility. It ranks opportunities using
+profile/tender text overlap and includes evidence for human verification.
+"""
+from __future__ import annotations
+
+import json
+import re
+from collections import Counter
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+ROOT = Path(__file__).resolve().parent
+PROFILE_FILE = ROOT / "company_profile.json"
+TENDERS_FILE = ROOT / "tender_results.json"
+PDF_RESULTS_FILE = ROOT / "pdf_results.json"
+PDF_DIR = ROOT / "downloaded_pdfs"
+OUTPUT_FILE = ROOT / "eligibility_results.json"
+
+STOPWORDS = set("""
+a an the and or but if then than to of in on for from by with without as at into
+is are was were be been being it its this that these those their they them we our
+your you company business services service supply supplies supplied providing
+provide provided including include may shall should must will can could would
+required requirement requirements tender bid bidder buyer department government
+work works item items quantity date start end contract project projects experience
+certificate certificates document documents submit submitted submission bidder's
+""".split())
+
+# Broad phrases that help distinguish sectors when they occur in the tender text.
+SECTOR_HINTS = {
+    "IT services": ["software", "application", "website", "portal", "cloud", "cybersecurity", "database", "network", "IT support", "system integration", "AI", "machine learning"],
+    "Electrical contracting": ["electrical", "substation", "transformer", "cabling", "switchgear", "earthing", "voltage", "street lighting", "commissioning"],
+    "Civil construction": ["construction", "building", "road", "bridge", "civil work", "earthwork", "drainage", "renovation", "infrastructure"],
+    "Equipment supply": ["supply", "equipment", "machinery", "spare parts", "OEM", "dealer", "distributor"],
+    "Consultancy & professional services": ["consultancy", "consultant", "professional services", "advisory", "assessment", "feasibility"],
+    "Manufacturing": ["manufacture", "manufacturing", "production", "factory", "plant", "quality control"],
+    "Healthcare & medical supplies": ["medical", "hospital", "healthcare", "clinical", "medical device", "pharmaceutical", "diagnostic"],
+    "Facility management": ["housekeeping", "facility management", "building maintenance", "HVAC", "pest control", "waste management"],
+    "Transport & logistics": ["transport", "logistics", "fleet", "vehicle", "warehouse", "freight", "delivery"],
+    "Security services": ["security guard", "guarding", "CCTV", "access control", "surveillance", "security agency"],
+    "Education & training": ["training", "education", "course", "faculty", "trainer", "classroom", "learning"],
+    "Agriculture & food supply": ["agriculture", "food supply", "food safety", "grain", "produce", "cold chain", "FSSAI"],
+}
+
+
+def load_json(path: Path, default: Any) -> Any:
+    try:
+        return json.loads(path.read_text(encoding="utf-8")) if path.exists() else default
+    except (OSError, json.JSONDecodeError):
+        return default
+
+
+def tender_records(data: Any) -> list[dict[str, Any]]:
+    if isinstance(data, list):
+        return [x for x in data if isinstance(x, dict)]
+    if isinstance(data, dict):
+        for key in ("tenders", "records", "results", "data"):
+            if isinstance(data.get(key), list):
+                return [x for x in data[key] if isinstance(x, dict)]
+    return []
+
+
+def clean_text(value: Any) -> str:
+    if value is None:
+        return ""
+    if isinstance(value, (str, int, float, bool)):
+        return str(value)
+    if isinstance(value, list):
+        return " ".join(clean_text(v) for v in value)
+    if isinstance(value, dict):
+        return " ".join(clean_text(v) for v in value.values())
+    return ""
+
+
+def tokenize(text: str) -> list[str]:
+    words = re.findall(r"[a-zA-Z][a-zA-Z0-9+#./-]{2,}", text.casefold())
+    return [w.strip("-./") for w in words if w.strip("-./") not in STOPWORDS and len(w.strip("-./")) >= 3]
+
+
+def profile_corpus(profile: dict[str, Any]) -> str:
+    parts: list[str] = []
+    # Keep capability/qualification text in the similarity denominator. Purely
+    # administrative numbers (turnover, employee count, dates) are not keywords.
+    shared_fields = (
+        "description", "business_sectors", "operating_regions", "completed_projects",
+        "certifications", "licenses_approvals", "technical_staff", "equipment_facilities",
+        "tax_registrations", "custom_fields_text",
+    )
+    for key in shared_fields:
+        if key == "known_limitations":
+            continue  # limitations are reported separately, not treated as capabilities
+        parts.append(clean_text(profile.get(key)))
+    sector_details = profile.get("sector_details", {})
+    if isinstance(sector_details, dict):
+        for sector in profile.get("business_sectors", []):
+            parts.append(str(sector))
+            details = sector_details.get(sector, {})
+            if isinstance(details, dict):
+                parts.extend(clean_text(v) for v in details.values())
+    custom_fields = profile.get("custom_fields", [])
+    if isinstance(custom_fields, list):
+        for field in custom_fields:
+            if isinstance(field, dict):
+                parts.append(clean_text(field.get("name")))
+                parts.append(clean_text(field.get("value")))
+    return " ".join(x for x in parts if x)
+
+
+
+def extract_pdf_text(path: Path) -> tuple[str, str, int | None]:
+    """Extract searchable PDF text and use Tesseract for scanned pages."""
+    try:
+        import fitz
+        import pytesseract
+        from PIL import Image
+        from io import BytesIO
+    except ImportError as exc:
+        return f"", f"missing_dependency: {exc.name}", None
+
+    try:
+        doc = fitz.open(path)
+        page_count = len(doc)
+        extracted_pages = []
+        ocr_used = False
+        ocr_skipped = False
+        max_ocr_pages = 10
+
+        try:
+            for index, page in enumerate(doc):
+                text = (page.get_text("text") or "").strip()
+
+                if text:
+                    extracted_pages.append(text)
+                    continue
+
+                # Limit OCR to the first 10 pages that need it.
+                if index >= max_ocr_pages:
+                    extracted_pages.append("")
+                    ocr_skipped = True
+                    continue
+
+                try:
+                    pix = page.get_pixmap(
+                        matrix=fitz.Matrix(2, 2),
+                        alpha=False
+                    )
+                    image = Image.open(BytesIO(pix.tobytes("png")))
+                    ocr_text = pytesseract.image_to_string(
+                        image,
+                        config="--psm 3"
+                    ).strip()
+
+                    extracted_pages.append(ocr_text)
+                    ocr_used = True
+
+                except Exception:
+                    extracted_pages.append("")
+                    ocr_skipped = True
+
+        finally:
+            doc.close()
+
+        text = "\n".join(extracted_pages).strip()
+
+        if not text:
+            if ocr_skipped:
+                return "", "ocr_failed_or_unavailable", page_count
+            return "", "scanned_or_textless_pdf_no_text_found", page_count
+
+        if ocr_used and ocr_skipped:
+            status = "text_extracted_with_partial_ocr"
+        elif ocr_used:
+            status = "text_extracted_tesseract_ocr"
+        else:
+            status = "text_extracted_pymupdf"
+
+        return text, status, page_count
+
+    except Exception as exc:
+        return "", f"pdf_read_error: {exc}", None
+
+
+
+def load_pdf_texts() -> tuple[dict[str, str], dict[str, dict[str, Any]]]:
+    text_by_bid: dict[str, str] = {}
+    status_by_bid: dict[str, dict[str, Any]] = {}
+    pdf_report = load_json(PDF_RESULTS_FILE, {})
+    report_rows = tender_records(pdf_report.get("results", [])) if isinstance(pdf_report, dict) else []
+    files_to_read: dict[str, tuple[Path, str]] = {}
+    for row in report_rows:
+        bid = str(row.get("bid_id") or "").strip()
+        if not bid:
+            continue
+        status_by_bid[bid] = {"status": row.get("status", "unknown"), "filename": row.get("filename"), "error": row.get("error")}
+        saved_path = row.get("saved_path")
+        if saved_path:
+            candidate = Path(str(saved_path))
+            if not candidate.is_absolute():
+                candidate = ROOT / candidate
+            if candidate.is_file():
+                files_to_read[bid] = (candidate, bid)
+
+    # Also include PDFs in the download folder that aren't listed in the latest report.
+    if PDF_DIR.exists():
+        for path in sorted(PDF_DIR.glob("*.pdf")):
+            if not any(existing_path == path for existing_path, _ in files_to_read.values()):
+                # The scraper prefixes names with a sanitized bid ID. This fallback is
+                # only used when pdf_results.json does not give us a bid-to-file mapping.
+                bid = path.name.split("_", 1)[0]
+                if bid:
+                    files_to_read.setdefault(bid, (path, bid))
+
+    for bid, (path, _) in files_to_read.items():
+        text, status, page_count = extract_pdf_text(path)
+        if text:
+            text_by_bid[bid] = (text_by_bid.get(bid, "") + "\n" + text).strip()
+        status_by_bid[bid] = {
+            "status": status,
+            "filename": path.name,
+            "pages": page_count,
+            "text_characters": len(text),
+        }
+    return text_by_bid, status_by_bid
+
+
+def profile_terms(profile_text: str) -> set[str]:
+    counts = Counter(tokenize(profile_text))
+    # Retain terms repeated in profile or longer domain-specific terms.
+    return {term for term, count in counts.items() if count >= 1 and (len(term) >= 5 or count >= 2)}
+
+
+def snippets_for(text: str, terms: list[str], limit: int = 5) -> list[str]:
+    if not text:
+        return []
+    sentences = re.split(r"(?<=[.!?])\s+|\n+", text)
+    found: list[str] = []
+    for sentence in sentences:
+        compact = re.sub(r"\s+", " ", sentence).strip()
+        if len(compact) < 25:
+            continue
+        if any(term.casefold() in compact.casefold() for term in terms):
+            found.append(compact[:320])
+        if len(found) >= limit:
+            break
+    return found
+
+
+def score_tender(tender: dict[str, Any], pdf_text: str, pdf_status: dict[str, Any], profile: dict[str, Any], terms: set[str]) -> dict[str, Any]:
+    listing_text = " ".join(clean_text(tender.get(k)) for k in ("bid_id", "item_description", "department", "quantity", "start_date", "end_date"))
+    full_text = (listing_text + "\n" + pdf_text).strip()
+    tender_tokens = set(tokenize(full_text))
+    matched = sorted(terms & tender_tokens)
+    # Token overlap is an initial heuristic; PDF content receives extra weight.
+    listing_tokens = set(tokenize(listing_text))
+    listing_matches = terms & listing_tokens
+    pdf_tokens = set(tokenize(pdf_text))
+    pdf_matches = terms & pdf_tokens
+    denominator = max(1, len(terms))
+    score = round(min(100, (len(listing_matches) / denominator) * 35 + (len(pdf_matches) / denominator) * 65), 1)
+
+    sectors = profile.get("business_sectors", [])
+    sector_hits = []
+    lower_text = full_text.casefold()
+    for sector in sectors if isinstance(sectors, list) else []:
+        hints = SECTOR_HINTS.get(str(sector), [])
+        hits = [hint for hint in hints if hint.casefold() in lower_text]
+        if hits:
+            sector_hits.append({"sector": sector, "matched_terms": hits[:8]})
+    if sector_hits and score < 20:
+        score = min(100, round(score + min(15, 5 * len(sector_hits)), 1))
+
+    if score >= 35:
+        level = "Strong text match"
+    elif score >= 15:
+        level = "Possible match — review"
+    else:
+        level = "Low text match"
+
+    limitations = clean_text(profile.get("known_limitations"))
+    review_flags = ["This score measures text overlap, not legal or financial eligibility."]
+    if not pdf_text:
+        review_flags.append("Tender PDF text was unavailable; score relies mainly on listing details.")
+    if limitations:
+        review_flags.append("Check company limitations against the bid conditions: " + limitations[:250])
+    if not sector_hits:
+        review_flags.append("No clear sector-specific phrase was detected in the tender text.")
+
+    evidence_terms = sorted(set(matched), key=lambda x: (-len(x), x))[:12]
+    return {
+        "bid_id": tender.get("bid_id"),
+        "item_description": tender.get("item_description"),
+        "department": tender.get("department"),
+        "bid_url": tender.get("bid_url"),
+        "start_date": tender.get("start_date"),
+        "end_date": tender.get("end_date"),
+        "suitability_score": score,
+        "match_level": level,
+        "matched_capabilities": matched[:30],
+        "matched_sector_hints": sector_hits,
+        "evidence_snippets": snippets_for(full_text, evidence_terms),
+        "unmatched_profile_terms": sorted(terms - tender_tokens)[:30],
+        "pdf_text_status": pdf_status.get("status", "no_saved_pdf_found"),
+        "pdf_filename": pdf_status.get("filename"),
+        "pdf_pages": pdf_status.get("pages"),
+        "review_flags": review_flags,
+    }
+
+
+def main() -> None:
+    profile = load_json(PROFILE_FILE, {})
+    if not isinstance(profile, dict) or not profile.get("company_name"):
+        raise SystemExit("Company profile missing. Save Company Profile in the dashboard first.")
+    data = load_json(TENDERS_FILE, {})
+    tenders = tender_records(data)
+    if not tenders:
+        raise SystemExit("No tender records found. Run tender_scrapper.py first.")
+
+    pdf_texts, pdf_statuses = load_pdf_texts()
+    terms = profile_terms(profile_corpus(profile))
+    if not terms:
+        raise SystemExit("Company profile has too little capability information to compare. Add description, sectors, and capabilities first.")
+
+    results = []
+    for tender in tenders:
+        bid = str(tender.get("bid_id") or "").strip()
+        results.append(score_tender(tender, pdf_texts.get(bid, ""), pdf_statuses.get(bid, {}), profile, terms))
+    results.sort(key=lambda row: row["suitability_score"], reverse=True)
+
+    report = {
+        "company_name": profile.get("company_name"),
+        "generated_at": datetime.now(timezone.utc).isoformat(),
+        "method": "Explainable token overlap and sector phrase heuristics; not a legal eligibility decision.",
+        "profile_terms_compared": len(terms),
+        "tenders_evaluated": len(results),
+        "pdfs_with_extractable_text": sum(bool(pdf_texts.get(str(row.get("bid_id") or ""))) for row in results),
+        "results": results,
+    }
+    temp = OUTPUT_FILE.with_suffix(OUTPUT_FILE.suffix + ".tmp")
+    temp.write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
+    temp.replace(OUTPUT_FILE)
+    print(f"Company: {report['company_name']}")
+    print(f"Tenders evaluated: {len(results)}")
+    print(f"PDFs with extractable text: {report['pdfs_with_extractable_text']}")
+    print(f"Report saved: {OUTPUT_FILE}")
+
+
+if __name__ == "__main__":
+    main()

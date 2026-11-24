@@ -4,9 +4,26 @@ import type { RequestHandler } from "express";
 
 type Dict = Record<string, any>;
 
+/** Map the free-text entity type found in documents onto the fixed list the saved profile accepts. */
+export function canonicalEntityType(raw: unknown): string {
+  const text = String(raw ?? "").toLowerCase().replace(/[^a-z0-9/& ]+/g, " ").replace(/\s+/g, " ").trim();
+  if (!text) return "";
+  const allowed = ["Private limited", "Public limited", "LLP", "Partnership", "Proprietorship", "Trust / Society / NGO", "Government entity", "Other"];
+  const exact = allowed.find(item => item.toLowerCase() === text);
+  if (exact) return exact;
+  if (/\bllp\b|limited liability partnership/.test(text)) return "LLP";
+  if (/private (limited|ltd)|pvt/.test(text)) return "Private limited";
+  if (/public (limited|ltd)|\bltd\b|\blimited\b/.test(text)) return "Public limited";
+  if (/partnership|\bfirm\b/.test(text)) return "Partnership";
+  if (/proprietor|sole/.test(text)) return "Proprietorship";
+  if (/trust|society|ngo|non profit|section 8/.test(text)) return "Trust / Society / NGO";
+  if (/government|govt|psu|public sector/.test(text)) return "Government entity";
+  return "Other";
+}
+
 /** Publish the existing normalized projection without changing extraction rules. */
 export function adaptCompanyProfile(legacy: Dict, build: (body: Dict) => Dict, body: Dict): Dict {
-  const legalEntity = legacy.legal_entity_type === "Private Limited Company" ? "Private limited" : legacy.legal_entity_type;
+  const legalEntity = canonicalEntityType(legacy.legal_entity_type);
   const saved = build({ ...body, ...legacy, legal_entity_type: legalEntity, business_sectors: body.business_sectors });
   for (const key of ["employee_count", "years_experience"])
     if (legacy[key] === 0) saved[key] = 0;

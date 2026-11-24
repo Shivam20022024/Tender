@@ -1,5 +1,5 @@
 import { CheckCircle2, Download, HelpCircle, XCircle } from "lucide-react";
-import type { MatchResult } from "../api/client";
+import type { CriterionTier, MatchResult, Requirement } from "../api/client";
 import { decide, reportText, stageOf, STAGE_LABEL, STAGES, type Criterion, type Decision } from "../lib/decision";
 import { humanize } from "../lib/format";
 import { Chip, RecommendationChip, StageChip } from "./Chip";
@@ -56,6 +56,57 @@ function GapList({ mark, tone, items }: { mark: string; tone: string; items?: st
   );
 }
 
+// ---------------------------------------------------------------- criterion tiers (reports without criterion_tier skip all of this)
+
+export const TIER_ORDER: CriterionTier[] = ["early_rejection", "mandatory", "potential", "benefit"];
+export const TIER_TITLE: Record<CriterionTier, string> = {
+  early_rejection: "Early rejection",
+  mandatory: "Mandatory to pass",
+  potential: "Potential — provide or verify",
+  benefit: "Benefits",
+};
+const TIER_MARK: Record<CriterionTier, { mark: string; tone: string }> = {
+  early_rejection: { mark: "✗", tone: "text-danger-ink" },
+  mandatory: { mark: "•", tone: "text-ink" },
+  potential: { mark: "⚠", tone: "text-amber-ink" },
+  benefit: { mark: "✓", tone: "text-lime-ink" },
+};
+
+export function hasTiers(requirements: Requirement[]): boolean {
+  return requirements.some((item) => item.criterion_tier);
+}
+
+/** Requirement rows split by tier, in the order early rejection, mandatory, potential, benefits. A row without a tier counts as potential. */
+export function groupByTier(requirements: Requirement[]): { tier: CriterionTier; title: string; items: Requirement[] }[] {
+  return TIER_ORDER.map((tier) => ({
+    tier,
+    title: TIER_TITLE[tier],
+    items: requirements.filter((item) => (item.criterion_tier ?? "potential") === tier),
+  })).filter((group) => group.items.length > 0);
+}
+
+/** Mandatory rows that are not yet met; null when the report has no tiers. */
+function mandatoryOpen(row: MatchResult): number | null {
+  const requirements = Array.isArray(row.potential_requirements) ? row.potential_requirements : [];
+  if (!hasTiers(requirements)) return null;
+  return requirements.filter((item) => item.criterion_tier === "mandatory" && item.status !== "Potentially met" && item.status !== "Potentially meets").length;
+}
+
+function TierLabels({ byTier }: { byTier: NonNullable<NonNullable<MatchResult["gap_analysis"]>["by_tier"]> }) {
+  return (
+    <>
+      {TIER_ORDER.filter((tier) => byTier[tier]?.length).map((tier) => (
+        <div key={tier} className="mt-2.5">
+          <p className="text-[12px] font-medium">
+            {TIER_TITLE[tier]} <span className="meta">({byTier[tier]?.length})</span>
+          </p>
+          <GapList mark={TIER_MARK[tier].mark} tone={TIER_MARK[tier].tone} items={byTier[tier]} />
+        </div>
+      ))}
+    </>
+  );
+}
+
 /** Prequalification stage, gap analysis (✓ matched, ✗ failed, ⚠ needs verification) and the final recommendation. */
 function PrequalificationBlock({ row }: { row: MatchResult }) {
   const stage = stageOf(row);
@@ -64,10 +115,12 @@ function PrequalificationBlock({ row }: { row: MatchResult }) {
   const gap = row.gap_analysis;
   const rec = row.recommendation;
   const potentialScore = row.stage1?.potential_score;
+  const open = mandatoryOpen(row);
   return (
     <div className="mb-3 rounded-xl border border-hairline px-3 py-2.5">
       <div className="flex flex-wrap items-center gap-2">
         <StageChip stage={stage} />
+        {open !== null && <Chip tone={open > 0 ? "warn" : "positive"} title="Mandatory criteria that are not yet met">Mandatory: {open} open</Chip>}
         <RecommendationChip value={rec?.recommendation} />
         {info.reason && <span className="meta">{info.reason}</span>}
         {typeof potentialScore === "number" && <span className="meta ml-auto">Criteria matched: {potentialScore.toFixed(0)}%</span>}
@@ -75,8 +128,14 @@ function PrequalificationBlock({ row }: { row: MatchResult }) {
       {gap ? (
         <>
           <GapList mark="✓" tone="text-lime-ink" items={gap.matched} />
-          <GapList mark="✗" tone="text-danger-ink" items={gap.failed} />
-          <GapList mark="⚠" tone="text-amber-ink" items={gap.needs_verification} />
+          {gap.by_tier ? (
+            <TierLabels byTier={gap.by_tier} />
+          ) : (
+            <>
+              <GapList mark="✗" tone="text-danger-ink" items={gap.failed} />
+              <GapList mark="⚠" tone="text-amber-ink" items={gap.needs_verification} />
+            </>
+          )}
         </>
       ) : (
         <>

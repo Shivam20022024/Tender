@@ -141,16 +141,16 @@ export default function CompanyOnboarding() {
         if (company.identity.legal_name && !window.confirm("Replace the current draft with this extracted company? Unsaved field edits will be replaced. Your sectors and EMD preference are retained; the saved company stays active until Save.")) return;
         const selected = result!.companies[subject];
         if (company.identity.legal_name !== selected.draft.identity.legal_name) setExtras({});
-        setCompany(selected.draft); setIssues(selected.preview.issues); setReviewProfile(selected.preview); setSourceJob(result!.job_id); setAppliedSubject(subject);
+        setCompany(selected.draft); if (!extras.company_profile_v1?.mode && selected.suggested_mode) setMode(selected.suggested_mode); setIssues(selected.preview.issues); setReviewProfile(selected.preview); setSourceJob(result!.job_id); setAppliedSubject(subject);
         setHints(sectorSuggestions(selected.preview)); setSkipped([]); setManual([]); setReviewed(false);
-        setMessage("Draft applied. Review values and sector suggestions before saving.");
+        setMessage("Draft applied. Review values and sector suggestions before saving." + (!extras.company_profile_v1?.mode && selected.suggested_mode ? ` Suggested mode: ${selected.suggested_mode} (${selected.mode_basis}); change it if needed.` : ""));
     };
     const saveDraft = () => {
         setFailure(""); setMessage(""); if (emdError) { setFailure(emdError); return; }
         const replacing = Boolean(data.profile.company_name && data.profile.company_name !== company.identity.legal_name);
         if (replacing && !window.confirm(`Replace the active company ${data.profile.company_name} with ${company.identity.legal_name}? Saved assessments will be invalidated.`)) return;
         save.mutate({ ...payload(), replace_existing: replacing }, {
-            onSuccess: value => { const x = (value.saved as Data).company_profile_v1; setVersion(value.version); setIssues(x.company.issues); setReviewProfile(x.company); setReviewed(false); setMessage("Company profile saved. Existing GeM and GAIL assessments are preserved; run matching again for updated results and PDFs."); },
+            onSuccess: value => { const x = (value.saved as Data).company_profile_v1; setVersion(value.version); setIssues(x.company.issues); setReviewProfile(x.company); setReviewed(false); setMessage("Company profile saved. Existing GeM and GAIL assessments are preserved; run matching again for updated results and PDFs." + ((x.auto_self_declared || []).length ? ` Kept as self-declared because you reviewed them (the source labels them assumed or illustrative; upload proof with the bid): ${(x.auto_self_declared as string[]).join(", ")}.` : "")); },
             onError: error => setFailure(error instanceof ApiError && error.errors.length ? error.errors.join(" ") : error.message),
         });
     };

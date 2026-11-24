@@ -60,11 +60,16 @@ export interface ScoreComponents {
   weights_used?: Record<string, number>;
 }
 
+/** How a requirement row counts: a knock-out, a must-meet, something the company could still provide, or a benefit. */
+export type CriterionTier = "early_rejection" | "mandatory" | "potential" | "benefit";
+
 export interface Requirement {
   category?: string;
   clause?: string;
   status?: string;
   reason?: string;
+  /** Absent in reports produced before tiers existed. */
+  criterion_tier?: CriterionTier;
 }
 
 export interface SectorHint {
@@ -176,6 +181,8 @@ export interface GapAnalysis {
   matched?: string[];
   failed?: string[];
   needs_verification?: string[];
+  /** The same labels grouped by tier (open items; benefits list every benefit). Absent in older reports. */
+  by_tier?: Partial<Record<CriterionTier, string[]>>;
 }
 
 /** Stage-2 view for POTENTIAL tenders, assembled from parsed bid parameters and requirement rows. */

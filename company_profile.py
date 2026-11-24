@@ -147,6 +147,11 @@ def identity(value):
 
 def money(raw, currency=None, scale=None):
     text = compact(raw).replace("₹", "INR ").replace("−", "-")
+    text = re.sub(r"\bIndian\s+(?=rupees\b)", "", text, flags=re.I)
+    if compact(currency).upper() in ("", "I", "INR"):
+        # PDF text often renders the rupee sign as a letter I stuck to the digits (I2,00,00,000); approved as INR.
+        text = re.sub(r"(?<![A-Za-z])I(?=\s?\d)", "INR ", text)
+        currency = "INR" if compact(currency) == "I" else currency
     detected = re.findall(r"\b(INR|USD|EUR|GBP|Rs\.?|rupees)\b", text, re.I)
     currency = compact(currency).upper().rstrip(".") or (detected[0].upper().rstrip(".") if detected else None)
     currency = {"RS": "INR", "RUPEES": "INR", "₹": "INR"}.get(currency, currency)
@@ -341,7 +346,7 @@ def normalize_company(raw, documents=None, baseline=None, skipped=None, manual_p
             target['usable'] = ok
             if group == 'financials':
                 proof_quotes=' '.join(e['quote'] for e in rec['evidence']) if provenance[path]['basis']=='document_supported' else ''
-                currency_patterns={'INR':r'₹|\bINR\b|\bRs\.?|rupees','USD':r'\bUSD\b|US dollars','EUR':r'\bEUR\b|euros|€','GBP':r'\bGBP\b|British pounds|£'}
+                currency_patterns={'INR':r'₹|\bINR\b|\bRs\.?|rupees|(?-i:(?<![A-Za-z])I(?=\s?\d))','USD':r'\bUSD\b|US dollars','EUR':r'\bEUR\b|euros|€','GBP':r'\bGBP\b|British pounds|£'}
                 found_currencies=[c for c,pattern in currency_patterns.items() if re.search(pattern,proof_quotes,re.I)]
                 source_scales=re.findall(r'\b(lakhs?|lacs?|crores?|cr|millions?|billions?|thousands?)\b',proof_quotes,re.I)
                 scale_key=lambda s: {'lacs':'lakh','lac':'lakh','cr':'crore'}.get(s.lower().rstrip('s'),s.lower().rstrip('s'))
@@ -361,14 +366,14 @@ def normalize_company(raw, documents=None, baseline=None, skipped=None, manual_p
                     target['usable'] = False; issue(path+'.owner', 'Confirm whose financial information this is.', rec['amount_raw'])
                 if original and rec == old and provenance[path]['basis'] == 'document_supported':
                     quotes = ' '.join(e['quote'] for e in rec['evidence'])
-                    if re.search(r'\bassumed|\bfictional|\bsimulated|\bunverified|not\s+(?:audited|certified)',source_context(rec['evidence']),re.I):
+                    if re.search(r'\bassumed|\bfictional|\billustrative|\bsimulated|\bunverified|not\s+(?:audited|certified)',source_context(rec['evidence']),re.I):
                         target['usable']=False;target['value']=None;issue(path,'Source marks this financial information as assumed, fictional or uncertified. Correct or skip.',rec['amount_raw'])
                     literal = re.search(r'[+-]?\d[\d,]*(?:\.\d+)?', rec['amount_raw'])
                     numbers = [m.replace(',','') for m in re.findall(r'[+-]?\d[\d,]*(?:\.\d+)?', quotes)]
                     owner_pages = ' '.join(pages.get((e['document_id'],e['page']), '') for e in rec['evidence'])
                     if not literal or literal[0].replace(',','') not in numbers or identity(rec['owner']) not in identity(owner_pages):
                         target['usable'] = False; target['value'] = None; issue(path,'Amount or company owner is not supported by the cited content. Correct or skip.',rec['amount_raw'])
-                    if target.get('currency') == 'INR' and not re.search(r'₹|\bINR\b|\bRs\.?|rupees',quotes,re.I):
+                    if target.get('currency') == 'INR' and not re.search(r'₹|\bINR\b|\bRs\.?|rupees|(?-i:(?<![A-Za-z])I(?=\s?\d))',quotes,re.I):
                         target['usable'] = False; target['value'] = None; issue(path,'The quotation does not establish INR. Supply currency evidence or confirm as self-declared.',rec['amount_raw'])
                     if target.get('currency') in currency_patterns and target['currency'] not in found_currencies:
                         target['usable']=False;target['value']=None;issue(path,'The monetary currency is not supported by the cited content.',rec['currency'])
@@ -452,7 +457,7 @@ def normalize_company(raw, documents=None, baseline=None, skipped=None, manual_p
                 group,key=path.split('.');normalized[group][key]=None;issue(path,'The quotation does not establish this company count; EPF coverage is not total headcount.',value)
     # Keep conflicting periods visible rather than choosing the last document.
     for rec in normalized['financials']:
-        peers=[r for r in normalized['financials'] if r['kind']==rec['kind'] and identity(r['owner'])==identity(rec['owner']) and r.get('period')==rec.get('period') and r.get('as_of')==rec.get('as_of') and r.get('currency')==rec.get('currency')]
+        peers=[r for r in normalized['financials'] if r['kind']==rec['kind'] and identity(r['owner'])==identity(rec['owner']) and r.get('period')==rec.get('period') and r.get('financial_year')==rec.get('financial_year') and r.get('as_of')==rec.get('as_of') and r.get('currency')==rec.get('currency')]
         if len({r.get('value') for r in peers if r.get('value') is not None})>1:
             rec['usable']=False;issue('financials','Conflicting financial values for the same owner and period. Correct or skip the conflicting record.',rec['amount_raw'])
     issues=[i for i in issues if not any(i['path']==p or i['path'].startswith(p+'.') for p in skipped)]
@@ -505,7 +510,7 @@ def normalize_company(raw, documents=None, baseline=None, skipped=None, manual_p
     return normalized
 
 
-def projection(profile):
+def projection(profile, preferences=None, mode=None):
     name=profile['identity']['legal_name']; info=profile['identity'];business=profile['business'];experience=profile['experience']
     own=lambda owner: bool(owner) and identity(owner)==identity(name)
     completed=[p for p in experience['projects'] if p.get('usable') and own(p['owner']) and p['status']=='completed']
@@ -523,11 +528,76 @@ def projection(profile):
         'certifications':'\n'.join(f"{c['name']} | Holder: {c['holder']} | Scope: {c['scope']}" for c in credentials if 'iso' in c['name'].lower() or 'bis' in c['name'].lower()),
         'licenses_approvals':'\n'.join(f"{c['name']} | {c['scope']}" for c in credentials if 'iso' not in c['name'].lower() and 'bis' not in c['name'].lower()),
         'technical_staff':profile['resources']['technical_staff'],'equipment_facilities':profile['resources']['equipment_facilities']}
-    for kind,flag in [('startup','is_startup'),('msme','is_mse')]:
+    # Annual turnover: average of the latest (up to 3) consecutive usable INR financial years; net worth: the latest usable INR record.
+    def fy_start(rec):
+        try: return int(rec['period'][:4])
+        except (KeyError, TypeError, ValueError): return None
+    turnovers={}
+    for r in profile['financials']:
+        if r.get('usable') and own(r['owner']) and r['kind']=='turnover' and r.get('currency')=='INR' and r.get('value') is not None and fy_start(r) is not None:
+            turnovers.setdefault(fy_start(r),r)
+    if turnovers:
+        latest=max(turnovers);chosen=[latest]
+        while len(chosen)<3 and chosen[-1]-1 in turnovers: chosen.append(chosen[-1]-1)
+        result['annual_turnover_inr']=round(sum(turnovers[y]['value'] for y in chosen)/len(chosen),2)
+        result['turnover_financial_years']=', '.join(turnovers[y]['period'] for y in chosen)
+        result['turnover_years_used']=len(chosen)
+        if len(chosen)<3: result['turnover_note']=f"Average of {len(chosen)} usable financial year(s); fewer than 3 years are available."
+    own_turnover=[r for r in profile['financials'] if own(r['owner']) and r['kind']=='turnover']
+    if own_turnover and not turnovers:
+        reasons=list(dict.fromkeys(i['message'] for i in profile.get('issues',[]) if i['path'].startswith('financials')))[:2]
+        result['turnover_unusable_note']=f"{len(own_turnover)} turnover record(s) are in the profile but none is usable"+(f" ({' / '.join(reasons)})" if reasons else '')
+    def when(r):
+        if r.get('as_of'): return r['as_of']
+        try: return f"{int(r['financial_year'][:4])+1}-03-31"
+        except (KeyError, TypeError, ValueError): return ''
+    worths=[r for r in profile['financials'] if r.get('usable') and own(r['owner']) and r['kind']=='net_worth' and r.get('currency')=='INR' and r.get('value') is not None]
+    if worths:
+        newest=max(when(r) for r in worths);tied={r['value'] for r in worths if when(r)==newest}
+        if len(tied)==1: result['net_worth_inr']=tied.pop()
+    prefs=preferences if isinstance(preferences,dict) else {}
+    emd=prefs.get('max_emd_inr')
+    result['max_emd_inr']=float(emd) if isinstance(emd,(int,float)) and not isinstance(emd,bool) and emd>=0 else None
+    result['onboarding_mode']=mode if mode in ('Startup','MSME','Experienced Company') else None
+    # Years of experience: the stated count, else whole years since the incorporation date.
+    result['years_experience_source']=None
+    rejected_years=next((i['message'] for i in profile.get('issues',[]) if i['path']=='experience.stated_business_years'),None)
+    if experience['stated_business_years'] is None and rejected_years: result['years_experience_note']=f"years of experience were entered but not accepted ({rejected_years})"
+    years_proof=profile.get('provenance',{}).get('experience.stated_business_years',{})
+    if experience['stated_business_years'] is not None:
+        result['years_experience_source']='stated in profile ('+('document-supported' if years_proof.get('basis')=='document_supported' else 'self-declared')+')'
+    elif info.get('incorporation_date'):
+        try:
+            born=date.fromisoformat(info['incorporation_date']);today=date.today()
+            result['years_experience']=today.year-born.year-((today.month,today.day)<(born.month,born.day))
+            result['years_experience_source']='incorporation date '+info['incorporation_date']
+        except ValueError: pass
+    # Startup and MSE status are separate; each says what it rests on.
+    today_iso=date.today().isoformat()
+    def status(kind, label, proof_name, allowed_category):
         rec=profile['recognition'][kind];proof=profile.get('provenance',{}).get('recognition.'+kind,{})
-        if (rec['status']=='yes' and rec['number'] and proof.get('basis')=='document_supported'
-                and proof.get('review')=='confirmed' and (not rec['valid_until'] or rec['valid_until']>=date.today().isoformat())
-                and not any(i['path'].startswith('recognition.'+kind) for i in profile.get('issues',[]))
-                and (kind=='startup' or rec['category'] in ['Micro','Small'])):
-            result[flag]=True
+        out={'is':False,'basis':None,'number':rec['number'],'category':rec['category']}
+        live=rec['status']=='yes' and (not rec['valid_until'] or rec['valid_until']>=today_iso)
+        if live and not allowed_category(rec['category']):
+            out['note']='Medium enterprise recorded; it does not count as MSE.'
+        elif live:
+            verified=(rec['number'] and proof.get('basis')=='document_supported' and proof.get('review')=='confirmed'
+                      and not any(i['path'].startswith('recognition.'+kind) for i in profile.get('issues',[])))
+            out.update({'is':True,'basis':'document-verified' if verified else 'self-declared in profile'})
+        elif mode==label:
+            out.update({'is':True,'basis':'onboarding mode'})
+        if out['is'] and out['basis']!='document-verified': out['note']=f'Upload {proof_name} proof with the bid.'
+        return out
+    result['startup_status']=status('startup','Startup','DPIIT',lambda c: True)
+    result['mse_status']=status('msme','MSME','Udyam',lambda c: c in (None,'Micro','Small'))
+    if result['startup_status']['is']: result['is_startup']=True
+    if result['mse_status']['is']: result['is_mse']=True
     return result
+
+
+def facts_from_saved(saved):
+    """Profile facts for matching, computed from a saved company_profile.json (its company_profile_v1 block): the legacy projection plus
+    turnover, net worth, maximum EMD, years and the Startup / MSE status. None when the file has no company_profile_v1."""
+    block=(saved or {}).get('company_profile_v1')
+    if not isinstance(block,dict) or not isinstance(block.get('company'),dict): return None
+    return projection(block['company'],block.get('preferences'),block.get('mode'))

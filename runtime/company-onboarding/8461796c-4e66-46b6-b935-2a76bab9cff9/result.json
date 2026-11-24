@@ -1,0 +1,458 @@
+{
+  "companies": [
+    {
+      "draft": {
+        "identity": {
+          "legal_name": "NOVALANTIS LLP",
+          "entity_type": "Limited Liability Partnership",
+          "registration_number": "",
+          "incorporation_date": "13-10-2025",
+          "registered_address": "",
+          "head_office": "",
+          "pan": "",
+          "gstin": "09AAYFN9345D1ZL"
+        },
+        "business": {
+          "description": "Startup working in 'AI' Industry and 'NLP' sector as self-certified",
+          "products_services": [],
+          "capabilities": [],
+          "operating_regions": [],
+          "roles": []
+        },
+        "recognition": {
+          "startup": {
+            "status": "yes",
+            "number": "DIPP227097",
+            "category": null,
+            "registration_date": "13-10-2025",
+            "classification_date": null,
+            "valid_until": "12-10-2035",
+            "scope": "recognized as a startup by the Department for Promotion of Industry and Internal Trade",
+            "evidence": [
+              {
+                "document_id": "b4e941cb4b319f2c33b0ec4ae3b2642e9cf7a81a7de0c8b19159c7e4c351a83e",
+                "page": 1,
+                "quote": "CERTIFICATE NO:\n     DIPP227097\nThis is to certify that NOVALANTIS LLP incorporated as a Limited Liability Partnership on 13-10-2025, is recognized as a\n    startup by the Department for Promotion of Industry and Internal Trade. The startup is working in 'AI' Industry and 'NLP'\n                                                 sector as self-certified by them.\nThis certificate shall only be valid for the Entity up to Ten years from the date of its incorporation"
+              }
+            ]
+          },
+          "msme": {
+            "status": "unknown",
+            "number": "",
+            "category": null,
+            "registration_date": null,
+            "classification_date": null,
+            "valid_until": null,
+            "scope": "",
+            "evidence": []
+          }
+        },
+        "financials": [],
+        "experience": {
+          "stated_business_years": null,
+          "domain_experience": "AI and NLP sector",
+          "projects": []
+        },
+        "credentials": [],
+        "resources": {
+          "employee_count": null,
+          "technical_staff": "",
+          "equipment_facilities": "",
+          "epf_esi_references": ""
+        },
+        "evidence": [
+          {
+            "document_id": "b4e941cb4b319f2c33b0ec4ae3b2642e9cf7a81a7de0c8b19159c7e4c351a83e",
+            "page": 1,
+            "quote": "This is to certify that NOVALANTIS LLP incorporated as a Limited Liability Partnership on 13-10-2025",
+            "path": "identity.incorporation_date"
+          },
+          {
+            "document_id": "b4e941cb4b319f2c33b0ec4ae3b2642e9cf7a81a7de0c8b19159c7e4c351a83e",
+            "page": 1,
+            "quote": "The startup is working in 'AI' Industry and 'NLP' sector as self-certified by them.",
+            "path": "business.description"
+          },
+          {
+            "document_id": "b4e941cb4b319f2c33b0ec4ae3b2642e9cf7a81a7de0c8b19159c7e4c351a83e",
+            "page": 1,
+            "quote": "CERTIFICATE NO:\n     DIPP227097",
+            "path": "recognition.startup.number"
+          },
+          {
+            "document_id": "56f1ba09e120f81bcefeffddee5c702f175245a696771ffed7f844c998f91b00",
+            "page": 1,
+            "quote": "Legal Name              NOVALANTIS LLP",
+            "path": "identity.legal_name"
+          },
+          {
+            "document_id": "56f1ba09e120f81bcefeffddee5c702f175245a696771ffed7f844c998f91b00",
+            "page": 1,
+            "quote": "Limited Liability Partnership",
+            "path": "identity.entity_type"
+          },
+          {
+            "document_id": "56f1ba09e120f81bcefeffddee5c702f175245a696771ffed7f844c998f91b00",
+            "page": 1,
+            "quote": "Goods and Services Tax Identification Number: 09AAYFN9345D1ZL",
+            "path": "identity.gstin"
+          }
+        ]
+      },
+      "preview": {
+        "identity": {
+          "legal_name": "NOVALANTIS LLP",
+          "entity_type": "Limited Liability Partnership",
+          "registration_number": "",
+          "incorporation_date": "2025-10-13",
+          "registered_address": "",
+          "head_office": "",
+          "pan": "",
+          "gstin": ""
+        },
+        "business": {
+          "description": "Startup working in 'AI' Industry and 'NLP' sector as self-certified",
+          "products_services": [],
+          "capabilities": [],
+          "operating_regions": [],
+          "roles": []
+        },
+        "recognition": {
+          "startup": {
+            "status": "unknown",
+            "number": "DIPP227097",
+            "category": null,
+            "registration_date": "2025-10-13",
+            "classification_date": null,
+            "valid_until": null,
+            "scope": "recognized as a startup by the Department for Promotion of Industry and Internal Trade",
+            "evidence": [
+              {
+                "document_id": "b4e941cb4b319f2c33b0ec4ae3b2642e9cf7a81a7de0c8b19159c7e4c351a83e",
+                "page": 1,
+                "quote": "CERTIFICATE NO:\n     DIPP227097\nThis is to certify that NOVALANTIS LLP incorporated as a Limited Liability Partnership on 13-10-2025, is recognized as a\n    startup by the Department for Promotion of Industry and Internal Trade. The startup is working in 'AI' Industry and 'NLP'\n                                                 sector as self-certified by them.\nThis certificate shall only be valid for the Entity up to Ten years from the date of its incorporation"
+              }
+            ]
+          },
+          "msme": {
+            "status": "unknown",
+            "number": "",
+            "category": null,
+            "registration_date": null,
+            "classification_date": null,
+            "valid_until": null,
+            "scope": "",
+            "evidence": []
+          }
+        },
+        "financials": [],
+        "experience": {
+          "stated_business_years": null,
+          "domain_experience": "",
+          "projects": []
+        },
+        "credentials": [],
+        "resources": {
+          "employee_count": null,
+          "technical_staff": "",
+          "equipment_facilities": "",
+          "epf_esi_references": ""
+        },
+        "evidence": [
+          {
+            "document_id": "b4e941cb4b319f2c33b0ec4ae3b2642e9cf7a81a7de0c8b19159c7e4c351a83e",
+            "page": 1,
+            "quote": "This is to certify that NOVALANTIS LLP incorporated as a Limited Liability Partnership on 13-10-2025",
+            "path": "identity.incorporation_date"
+          },
+          {
+            "document_id": "b4e941cb4b319f2c33b0ec4ae3b2642e9cf7a81a7de0c8b19159c7e4c351a83e",
+            "page": 1,
+            "quote": "The startup is working in 'AI' Industry and 'NLP' sector as self-certified by them.",
+            "path": "business.description"
+          },
+          {
+            "document_id": "b4e941cb4b319f2c33b0ec4ae3b2642e9cf7a81a7de0c8b19159c7e4c351a83e",
+            "page": 1,
+            "quote": "CERTIFICATE NO:\n     DIPP227097",
+            "path": "recognition.startup.number"
+          },
+          {
+            "document_id": "56f1ba09e120f81bcefeffddee5c702f175245a696771ffed7f844c998f91b00",
+            "page": 1,
+            "quote": "Legal Name              NOVALANTIS LLP",
+            "path": "identity.legal_name"
+          },
+          {
+            "document_id": "56f1ba09e120f81bcefeffddee5c702f175245a696771ffed7f844c998f91b00",
+            "page": 1,
+            "quote": "Limited Liability Partnership",
+            "path": "identity.entity_type"
+          },
+          {
+            "document_id": "56f1ba09e120f81bcefeffddee5c702f175245a696771ffed7f844c998f91b00",
+            "page": 1,
+            "quote": "Goods and Services Tax Identification Number: 09AAYFN9345D1ZL",
+            "path": "identity.gstin"
+          }
+        ],
+        "version": 1,
+        "provenance": {
+          "identity.legal_name": {
+            "basis": "document_supported",
+            "review": "unreviewed",
+            "evidence": [
+              {
+                "document_id": "56f1ba09e120f81bcefeffddee5c702f175245a696771ffed7f844c998f91b00",
+                "page": 1,
+                "quote": "Legal Name              NOVALANTIS LLP"
+              }
+            ]
+          },
+          "identity.entity_type": {
+            "basis": "document_supported",
+            "review": "unreviewed",
+            "evidence": [
+              {
+                "document_id": "56f1ba09e120f81bcefeffddee5c702f175245a696771ffed7f844c998f91b00",
+                "page": 1,
+                "quote": "Limited Liability Partnership"
+              }
+            ]
+          },
+          "identity.registration_number": {
+            "basis": "unknown",
+            "review": "unreviewed",
+            "evidence": []
+          },
+          "identity.incorporation_date": {
+            "basis": "document_supported",
+            "review": "unreviewed",
+            "evidence": [
+              {
+                "document_id": "b4e941cb4b319f2c33b0ec4ae3b2642e9cf7a81a7de0c8b19159c7e4c351a83e",
+                "page": 1,
+                "quote": "This is to certify that NOVALANTIS LLP incorporated as a Limited Liability Partnership on 13-10-2025"
+              }
+            ]
+          },
+          "identity.registered_address": {
+            "basis": "unknown",
+            "review": "unreviewed",
+            "evidence": []
+          },
+          "identity.head_office": {
+            "basis": "unknown",
+            "review": "unreviewed",
+            "evidence": []
+          },
+          "identity.pan": {
+            "basis": "unknown",
+            "review": "unreviewed",
+            "evidence": []
+          },
+          "identity.gstin": {
+            "basis": "unknown",
+            "review": "unreviewed",
+            "evidence": []
+          },
+          "business.description": {
+            "basis": "document_supported",
+            "review": "unreviewed",
+            "evidence": [
+              {
+                "document_id": "b4e941cb4b319f2c33b0ec4ae3b2642e9cf7a81a7de0c8b19159c7e4c351a83e",
+                "page": 1,
+                "quote": "The startup is working in 'AI' Industry and 'NLP' sector as self-certified by them."
+              }
+            ]
+          },
+          "business.products_services": {
+            "basis": "unknown",
+            "review": "unreviewed",
+            "evidence": []
+          },
+          "business.capabilities": {
+            "basis": "unknown",
+            "review": "unreviewed",
+            "evidence": []
+          },
+          "business.operating_regions": {
+            "basis": "unknown",
+            "review": "unreviewed",
+            "evidence": []
+          },
+          "business.roles": {
+            "basis": "unknown",
+            "review": "unreviewed",
+            "evidence": []
+          },
+          "resources.employee_count": {
+            "basis": "unknown",
+            "review": "unreviewed",
+            "evidence": []
+          },
+          "resources.technical_staff": {
+            "basis": "unknown",
+            "review": "unreviewed",
+            "evidence": []
+          },
+          "resources.equipment_facilities": {
+            "basis": "unknown",
+            "review": "unreviewed",
+            "evidence": []
+          },
+          "resources.epf_esi_references": {
+            "basis": "unknown",
+            "review": "unreviewed",
+            "evidence": []
+          },
+          "recognition.startup": {
+            "basis": "unknown",
+            "review": "unreviewed",
+            "evidence": []
+          },
+          "recognition.msme": {
+            "basis": "unknown",
+            "review": "unreviewed",
+            "evidence": []
+          },
+          "experience.stated_business_years": {
+            "basis": "unknown",
+            "review": "unreviewed",
+            "evidence": []
+          },
+          "experience.domain_experience": {
+            "basis": "unknown",
+            "review": "unreviewed",
+            "evidence": []
+          }
+        },
+        "issues": [
+          {
+            "path": "identity.gstin",
+            "message": "Supporting quotation is missing or does not match the uploaded page. Correct or skip this value.",
+            "candidate": "09AAYFN9345D1ZL"
+          },
+          {
+            "path": "recognition.startup",
+            "message": "Supporting quotation is missing or does not match the uploaded page. Correct or skip this value.",
+            "candidate": {
+              "status": "yes",
+              "number": "DIPP227097",
+              "category": null,
+              "registration_date": "13-10-2025",
+              "classification_date": null,
+              "valid_until": "12-10-2035",
+              "scope": "recognized as a startup by the Department for Promotion of Industry and Internal Trade",
+              "evidence": [
+                {
+                  "document_id": "b4e941cb4b319f2c33b0ec4ae3b2642e9cf7a81a7de0c8b19159c7e4c351a83e",
+                  "page": 1,
+                  "quote": "CERTIFICATE NO:\n     DIPP227097\nThis is to certify that NOVALANTIS LLP incorporated as a Limited Liability Partnership on 13-10-2025, is recognized as a\n    startup by the Department for Promotion of Industry and Internal Trade. The startup is working in 'AI' Industry and 'NLP'\n                                                 sector as self-certified by them.\nThis certificate shall only be valid for the Entity up to Ten years from the date of its incorporation"
+                }
+              ]
+            }
+          },
+          {
+            "path": "experience.domain_experience",
+            "message": "Supporting quotation is missing or does not match the uploaded page. Correct or skip this value.",
+            "candidate": "AI and NLP sector"
+          },
+          {
+            "path": "recognition.startup.valid_until",
+            "message": "Confirm day/month order using an ISO date (YYYY-MM-DD).",
+            "candidate": "12-10-2035"
+          }
+        ]
+      },
+      "legacy": {
+        "company_name": "NOVALANTIS LLP",
+        "registration_number": "",
+        "legal_entity_type": "Limited Liability Partnership",
+        "description": "Startup working in 'AI' Industry and 'NLP' sector as self-certified",
+        "head_office": "",
+        "operating_regions": "",
+        "employee_count": null,
+        "years_experience": 1,
+        "annual_turnover_inr": null,
+        "turnover_financial_years": "",
+        "net_worth_inr": null,
+        "financial_capacity": "",
+        "tax_registrations": "",
+        "completed_projects": "",
+        "certifications": "",
+        "licenses_approvals": "",
+        "technical_staff": "",
+        "equipment_facilities": "",
+        "max_emd_inr": null,
+        "onboarding_mode": null,
+        "years_experience_source": "incorporation date 2025-10-13",
+        "startup_status": {
+          "is": false,
+          "basis": null,
+          "number": "DIPP227097",
+          "category": null
+        },
+        "mse_status": {
+          "is": false,
+          "basis": null,
+          "number": "",
+          "category": null
+        }
+      },
+      "suggested_mode": "Experienced Company",
+      "mode_basis": "no DPIIT or Udyam recognition found in the documents"
+    }
+  ],
+  "warnings": [
+    "20afc55a-59fe-4bc5-8f86-e00440bdfb67.pdf, page 1: scanned content could not be read. Complete missing information manually.",
+    "20afc55a-59fe-4bc5-8f86-e00440bdfb67.pdf, page 2: scanned content could not be read. Complete missing information manually."
+  ],
+  "timing": {
+    "native_seconds": 0.36334437597543,
+    "ocr_seconds": 2.3667002096772194e-05,
+    "duplicates": 0,
+    "pages": 6,
+    "ocr_pages": 2,
+    "unique_documents": 3,
+    "ingest_seconds": 0.38015108404215425,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "api_seconds": 9.888469125027768,
+    "usage": {
+      "input_tokens": 3389,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        }
+      },
+      "output_tokens": 847,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 4236
+    },
+    "logical_calls": 1,
+    "total_seconds": 10.712854292010888
+  },
+  "sources": [
+    {
+      "document_id": "b4e941cb4b319f2c33b0ec4ae3b2642e9cf7a81a7de0c8b19159c7e4c351a83e",
+      "filename": "DIPP227097_NOVALANTIS_LLP_RECOGNITION_48631297588602113.pdf",
+      "section": "recognition"
+    },
+    {
+      "document_id": "d32647c961ba49bd3df06fbe09ae3a4a2cd476eeafedcd44c518aec01f26e719",
+      "filename": "UDYAM MSME CERTIFICATE - NOVALANTIS(NEW).pdf",
+      "section": "recognition"
+    },
+    {
+      "document_id": "56f1ba09e120f81bcefeffddee5c702f175245a696771ffed7f844c998f91b00",
+      "filename": "AA090226001081V_RC12022026.pdf",
+      "section": "company"
+    }
+  ]
+}

@@ -26,7 +26,7 @@ def test_rupee_prefix_and_compact_year():
     with pytest.raises(ValueError):money('USD 100','INR')
 
 
-@pytest.mark.parametrize('raw,currency', [('I2,00,00,000',None),('12,345,67','INR'),('2 and 3','INR')])
+@pytest.mark.parametrize('raw,currency', [('12,345,67','INR'),('2 and 3','INR')])
 def test_ambiguous_money(raw,currency):
     with pytest.raises(ValueError):money(raw,currency)
 
@@ -70,17 +70,17 @@ def test_edit_loses_document_provenance():
 def test_medium_and_startup_are_independent():
     raw=company();raw['recognition']['msme'].update(status='yes',number='UDYAM-MH-01-1234567',category='Medium')
     raw['recognition']['startup'].update(status='yes',number='DIPP12345')
-    p=normalize_company(raw);assert p['recognition']['msme']['category']=='Medium';assert p['recognition']['startup']['status']=='yes';legacy=projection(p);assert 'udyam' not in str(legacy).lower();assert 'startup' not in str(legacy).lower()
+    p=normalize_company(raw);assert p['recognition']['msme']['category']=='Medium';assert p['recognition']['startup']['status']=='yes';legacy=projection(p);assert 'is_mse' not in legacy and legacy['mse_status']['is'] is False and 'Medium' in legacy['mse_status']['note'];assert legacy['startup_status']['is'] is True and legacy['startup_status']['basis']=='self-declared in profile'
 
 
 def test_financial_owner_and_period_not_collapsed():
     raw=company();raw['financials']=[{'kind':'turnover','amount_raw':'2 crore','currency':'INR','financial_year':'2023-24','owner':'Example Industrial LLP'},{'kind':'turnover','amount_raw':'9 crore','currency':'INR','financial_year':'2023-24','owner':'Other OEM Ltd'}]
-    p=normalize_company(raw);assert len(p['financials'])==2;assert projection(p)['annual_turnover_inr'] is None
+    p=normalize_company(raw);assert len(p['financials'])==2;assert projection(p)['annual_turnover_inr']==20000000.0 and projection(p)['turnover_financial_years']=='2023-24'
 
 
 def test_order_is_not_completion_and_networth_not_funding():
     raw=company();raw['experience']['projects']=[{'title':'Pump supply','owner':'Example Industrial LLP','status':'ordered'}];raw['financials']=[{'kind':'net_worth','amount_raw':'80 lakh','currency':'INR','owner':'Example Industrial LLP'}]
-    p=projection(normalize_company(raw));assert p['completed_projects']=='';assert p['financial_capacity']=='';assert p['net_worth_inr'] is None
+    p=projection(normalize_company(raw));assert p['completed_projects']=='';assert p['financial_capacity']=='';assert p['net_worth_inr']==8000000.0
 
 
 def test_complementary_project_reference_merge():
@@ -207,8 +207,8 @@ def test_reordered_and_merged_records_keep_correct_provenance():
 
 
 def test_fy_and_review_input_paths_survive_unknown_currency_dedup():
-    raw=company();record={'kind':'turnover','amount_raw':'I2,00,000','financial_year':'2023-24','owner':'Example Industrial LLP'}
-    raw['financials']=[record,record,{**record,'financial_year':'2024-25','amount_raw':'I3,00,000'}]
+    raw=company();record={'kind':'turnover','amount_raw':'2,00,000','financial_year':'2023-24','owner':'Example Industrial LLP'}
+    raw['financials']=[record,record,{**record,'financial_year':'2024-25','amount_raw':'3,00,000'}]
     p=normalize_company(raw,[],raw)
     assert len(p['financials'])==2;assert p['financials'][1]['period']=='2024-25';assert p['financials'][1]['value'] is None
     assert any(i.get('input_path')=='financials.2' and i['path']=='financials.1' for i in p['issues'])
@@ -237,11 +237,11 @@ def test_document_supported_recognition_projects_only_positive_reviewed_flags():
     raw['recognition']['startup'].update(status='yes',number='DIPP12345',evidence=[{'document_id':'a','page':1,'quote':startup}])
     raw['recognition']['msme'].update(status='yes',number='UDYAM-MH-01-1234567',category='Small',evidence=[{'document_id':'a','page':1,'quote':msme}])
     pages=[{'document_id':'a','pages':[{'page':1,'text':'Example Industrial LLP\n'+startup+'\n'+msme}]}]
-    draft=projection(normalize_company(raw,pages,raw));assert 'is_startup' not in draft and 'is_mse' not in draft
-    published=projection(normalize_company(raw,pages,raw,reviewed=True));assert published['is_startup'] is True and published['is_mse'] is True
+    draft=projection(normalize_company(raw,pages,raw));assert draft['startup_status']['basis']=='self-declared in profile' and draft['mse_status']['basis']=='self-declared in profile'
+    published=projection(normalize_company(raw,pages,raw,reviewed=True));assert published['is_startup'] is True and published['is_mse'] is True and published['startup_status']['basis']=='document-verified' and published['mse_status']['basis']=='document-verified'
     raw['recognition']['msme']['category']='Medium'
     published=projection(normalize_company(raw,pages,raw,reviewed=True));assert 'is_mse' not in published
-    assert 'is_startup' not in projection(normalize_company(raw,reviewed=True))
+    assert projection(normalize_company(raw,reviewed=True))['startup_status']['basis']=='self-declared in profile'
 
 
 def test_date_and_amount_normalization_remain_separate():
@@ -255,3 +255,99 @@ def test_skipped_credential_status_is_not_published_as_held():
     p=normalize_company(raw,skipped=['credentials.0.status'],reviewed=True)
     assert p['credentials'][0]['status']=='unknown' and not p['credentials'][0]['usable']
     assert p['provenance']['credentials.0']['review']=='skipped';assert projection(p)['certifications']==''
+
+
+def test_currency_spellings_and_rupee_glyph():
+    for raw,currency in [('₹5,00,000',None),('Rs 5,00,000',None),('Rs. 5,00,000',None),('INR 5,00,000',None),('inr 5,00,000',None),('Rupees 5,00,000',None),('Indian Rupees 5,00,000',None),('5,00,000 Indian Rupees',None),('INR 5 Lakhs',None),('I5,00,000',None),('I 5,00,000','I')]:
+        assert money(raw,currency)==(500000.0,'INR'),raw
+    with pytest.raises(ValueError):money('5,00,000')
+
+
+def _fin(kind,raw,year=None,**extra):
+    return {'kind':kind,'amount_raw':raw,'currency':'INR','financial_year':year,'owner':'Example Industrial LLP',**extra}
+
+
+def test_projection_turnover_average_net_worth_emd_mode_and_years():
+    raw=company();raw['financials']=[_fin('turnover','1 crore','2021-22'),_fin('turnover','2 crore','2022-23'),_fin('turnover','3 crore','2023-24'),_fin('turnover','6 crore','2024-25'),_fin('net_worth','50 lakh','2023-24'),_fin('net_worth','80 lakh','2024-25')]
+    raw['experience']['stated_business_years']=4
+    facts=projection(normalize_company(raw),{'max_emd_inr':500000},'Experienced Company')
+    assert facts['annual_turnover_inr']==pytest.approx(110000000/3) and facts['turnover_financial_years']=='2024-25, 2023-24, 2022-23' and facts['turnover_years_used']==3 and 'turnover_note' not in facts
+    assert facts['net_worth_inr']==8000000.0 and facts['max_emd_inr']==500000.0 and facts['onboarding_mode']=='Experienced Company'
+    assert facts['years_experience']==4 and facts['years_experience_source'].startswith('stated in profile')
+    assert facts['startup_status']['is'] is False and facts['mse_status']['is'] is False and 'is_startup' not in facts and 'is_mse' not in facts
+    assert projection(normalize_company(raw),{'max_emd_inr':0})['max_emd_inr']==0.0 and projection(normalize_company(raw))['max_emd_inr'] is None
+
+
+def test_projection_turnover_needs_consecutive_years_and_flags_fewer_than_three():
+    raw=company();raw['financials']=[_fin('turnover','1 crore','2020-21'),_fin('turnover','4 crore','2023-24'),_fin('turnover','2 crore','2022-23')]
+    facts=projection(normalize_company(raw))
+    assert facts['annual_turnover_inr']==30000000.0 and facts['turnover_years_used']==2 and 'fewer than 3' in facts['turnover_note']
+
+
+def test_projection_years_fall_back_to_incorporation_date():
+    raw=company();raw['identity']['incorporation_date']='2020-01-01'
+    facts=projection(normalize_company(raw))
+    assert facts['years_experience']>=6 and facts['years_experience_source']=='incorporation date 2020-01-01'
+
+
+def test_startup_and_mse_status_are_separate_with_basis():
+    raw=company()
+    assert projection(normalize_company(raw),None,'Startup')['startup_status']=={'is':True,'basis':'onboarding mode','number':'','category':None,'note':'Upload DPIIT proof with the bid.'}
+    facts=projection(normalize_company(raw),None,'Startup');assert facts['mse_status']['is'] is False and facts['is_startup'] is True and 'is_mse' not in facts
+    facts=projection(normalize_company(raw),None,'MSME');assert facts['mse_status']['basis']=='onboarding mode' and facts['startup_status']['is'] is False
+    assert projection(normalize_company(raw),None,'Experienced Company')['startup_status']['is'] is False
+    raw['recognition']['msme'].update(status='yes',number='UDYAM-MH-01-1234567',category='Medium')
+    assert projection(normalize_company(raw),None,'MSME')['mse_status']['is'] is False
+    raw['recognition']['msme'].update(category='Micro')
+    assert projection(normalize_company(raw))['mse_status']['basis']=='self-declared in profile'
+
+
+def test_facts_from_saved_reads_mode_and_preferences():
+    from company_profile import facts_from_saved
+    saved={'company_profile_v1':{'mode':'Startup','preferences':{'max_emd_inr':500000},'company':normalize_company(company())}}
+    facts=facts_from_saved(saved);assert facts['max_emd_inr']==500000.0 and facts['startup_status']['basis']=='onboarding mode'
+    assert facts_from_saved({'company_name':'x'}) is None
+
+
+def test_financial_record_marked_illustrative_is_unusable():
+    quote='FY 2025-26    I2,00,00,000 - illustrative profile value'
+    pages=[{'document_id':'a','pages':[{'page':1,'text':'Example Industrial LLP\n'+quote}]}]
+    raw=company();raw['financials']=[{'kind':'turnover','amount_raw':'I2,00,00,000','financial_year':'2025-26','owner':'Example Industrial LLP','evidence':[{'document_id':'a','page':1,'quote':quote}]}]
+    p=normalize_company(raw,pages,raw);record=p['financials'][0]
+    assert record['usable'] is False and record['value'] is None
+    assert any('assumed, fictional or uncertified' in i['message'] for i in p['issues'])
+    assert projection(p)['annual_turnover_inr'] is None
+
+
+def _job(tmp_path, raw, quote_lines):
+    page={'document_id':'a','pages':[{'page':1,'text':'Example Industrial LLP\n'+'\n'.join(quote_lines)}]}
+    (tmp_path/'raw.json').write_text(json.dumps({'companies':[raw]}),encoding='utf-8')
+    (tmp_path/'documents.json').write_text(json.dumps([{**page,'filename':'x.pdf','section':'company'}]),encoding='utf-8')
+    return tmp_path
+
+
+def test_reviewed_values_the_source_calls_assumed_are_kept_as_self_declared(tmp_path):
+    lines=['Years in business    5 years - assumed','FY 2024-25    Rs 2,00,00,000 - illustrative profile value']
+    raw=company();raw['experience']['stated_business_years']=5
+    raw['evidence']=[{'path':'experience.stated_business_years','document_id':'a','page':1,'quote':lines[0]}]
+    raw['financials']=[{'kind':'turnover','amount_raw':'Rs 2,00,00,000','currency':'INR','financial_year':'2024-25','owner':'Example Industrial LLP','evidence':[{'document_id':'a','page':1,'quote':lines[1]}]}]
+    job=_job(tmp_path,raw,lines)
+    held=prepare({'company':raw,'subject_index':0,'reviewed':False},job)
+    assert held['legacy']['years_experience'] is None and held['legacy']['annual_turnover_inr'] is None and held['auto_self_declared']==[]
+    assert 'none is usable' in held['legacy']['turnover_unusable_note'] and 'not accepted' in held['legacy']['years_experience_note']
+    done=prepare({'company':raw,'subject_index':0,'reviewed':True},job)
+    assert done['legacy']['years_experience']==5 and done['legacy']['years_experience_source']=='stated in profile (self-declared)'
+    assert done['legacy']['annual_turnover_inr']==20000000.0 and done['profile']['provenance']['experience.stated_business_years']['basis']=='self_declared'
+    assert set(done['auto_self_declared'])>={'experience.stated_business_years','financials.0'}
+    skipped=prepare({'company':raw,'subject_index':0,'reviewed':True,'skipped':['experience.stated_business_years','financials.0']},job)
+    assert skipped['legacy']['years_experience'] is None and skipped['legacy']['annual_turnover_inr'] is None
+
+
+def test_other_problems_are_not_auto_confirmed(tmp_path):
+    lines=['FY 2024-25    Rs 2,00,00,000 - fictional']
+    raw=company();raw['financials']=[{'kind':'turnover','amount_raw':'Rs 2,00,00,000','currency':'INR','financial_year':'2024-25','owner':'','evidence':[{'document_id':'a','page':1,'quote':lines[0]}]},
+                                      {'kind':'turnover','amount_raw':'Rs 9,00,00,000','currency':'INR','financial_year':'2023-24','owner':'Example Industrial LLP','evidence':[{'document_id':'a','page':1,'quote':'a line that is not on the page'}]}]
+    done=prepare({'company':raw,'subject_index':0,'reviewed':True},_job(tmp_path,raw,lines))
+    assert done['legacy']['annual_turnover_inr'] is None
+    assert any('Confirm whose financial information' in i['message'] for i in done['profile']['issues'])
+

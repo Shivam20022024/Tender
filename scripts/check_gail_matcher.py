@@ -1,6 +1,9 @@
 """Acceptance checks for gail_matcher.py. Run from the repo root with the TenderCrawl venv:
-    .venv/bin/python scripts/check_gail_matcher.py
+    .venv/bin/python scripts/check_gail_matcher.py [--mock | --live]
 Read-only: it never writes any file.
+Engine: by default the legacy (rule-based) engine is used and the direct score_tender() results are compared with the stored report, so the script never
+calls OpenAI. --mock runs the OpenAI engine with a deterministic fake client (no network, no cost) and checks row shape and statuses only. --live runs the
+real OpenAI engine (shape and statuses only): it first prints the estimated calls, tokens and cost and asks for "yes".
 """
 from __future__ import annotations
 
@@ -12,7 +15,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
+sys.path.insert(0, str(ROOT / "tests"))
+
 import eligibility_matcher as em  # noqa: E402
+import fake_openai_client as fake  # noqa: E402
 import gail_matcher as gm  # noqa: E402
 
 GAIL_ONLY = {"source", "gail_tender_id", "gail_reference_no", "gail_documents", "gail_corrigenda", "gail_evidence", "also_on_gem", "keyword_match"}
@@ -38,7 +44,20 @@ def show(title, row):
     print("  gail_evidence categories:", {k: len(v) for k, v in row["gail_evidence"].items()}, "| docs:", len(row["gail_documents"]))
 
 
+def shape_problems(row: dict) -> list:
+    """Row shape and statuses only (used when the engine is not the one that produced the stored report)."""
+    out = []
+    for r in row["potential_requirements"]:
+        if not {"category", "clause", "status", "reason", "criterion_tier"} <= set(r):
+            out.append("row without all keys: %s" % r.get("category"))
+        if r.get("status") not in ("Potentially meets", "Potentially does not meet", "Needs verification"):
+            out.append("invalid status %r in %s" % (r.get("status"), r.get("category")))
+    return out
+
+
 def main() -> int:
+    mode = "live" if "--live" in sys.argv else "mock" if "--mock" in sys.argv else "legacy"
+    print("(engine: %s%s)" % (mode, "; no OpenAI call is made" if mode != "live" else "; real OpenAI calls after your confirmation"))
     report = json.loads((ROOT / "gail_eligibility_results.json").read_text(encoding="utf-8"))
     rows = report["results"]
     print("tenders evaluated:", report["tenders_evaluated"], "| with text:", report["pdfs_with_extractable_text"],
@@ -61,6 +80,23 @@ def main() -> int:
     terms = em.profile_terms(em.profile_corpus(profile))
     data = gm.GailData(gm.gail_root())
     bad = 0
+    if mode == "legacy":
+        fake.pin_engine(em, "legacy")
+    else:
+        import importlib
+        import openai_matcher as om
+        fake.pin_engine(em, "openai")
+        state = fake.install_mock(om)
+        if mode == "live":
+            for rec in data.tenders:                         # a mock pass only to count what a real run would send
+                inputs = gm.build_inputs(data, rec)
+                stored = next(r for r in rows if r["gail_tender_id"] == inputs["tender_id"])
+                pre = [r for r in stored["potential_requirements"][:1] if r.get("category") == gm.KEYWORD_ROW]
+                em.score_tender(inputs["tender"], inputs["pdf_text"], inputs["pdf_status"], profile, terms, corrigendum_text=inputs["corrigendum_text"],
+                                bid_parameters=inputs["bid_parameters"], corrigendum_entries=inputs["corrigendum_entries"], extra_texts=gm.gail_extra_texts(data, inputs), pre_rows=pre)
+            if not fake.confirm_live(fake.estimate(state)):
+                return 1
+            importlib.reload(om)                             # the real client again
     for rec in data.tenders:
         inputs = gm.build_inputs(data, rec)
         stored = next(r for r in rows if r["gail_tender_id"] == inputs["tender_id"])
@@ -69,6 +105,12 @@ def main() -> int:
         direct = em.score_tender(inputs["tender"], inputs["pdf_text"], inputs["pdf_status"], profile, terms,
                                  corrigendum_text=inputs["corrigendum_text"], bid_parameters=inputs["bid_parameters"],
                                  corrigendum_entries=inputs["corrigendum_entries"], extra_texts=gm.gail_extra_texts(data, inputs), pre_rows=pre)
+        if mode != "legacy":
+            problems = shape_problems(direct)
+            bad += len(problems)
+            for problem in problems[:3]:
+                print("shape problem:", inputs["tender_id"], problem)
+            continue
         if {k: v for k, v in stored.items() if k not in GAIL_ONLY} != direct:
             bad += 1
         # the score never depends on corrigendum text or parameters (compared only when Stage-2 ran for both)
@@ -79,7 +121,7 @@ def main() -> int:
             if plain[key] != stored[key]:
                 bad += 1
                 print("score field differs:", inputs["tender_id"], key)
-    print("\nadapter vs direct score_tender(): %d mismatch(es) over %d tenders" % (bad, len(data.tenders)))
+    print("\n%s: %d mismatch(es) over %d tenders" % ("adapter vs direct score_tender()" if mode == "legacy" else "row shape and statuses", bad, len(data.tenders)))
     return 1 if bad else 0
 
 

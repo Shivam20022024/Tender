@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "frontend/src/routes/Eligibility.tsx"
+        ],
+        "createdAt": "2026-11-20T09:30:54.684Z",
+        "reason": "user confirmed: keep the existing quote-style border on evidence snippets unchanged"
+      }
+    ]
+  }
+}

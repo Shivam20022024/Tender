@@ -107,21 +107,27 @@ function classification(row: MatchResult): TenderReportModel["classification"] {
   const company = record(assessment.company_status) ? assessment.company_status : {};
   const found: string[] = [], details: string[] = [], evidence: string[] = [];
   let anyRecorded = false;
+  const bases: string[] = [];
+  const recordedMode = (assessment as Record<string, unknown>).onboarding_mode;
+  const mode = typeof recordedMode === "string" ? recordedMode : "";
   for (const [key, label] of [["startup", "Startup"], ["mse", "MSE"]] as const) {
     const status = record(company[key]) ? company[key] : {};
     const beneficiary = record(assessment[key]) ? assessment[key] : {};
     const flag = typeof status.is === "boolean" ? status.is : typeof beneficiary.company_is === "boolean" ? beneficiary.company_is : undefined;
     if (flag !== undefined) anyRecorded = true;
-    if (flag === true) found.push(label);
-    details.push(`${label}: ${flag === true ? "identified by matcher" : flag === false ? "not identified by matcher; not proof of non-recognition" : "not recorded"}.`);
+    const basis = typeof status.basis === "string" ? status.basis : "";
+    if (flag === true) { found.push(label); if (basis) bases.push(basis); }
+    details.push(`${label}: ${flag === true ? (basis ? `yes — ${basis}` : "identified by matcher") : flag === false ? "not identified by matcher; not proof of non-recognition" : "not recorded"}.`);
     evidence.push(...strings(status.evidence).map((text) => `${label}: ${text}`), ...strings(status.notes).map((text) => `${label}: ${text}`));
     if (typeof status.is === "boolean" && typeof beneficiary.company_is === "boolean" && status.is !== beneficiary.company_is) {
       details.push(`${label}: stored recognition indicators disagree; manual review required.`);
     }
   }
   return {
-    summary: !anyRecorded ? "Not available in this assessment" : found.length ? `${found.join(" and ")} — matcher-recorded` : "No recognition identified by matcher",
-    details: anyRecorded ? [...details, "Recognition is not document-verified. Onboarding mode (including Experienced) and Micro/Small/Medium category are not recorded."] : [],
+    summary: !anyRecorded ? "Not available in this assessment" : found.length ? `${found.join(" and ")} — ${bases.length ? [...new Set(bases)].join(", ") : "matcher-recorded"}` : `No recognition identified${mode ? ` (onboarding mode: ${mode})` : " by matcher"}`,
+    details: anyRecorded ? [...details, ...(mode || bases.length
+      ? [`Onboarding mode: ${mode || "not recorded"}.${bases.some((b) => b !== "document-verified") ? " Where the basis is self-declared or the onboarding mode, upload the DPIIT / Udyam proof with the bid." : ""}`]
+      : ["Recognition is not document-verified. Onboarding mode (including Experienced) and Micro/Small/Medium category are not recorded."])] : [],
     evidence,
   };
 }

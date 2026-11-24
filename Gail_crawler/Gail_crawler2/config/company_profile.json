@@ -1,0 +1,57 @@
+
+{
+  "company": {
+    "name": "",
+    "description": "",
+    "industry": [],
+    "business_activities": []
+  },
+
+  "offerings": {
+    "products": [],
+    "services": [],
+    "solutions": []
+  },
+
+  "capabilities": {
+    "technical_skills": [],
+    "equipment": [],
+    "technology": [],
+    "manpower": []
+  },
+
+  "experience": {
+    "years_in_business": null,
+    "completed_projects": [],
+    "ongoing_projects": [],
+    "similar_work_experience_years": null
+  },
+
+  "financials": {
+    "annual_turnover": null,
+    "average_annual_turnover": null,
+    "net_worth": null,
+    "currency": "INR"
+  },
+
+  "eligibility": {
+    "certifications": [],
+    "registrations": [],
+    "licenses": [],
+    "other_qualifications": []
+  },
+
+  "geographic_presence": {
+    "operating_states": [],
+    "operating_countries": [],
+    "preferred_locations": []
+  },
+
+  "preferences": {
+    "minimum_tender_value": null,
+    "maximum_tender_value": null,
+    "preferred_tender_categories": [],
+    "excluded_categories": [],
+    "excluded_keywords": []
+  }
+}

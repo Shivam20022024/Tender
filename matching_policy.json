@@ -1,8 +1,18 @@
 {
-  "startup_reject_without_exemption": true,
+  "startup_reject_without_exemption": false,
   "mse_reject_without_exemption": false,
   "semantic_threshold": 0.55,
-  "gail_keyword_semantic_threshold": 0.50,
+  "gail_keyword_semantic_threshold": 0.5,
   "prefilter_skip_stage2": true,
-  "oem_authorization_gem_list_mandatory": false
+  "oem_authorization_gem_list_mandatory": false,
+  "restricted_participation_rejects": true,
+  "scope_mismatch_rejects": false,
+  "scope_match_high": 0.55,
+  "scope_match_low": 0.3,
+  "manufacturer_only_rejects": true,
+  "matching_engine": "openai",
+  "openai_model": "gpt-4.1-mini-2025-04-14",
+  "openai_chunk_tokens": 12000,
+  "openai_max_chunks_per_tender": 25,
+  "openai_max_concurrency": 4
 }

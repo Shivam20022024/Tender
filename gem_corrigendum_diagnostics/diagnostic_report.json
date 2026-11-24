@@ -1,0 +1,34 @@
+{
+    "bid_number": "GEM/2026/B/7559586",
+    "bid_id": "9351087",
+    "status": "corrigenda_discovered",
+    "other_details": {
+        "status": 200,
+        "final_url": "https://bidplus.gem.gov.in/public-bid-other-details/9351087",
+        "content_type": "text/html; charset=UTF-8",
+        "raw_response": "{\"status\":1,\"code\":200,\"message\":\"Request processed successfully\",\"response\":{\"corrigendum\":true,\"representation\":true}}",
+        "json": {
+            "status": 1,
+            "code": 200,
+            "message": "Request processed successfully",
+            "response": {
+                "corrigendum": true,
+                "representation": true
+            }
+        }
+    },
+    "corrigendum_html": {
+        "status": 200,
+        "final_url": "https://bidplus.gem.gov.in/bidding/bid/viewCorrigendum/9351087",
+        "content_type": "text/html; charset=UTF-8"
+    },
+    "corrigendum_links": [
+        {
+            "text": "Download",
+            "href": "/bidding/bid/showcorrigendumpdf/4531219/9351087",
+            "absolute_url": "https://bidplus.gem.gov.in/bidding/bid/showcorrigendumpdf/4531219/9351087",
+            "title": ""
+        }
+    ],
+    "error": null
+}

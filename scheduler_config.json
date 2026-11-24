@@ -1,0 +1,14 @@
+{
+  "enabled": false,
+  "time": "12:30",
+  "run_pdf_after_crawl": true,
+  "keywords": [
+    "software development"
+  ],
+  "max_pages": 10,
+  "max_results": 10,
+  "max_tenders_to_check": 10,
+  "max_pdf_size_mb": 20,
+  "request_delay_seconds": 1,
+  "page_delay_seconds": 2
+}

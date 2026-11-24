@@ -54,6 +54,22 @@ test("classifications are recorded flags, never onboarding modes or verified cer
   assert.ok(missing.classification.details.some((text) => text.includes("not proof of non-recognition")));
 });
 
+test("a recorded status basis and onboarding mode are printed instead of 'not recorded'", () => {
+  const input = sampleInput();
+  input.row.exemption_assessment = { company_status: { startup: { is: true, basis: "onboarding mode" }, mse: { is: false } }, onboarding_mode: "Startup" } as typeof input.row.exemption_assessment;
+  const model = buildTenderReportModel(input);
+  assert.match(model.classification.summary, /Startup — onboarding mode/);
+  assert.ok(model.classification.details.some((text) => text === "Startup: yes — onboarding mode."));
+  assert.ok(model.classification.details.some((text) => text.startsWith("Onboarding mode: Startup.") && text.includes("upload the DPIIT / Udyam proof")));
+  assert.ok(!model.classification.details.some((text) => text.includes("are not recorded")));
+  const verified = sampleInput();
+  verified.row.exemption_assessment = { company_status: { startup: { is: false }, mse: { is: true, basis: "document-verified" } }, onboarding_mode: "MSME" } as typeof verified.row.exemption_assessment;
+  assert.ok(!buildTenderReportModel(verified).classification.details.some((text) => text.includes("upload the DPIIT")));
+  const experienced = sampleInput();
+  experienced.row.exemption_assessment = { company_status: { startup: { is: false }, mse: { is: false } }, onboarding_mode: "Experienced Company" } as typeof experienced.row.exemption_assessment;
+  assert.match(buildTenderReportModel(experienced).classification.summary, /onboarding mode: Experienced Company/);
+});
+
 test("model is independent from later background mutations and excludes aggregate contents", () => {
   const input = sampleInput(); const model = buildTenderReportModel(input);
   input.row.potential_requirements![0].reason = "OTHER_TENDER_LEAK";

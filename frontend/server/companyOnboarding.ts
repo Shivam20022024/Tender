@@ -183,7 +183,7 @@ export function createCompanyOnboarding(options: {
                 const previous = existing.company_name === saved.company_name && object(existing.company_profile_v1) ? existing.company_profile_v1 : {};
                 saved.company_profile_v1 = { ...previous, version: 1, mode: body.onboarding.mode, company: prepared.profile,
                     preferences: { ...(previous.preferences || {}), ...(prepared.preferences || {}), max_emd_inr: parseMaxEmd(Object.prototype.hasOwnProperty.call(prepared.preferences || {}, "max_emd_inr") ? prepared.preferences.max_emd_inr : previous.preferences?.max_emd_inr ?? null) },
-                    sources: prepared.sources,
+                    sources: prepared.sources, auto_self_declared: prepared.auto_self_declared || [],
                     review_input: body.onboarding.company, job_id: body.onboarding.job_id || null, subject_index: body.onboarding.subject_index ?? null,
                     skipped: body.onboarding.skipped || [], manual_paths: body.onboarding.manual_paths || [], saved_at: new Date().toISOString() };
                 for (const flag of ["is_startup", "is_mse"])

@@ -1,0 +1,150 @@
+{
+  "source": "https://bidplus.gem.gov.in/all-bids",
+  "search_endpoint": "https://bidplus.gem.gov.in/all-bids-data",
+  "search_mode": "GeM native Contains search (fullText)",
+  "scraped_at": "2026-11-24T10:26:34.286950+00:00",
+  "keywords": [
+    "software development"
+  ],
+  "max_pages": 10,
+  "max_results": 10,
+  "page_delay_seconds": 2,
+  "pages_visited_total": 1,
+  "unique_tenders_collected": 10,
+  "records_matching_keywords": 10,
+  "records_saved": 10,
+  "searches": [
+    {
+      "keyword": "software development",
+      "pages_visited": 1,
+      "unique_bid_ids_for_keyword": 10,
+      "stop_reason": "maximum_results_reached"
+    }
+  ],
+  "stop_reasons": {
+    "software development": "maximum_results_reached"
+  },
+  "note": "Results were collected using GeM's own Contains search. Only successfully visited search pages are included; GeM listings may change over time.",
+  "tenders": [
+    {
+      "bid_id": "GEM/2026/B/8041925",
+      "bid_url": "https://bidplus.gem.gov.in/showbidDocument/9899232",
+      "item_description": "Hiring of Professionals for Application Development and Maintenance - Development and related roles",
+      "quantity": "56",
+      "department": "",
+      "start_date": "15-10-2026 6:16 PM",
+      "end_date": "24-11-2026 4:00 PM",
+      "matched_keywords": [
+        "software development"
+      ]
+    },
+    {
+      "bid_id": "GEM/2026/B/7848527",
+      "bid_url": "https://bidplus.gem.gov.in/showbidDocument/9677257",
+      "item_description": "Processor CPU,Barebone 1 SKU,Memory,Storage OS,Storage Data,GPU,Raid Controller,Firewall,Subscripti",
+      "quantity": "331",
+      "department": "",
+      "start_date": "21-11-2026 11:00 AM",
+      "end_date": "24-11-2026 4:10 PM",
+      "matched_keywords": [
+        "software development"
+      ]
+    },
+    {
+      "bid_id": "GEM/2026/B/8194428",
+      "bid_url": "https://bidplus.gem.gov.in/showbidDocument/10073829",
+      "item_description": "I V Curve Tracer,Reference Irradiance Sensor,Module Temperature Sensor,Ambient Temperature Sensor,M",
+      "quantity": "99",
+      "department": "",
+      "start_date": "27-10-2026 2:44 PM",
+      "end_date": "24-11-2026 5:00 PM",
+      "matched_keywords": [
+        "software development"
+      ]
+    },
+    {
+      "bid_id": "GEM/2026/B/8235359",
+      "bid_url": "https://bidplus.gem.gov.in/showbidDocument/10121446",
+      "item_description": null,
+      "quantity": "1",
+      "department": "",
+      "start_date": "03-11-2026 4:49 PM",
+      "end_date": "24-11-2026 5:00 PM",
+      "matched_keywords": [
+        "software development"
+      ]
+    },
+    {
+      "bid_id": "GEM/2026/B/8158378",
+      "bid_url": "https://bidplus.gem.gov.in/showbidDocument/10032372",
+      "item_description": null,
+      "quantity": "2",
+      "department": "",
+      "start_date": "06-11-2026 1:55 PM",
+      "end_date": "24-11-2026 5:00 PM",
+      "matched_keywords": [
+        "software development"
+      ]
+    },
+    {
+      "bid_id": "GEM/2026/B/8234975",
+      "bid_url": "https://bidplus.gem.gov.in/showbidDocument/10121030",
+      "item_description": "Office Productivity Suite Software",
+      "quantity": "200",
+      "department": "",
+      "start_date": "04-11-2026 10:41 AM",
+      "end_date": "24-11-2026 6:00 PM",
+      "matched_keywords": [
+        "software development"
+      ]
+    },
+    {
+      "bid_id": "GEM/2026/B/8235858",
+      "bid_url": "https://bidplus.gem.gov.in/showbidDocument/10121997",
+      "item_description": "Power Extension,Adaptor,Wire,Stand,META Quest 3,Samsung Tablet,META Quest License,Tablet Adaptor,Di",
+      "quantity": "10",
+      "department": "",
+      "start_date": "03-11-2026 6:04 PM",
+      "end_date": "24-11-2026 7:00 PM",
+      "matched_keywords": [
+        "software development"
+      ]
+    },
+    {
+      "bid_id": "GEM/2026/B/8276587",
+      "bid_url": "https://bidplus.gem.gov.in/showbidDocument/10168660",
+      "item_description": "Adobe Photoshop 7,Windows 11 Software CD,Quick Heal Antivirus 3 yrs for 01 User,Quick Heal Antiviru",
+      "quantity": "81",
+      "department": "",
+      "start_date": "14-11-2026 8:35 PM",
+      "end_date": "24-11-2026 9:00 PM",
+      "matched_keywords": [
+        "software development"
+      ]
+    },
+    {
+      "bid_id": "GEM/2026/B/8276609",
+      "bid_url": "https://bidplus.gem.gov.in/showbidDocument/10168686",
+      "item_description": "Office Productivity Suite Software",
+      "quantity": "14",
+      "department": "",
+      "start_date": "18-11-2026 8:25 PM",
+      "end_date": "25-11-2026 9:00 AM",
+      "matched_keywords": [
+        "software development"
+      ]
+    },
+    {
+      "bid_id": "GEM/2026/B/8232200",
+      "bid_url": "https://bidplus.gem.gov.in/showbidDocument/10117914",
+      "item_description": "Microscope with software and photographic attachment /accessories",
+      "quantity": "1",
+      "department": "",
+      "start_date": "04-11-2026 10:26 AM",
+      "end_date": "25-11-2026 11:00 AM",
+      "matched_keywords": [
+        "software development"
+      ]
+    }
+  ]
+}

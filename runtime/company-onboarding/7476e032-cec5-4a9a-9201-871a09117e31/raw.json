@@ -1,0 +1,295 @@
+{
+  "companies": [
+    {
+      "identity": {
+        "legal_name": "Apex Integrated Technologies LLP",
+        "entity_type": "LLP",
+        "registration_number": "TEST-LLP-000345666",
+        "incorporation_date": null,
+        "registered_address": "Demo Office, Sector 62, Noida, Uttar Pradesh – 201309",
+        "head_office": "",
+        "pan": "TESTPAN0000X",
+        "gstin": "TESTGSTIN0000000000"
+      },
+      "business": {
+        "description": "IT services and system integration",
+        "products_services": [
+          "Software development",
+          "system integration",
+          "networking",
+          "database setup",
+          "technical support"
+        ],
+        "capabilities": [
+          "Software development",
+          "system integration",
+          "networking",
+          "database setup",
+          "technical support"
+        ],
+        "operating_regions": [],
+        "roles": []
+      },
+      "recognition": {
+        "startup": {
+          "status": "unknown",
+          "number": "",
+          "category": null,
+          "registration_date": null,
+          "classification_date": null,
+          "valid_until": null,
+          "scope": "",
+          "evidence": []
+        },
+        "msme": {
+          "status": "unknown",
+          "number": "",
+          "category": null,
+          "registration_date": null,
+          "classification_date": null,
+          "valid_until": null,
+          "scope": "",
+          "evidence": []
+        }
+      },
+      "financials": [
+        {
+          "kind": "turnover",
+          "amount_raw": "I2,00,00,000",
+          "currency": "INR",
+          "scale": null,
+          "financial_year": "2025–26",
+          "as_of": null,
+          "owner": "Apex Integrated Technologies LLP",
+          "evidence": [
+            {
+              "document_id": "75961800c5223cbac7d709383089d4df73edd26cf250488e5e3e5d5c1fd94924",
+              "page": 1,
+              "quote": "Annual turnover                  I2,00,00,000 — illustrative, unverified"
+            }
+          ]
+        },
+        {
+          "kind": "turnover",
+          "amount_raw": "I1,75,00,000",
+          "currency": "INR",
+          "scale": null,
+          "financial_year": "2024–25",
+          "as_of": null,
+          "owner": "Apex Integrated Technologies LLP",
+          "evidence": [
+            {
+              "document_id": "c922b929ae3ee4f653fb35502d4f5f99081dc254c5c6c455ac9a4bb49114f85d",
+              "page": 1,
+              "quote": "FY 2024–25                       I1,75,00,000 — fictional"
+            }
+          ]
+        },
+        {
+          "kind": "turnover",
+          "amount_raw": "I1,50,00,000",
+          "currency": "INR",
+          "scale": null,
+          "financial_year": "2023–24",
+          "as_of": null,
+          "owner": "Apex Integrated Technologies LLP",
+          "evidence": [
+            {
+              "document_id": "c922b929ae3ee4f653fb35502d4f5f99081dc254c5c6c455ac9a4bb49114f85d",
+              "page": 1,
+              "quote": "FY 2023–24                       I1,50,00,000 — fictional"
+            }
+          ]
+        },
+        {
+          "kind": "turnover",
+          "amount_raw": "I2,00,00,000",
+          "currency": "INR",
+          "scale": null,
+          "financial_year": "2025–26",
+          "as_of": null,
+          "owner": "Apex Integrated Technologies LLP",
+          "evidence": [
+            {
+              "document_id": "c922b929ae3ee4f653fb35502d4f5f99081dc254c5c6c455ac9a4bb49114f85d",
+              "page": 1,
+              "quote": "FY 2025–26                       I2,00,00,000 — illustrative profile value"
+            }
+          ]
+        }
+      ],
+      "experience": {
+        "stated_business_years": 5,
+        "domain_experience": "",
+        "projects": [
+          {
+            "reference": "TEST-PO-2024-001",
+            "title": "Office Network Installation and Configuration",
+            "scope": "Network switches, structured cabling, router configuration and testing",
+            "client": "Sample Public Department",
+            "client_category": "",
+            "owner": "Apex Integrated Technologies LLP",
+            "contract_value_raw": "I12,00,000",
+            "executed_value_raw": null,
+            "currency": "INR",
+            "scale": null,
+            "order_date": "01-06-2024",
+            "start_date": null,
+            "completion_date": "30-09-2024",
+            "status": "completed",
+            "quantity": null,
+            "unit": null,
+            "evidence": [
+              {
+                "document_id": "02f1bd07aa9c9a77eaa87c31231d1e8ffdd342b1721fda91664c140e60a3da45",
+                "page": 1,
+                "quote": "Order date                       01-06-2024\nCompletion date                  30-09-2024\nContract value                   I12,00,000\nStatus                    ASSUMED COMPLETED — TEST ONLY"
+              }
+            ]
+          },
+          {
+            "reference": "TEST-PO-2025-002",
+            "title": "Web-Based Inventory Management System",
+            "scope": "Application development, database setup and staff training",
+            "client": "Sample Education Institute",
+            "client_category": "",
+            "owner": "Apex Integrated Technologies LLP",
+            "contract_value_raw": "I8,00,000",
+            "executed_value_raw": null,
+            "currency": "INR",
+            "scale": null,
+            "order_date": "15-01-2025",
+            "start_date": null,
+            "completion_date": "30-06-2025",
+            "status": "completed",
+            "quantity": null,
+            "unit": null,
+            "evidence": [
+              {
+                "document_id": "02f1bd07aa9c9a77eaa87c31231d1e8ffdd342b1721fda91664c140e60a3da45",
+                "page": 1,
+                "quote": "Order date                       15-01-2025\nCompletion date                  30-06-2025\nContract value                   I8,00,000\nStatus                    ASSUMED COMPLETED — TEST ONLY"
+              }
+            ]
+          },
+          {
+            "reference": "TEST-PO-2025-003",
+            "title": "Server Integration and Maintenance",
+            "scope": "Server deployment, system integration, backup configuration and technical support",
+            "client": "Sample Commercial Organisation",
+            "client_category": "",
+            "owner": "Apex Integrated Technologies LLP",
+            "contract_value_raw": "I15,00,000",
+            "executed_value_raw": null,
+            "currency": "INR",
+            "scale": null,
+            "order_date": "01-08-2025",
+            "start_date": null,
+            "completion_date": "31-12-2025",
+            "status": "completed",
+            "quantity": null,
+            "unit": null,
+            "evidence": [
+              {
+                "document_id": "02f1bd07aa9c9a77eaa87c31231d1e8ffdd342b1721fda91664c140e60a3da45",
+                "page": 1,
+                "quote": "Order date                       01-08-2025\nCompletion date                  31-12-2025\nContract value                   I15,00,000\nStatus                    ASSUMED COMPLETED — TEST ONLY"
+              }
+            ]
+          }
+        ]
+      },
+      "credentials": [
+        {
+          "name": "EPF Registration and Payment",
+          "type": "registration",
+          "number": "TEST-EPFO-UP-0000000",
+          "issuer": "EPFO",
+          "holder": "Apex Integrated Technologies LLP",
+          "issue_date": null,
+          "expiry_date": null,
+          "scope": "Establishment and employee EPF contributions",
+          "status": "unknown",
+          "evidence": [
+            {
+              "document_id": "aa74b9117099380453332d10a8935b46bd2edd2ef67b935e7091428248d9f93a",
+              "page": 1,
+              "quote": "EPFO registration number        TEST-EPFO-UP-0000000 — invalid"
+            }
+          ]
+        }
+      ],
+      "resources": {
+        "employee_count": 35,
+        "technical_staff": "",
+        "equipment_facilities": "",
+        "epf_esi_references": ""
+      },
+      "evidence": [
+        {
+          "document_id": "75961800c5223cbac7d709383089d4df73edd26cf250488e5e3e5d5c1fd94924",
+          "page": 1,
+          "quote": "Bidder                        Apex Integrated Technologies LLP",
+          "path": "identity.legal_name"
+        },
+        {
+          "document_id": "75961800c5223cbac7d709383089d4df73edd26cf250488e5e3e5d5c1fd94924",
+          "page": 1,
+          "quote": "LLP — demo entry",
+          "path": "identity.entity_type"
+        },
+        {
+          "document_id": "75961800c5223cbac7d709383089d4df73edd26cf250488e5e3e5d5c1fd94924",
+          "page": 1,
+          "quote": "TEST-LLP-000345666 — invalid placeholder",
+          "path": "identity.registration_number"
+        },
+        {
+          "document_id": "75961800c5223cbac7d709383089d4df73edd26cf250488e5e3e5d5c1fd94924",
+          "page": 1,
+          "quote": "Demo Office, Sector 62, Noida, Uttar Pradesh – 201309",
+          "path": "identity.registered_address"
+        },
+        {
+          "document_id": "6551c0b62b130a52d0a73b6a4092087730c8208f02f3c2bb6ad5e738e35a9efb",
+          "page": 1,
+          "quote": "TESTPAN0000X — invalid",
+          "path": "identity.pan"
+        },
+        {
+          "document_id": "6551c0b62b130a52d0a73b6a4092087730c8208f02f3c2bb6ad5e738e35a9efb",
+          "page": 1,
+          "quote": "TESTGSTIN0000000000 — invalid",
+          "path": "identity.gstin"
+        },
+        {
+          "document_id": "75961800c5223cbac7d709383089d4df73edd26cf250488e5e3e5d5c1fd94924",
+          "page": 1,
+          "quote": "IT services and system integration",
+          "path": "business.description"
+        },
+        {
+          "document_id": "75961800c5223cbac7d709383089d4df73edd26cf250488e5e3e5d5c1fd94924",
+          "page": 1,
+          "quote": "Software development, system integration, networking, database setup and technical support",
+          "path": "business.capabilities"
+        },
+        {
+          "document_id": "75961800c5223cbac7d709383089d4df73edd26cf250488e5e3e5d5c1fd94924",
+          "page": 1,
+          "quote": "5 years — assumed",
+          "path": "experience.stated_business_years"
+        },
+        {
+          "document_id": "75961800c5223cbac7d709383089d4df73edd26cf250488e5e3e5d5c1fd94924",
+          "page": 1,
+          "quote": "35 — assumed",
+          "path": "resources.employee_count"
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    "All data is explicitly marked as fictional, simulated, or invalid placeholders; no valid or certified information is available in the supplied documents."
+  ]
+}

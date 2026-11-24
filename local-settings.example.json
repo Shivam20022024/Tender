@@ -1,0 +1,8 @@
+{
+  "nodeFolder": "C:/path/to/node-v22",
+  "companyPython": "C:/path/to/company-env/Scripts/python.exe",
+  "appPython": "C:/path/to/tendercrawl-env/Scripts/python.exe",
+  "gailPython": "C:/path/to/gail-env/Scripts/python.exe",
+  "envFile": "C:/path/to/private/company.env",
+  "tessdata": "C:/path/to/tessdata"
+}
