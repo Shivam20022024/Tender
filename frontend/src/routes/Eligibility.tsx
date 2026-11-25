@@ -1,7 +1,7 @@
 import { AlertTriangle, ArrowUpRight, ClipboardList, Download, FileSearch, Info, ListChecks, Quote, ScanSearch, ShieldCheck } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { useEligibility, useTenders, type DeepAnalysis, type ExemptionBeneficiary, type ExemptionScope, type MatchResult, type PrequalStage, type Requirement } from "../api/client";
+import { useEligibility, type DeepAnalysis, type ExemptionBeneficiary, type ExemptionScope, type MatchResult, type PrequalStage, type Requirement } from "../api/client";
 import { Card } from "../components/Card";
 import { Chip, RecommendationChip, requirementTone, StageChip } from "../components/Chip";
 import { filterByStage, StageFilter, type StageFilterValue } from "../components/StageFilter";
@@ -9,7 +9,6 @@ import { DataTable, type Column } from "../components/DataTable";
 import { DecisionBlock, DiagnosticReport, groupByTier, hasTiers, VerdictChip } from "../components/DiagnosticReport";
 import { Drawer } from "../components/Drawer";
 import { DownloadReportButton } from "../components/DownloadReportButton";
-import { TenderBidSummary } from "../components/TenderBidSummary";
 import { Callout, EmptyState, PageHeader, SkeletonBlock, Warnings } from "../components/Feedback";
 import { RunButton } from "../components/RunButton";
 import { decide, stageOf, STAGE_LABEL, STAGES } from "../lib/decision";
@@ -17,7 +16,6 @@ import { formatIso, humanize, toNumber } from "../lib/format";
 
 export default function Eligibility() {
   const { data, isLoading, error } = useEligibility();
-  const tenders = useTenders();
   const [openBid, setOpenBid] = useState<string | null>(null);
   const [showReport, setShowReport] = useState(false);
   const [verdictFilter, setVerdictFilter] = useState<"all" | "selected" | "rejected">("all");
@@ -158,10 +156,7 @@ export default function Eligibility() {
         title={detail?.bid_id ?? ""}
         subtitle={detail?.item_description}
       >
-        {detail && <>
-          <TenderBidSummary key={detail.bid_id} row={detail} portal="gem" filename={tenders.data?.pdfFiles[String(detail.bid_id ?? "")]} />
-          <EvidenceDetail row={detail} />
-        </>}
+        {detail && <EvidenceDetail row={detail} />}
       </Drawer>
     </>
   );

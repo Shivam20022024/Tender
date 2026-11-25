@@ -9,7 +9,6 @@ import { DataTable, type Column } from "../components/DataTable";
 import { DiagnosticReport, VerdictChip } from "../components/DiagnosticReport";
 import { Drawer } from "../components/Drawer";
 import { DownloadReportButton } from "../components/DownloadReportButton";
-import { TenderBidSummary } from "../components/TenderBidSummary";
 import { Callout, EmptyState, PageHeader, SkeletonBlock, Warnings } from "../components/Feedback";
 import { decide, stageOf, STAGE_LABEL } from "../lib/decision";
 import { formatIso, humanize } from "../lib/format";
@@ -280,7 +279,6 @@ export default function GailEligibility() {
       <Drawer open={detail !== null} onClose={() => setOpenId(null)} title={detail?.bid_id ?? ""} subtitle={detail?.item_description}>
         {detail && (
           <>
-            <TenderBidSummary key={detail.gail_tender_id ?? detail.bid_id} row={detail} portal="gail" />
             <EvidenceDetail row={detail} />
             <GailExtrasCard row={detail} />
           </>
