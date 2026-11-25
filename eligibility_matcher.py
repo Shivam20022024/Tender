@@ -884,10 +884,8 @@ def structured_checks(params: dict[str, Any] | None, profile: dict[str, Any], te
         if emd_required is True:
             amount = _pval(params, "emd_amount")
             clause = f"EMD ₹{amount:,.0f} ({_psrc(params, 'emd_amount')})" if amount else "EMD required"
-            if status["mse"] or status["startup"]:
-                rows.append(_row("gem_emd", clause, "Potentially meets",
-                                 f"EMD exemption: profile shows {', '.join(company_bits)}. MSE service providers/manufacturers are exempt, traders are excluded; DPIIT startups are exempt under GeM GTC/GFR; upload proof with the bid. {EXEMPTION_NOTE}"))
-            elif amount and _max_emd(profile) is not None:
+            # The EMD is compared for every company, Startups and MSEs included: a relaxation of turnover or experience never waives it.
+            if amount and _max_emd(profile) is not None:
                 emd_status, emd_reason = _emd_against_maximum(amount, _max_emd(profile))
                 rows.append(_row("gem_emd", clause, emd_status, emd_reason))
             elif not amount or not capacity:

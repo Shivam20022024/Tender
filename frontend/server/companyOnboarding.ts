@@ -181,6 +181,9 @@ export function createCompanyOnboarding(options: {
                     throw fail(409, "Confirm replacing the active company before saving this new company.");
                 saved = adaptCompanyProfile(prepared.legacy, options.build, { ...body, business_sectors: choices });
                 const previous = existing.company_name === saved.company_name && object(existing.company_profile_v1) ? existing.company_profile_v1 : {};
+                const maxEmd = Object.prototype.hasOwnProperty.call(prepared.preferences || {}, "max_emd_inr") ? prepared.preferences.max_emd_inr : previous.preferences?.max_emd_inr ?? null;
+                if (parseMaxEmd(maxEmd) === null)
+                    throw fail(422, "Maximum Acceptable EMD is required. Enter an amount (0 means no EMD is acceptable).");
                 saved.company_profile_v1 = { ...previous, version: 1, mode: body.onboarding.mode, company: prepared.profile,
                     preferences: { ...(previous.preferences || {}), ...(prepared.preferences || {}), max_emd_inr: parseMaxEmd(Object.prototype.hasOwnProperty.call(prepared.preferences || {}, "max_emd_inr") ? prepared.preferences.max_emd_inr : previous.preferences?.max_emd_inr ?? null) },
                     sources: prepared.sources, auto_self_declared: prepared.auto_self_declared || [],

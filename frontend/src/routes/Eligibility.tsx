@@ -303,7 +303,18 @@ export function EvidenceDetail({ row }: { row: MatchResult }) {
 
   return (
     <>
-      <Card title="Decision" icon={ClipboardList} hover={false}>
+      <Card
+        title="Decision"
+        icon={ClipboardList}
+        hover={false}
+        actions={
+          row.bid_url ? (
+            <a href={row.bid_url} target="_blank" rel="noopener noreferrer" className="pill-secondary pill-sm">
+              Open bid <ArrowUpRight size={12} />
+            </a>
+          ) : undefined
+        }
+      >
         <DecisionBlock row={row} />
       </Card>
 

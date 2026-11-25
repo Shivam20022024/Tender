@@ -49,7 +49,8 @@ check("the maximum wins over a larger financial capacity", emd_row(760000, {**ap
 check("no EMD required -> meets, as before", emd_row(None, apex, required=False)["status"] == PASS)
 for who in ("startup", "mse"):
     row = emd_row(760000, {**apex, who + "_status": {"is": True, "basis": "self-declared in profile"}})
-    check(f"{who.upper()} EMD exemption applies -> meets, as today (the maximum is not applied)", row["status"] == PASS and "EMD exemption" in row["reason"], str(row))
+    check(f"{who.upper()}: the EMD is compared with the maximum too (no EMD exemption): above it -> does not meet", row["status"] == FAIL and "exceeds the company's maximum" in row["reason"], str(row))
+    check(f"{who.upper()}: an EMD within the maximum meets", emd_row(400000, {**apex, who + "_status": {"is": True, "basis": "self-declared in profile"}})["status"] == PASS)
 row = emd_row(760000, {**apex, "startup_status": {"is": False}, "mse_status": {"is": False, "note": "Medium enterprise recorded; it does not count as MSE."}})
 check("a Medium MSE has no EMD exemption: the maximum applies", row["status"] == FAIL)
 
@@ -91,7 +92,7 @@ if os.path.exists(pdf):
     check("reference tender, maximum ₹8,00,000: the EMD row meets and the tender goes on to OpenAI", emd["status"] == PASS and r["prequalification"]["stage"] == "POTENTIAL" and state["calls"] == 1, str(r["prequalification"]))
     r = run(max_emd_inr=500000.0, startup_status={"is": True, "basis": "onboarding mode"}, mse_status={"is": False})
     emd = next(x for x in r["potential_requirements"] if x["category"] == "gem_emd")
-    check("reference tender, a Startup (EMD exemption): the EMD row meets as today", emd["status"] == PASS and "EMD exemption" in emd["reason"], str(emd))
+    check("reference tender, a Startup: the EMD is still compared and fails above the maximum", emd["status"] == FAIL and "exceeds the company's maximum" in emd["reason"], str(emd))
     state["calls"] = 0
     r = run(max_emd_inr=500000.0, annual_turnover_inr=0, years_experience=None)
     check("REJECTED_EARLY still comes first when turnover fails", r["prequalification"]["stage"] == "REJECTED_EARLY")
@@ -130,8 +131,19 @@ check("the precedence applies to turnover as well", rows == [])
 rows, _ = om.check_rows([model_row("minimum_turnover", PASS, quote="The bidder must have 3 years of experience")], HAY, {}, {}, None, frozenset(), (), None, {})
 check("with no exact rule on the criterion (text-only tender) the model's row is kept", [r["status"] for r in rows] == [PASS])
 
+# ---- a tender whose EMD is only in the document (no bid sheet): the model judges it against the company's limit, and a rejection stands
+EMD_TEXT = "The EMD is Rs. 7,60,000 for this bid."
+rows, _ = om.check_rows([model_row("earnest_money_deposit", FAIL, quote=EMD_TEXT)], HAY, {}, {}, None, frozenset(), (), {"company_name": "Acme", "max_emd_inr": 500000}, {})
+check("document-only EMD above the company's limit: the model's rejection is kept (not downgraded for 'no profile value')", [r["status"] for r in rows] == [FAIL], str(rows))
+rows, _ = om.check_rows([model_row("earnest_money_deposit", FAIL, quote=EMD_TEXT)], HAY, {}, {}, None, frozenset(), (), {"company_name": "Acme", "max_emd_inr": 0}, {})
+check("a limit of 0 counts as given", [r["status"] for r in rows] == [FAIL])
+rows, _ = om.check_rows([model_row("earnest_money_deposit", FAIL, quote=EMD_TEXT)], HAY, {}, {}, None, frozenset(), (), {"company_name": "Acme"}, {})
+check("no EMD limit and no capacity in the profile: nothing to compare, so Needs verification (as before)", [r["status"] for r in rows] == [NV])
+payload = om.build_profile_payload({"company_name": "Acme", "max_emd_inr": 500000})
+check("the limit is in the payload for the model", payload["max_emd_inr"] == 500000)
+
 # ---- the payload and the cache version
-check("the prompt / cache version was bumped", om.PROMPT_VERSION != "2026-11-24.5" and om.PROMPT_VERSION.startswith("2026-11-24"), om.PROMPT_VERSION)
+check("the prompt / cache version was bumped", om.PROMPT_VERSION not in ("2026-11-24.5", "2026-11-24.6"), om.PROMPT_VERSION)
 payload = om.build_profile_payload({"company_name": "Acme", "description": "IT"})
 check("payload: no turnover -> annual_turnover_inr 0 with the note 'not provided — treated as 0'", payload["annual_turnover_inr"] == 0 and payload["turnover_source"] == "not provided — treated as 0", str(payload))
 check("payload: no experience -> years_experience 0 with its source", payload["years_experience"] == 0 and payload["years_experience_source"] == "not provided — treated as 0")
@@ -177,7 +189,7 @@ body = sent["payloads"][-1]
 check("the request carries the facts, the status detail and the basis, and no policy flags",
       body["company_profile"]["annual_turnover_inr"] == 20000000.0 and body["company_profile"]["max_emd_inr"] == 0 and body["company_status"].get("mse_basis") == "onboarding mode" and "policy" not in body, str(body.keys()))
 check("a cached answer from the previous prompt version is not reused", result["engine"]["cached"] is False and result["engine"]["calls"] >= 1)
-check("the prompt tells the model about the zero rule, the EMD maximum and the status basis", all(t in om.MATCH_PROMPT for t in ("treated as 0", "max_emd_inr", "company_status_detail", "document-verified")))
+check("the prompt tells the model about the zero rule, the EMD maximum and the status basis", all(t in om.MATCH_PROMPT for t in ("treated as 0", "max_emd_inr", "company_status_detail", "document-verified", "never waives the EMD")))
 
 print("\n%d failure(s)" % len(FAILS) if FAILS else "\nall checks passed")
 sys.exit(1 if FAILS else 0)

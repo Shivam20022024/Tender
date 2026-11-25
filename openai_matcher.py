@@ -33,7 +33,7 @@ from typing import Any, List, Literal, Optional
 
 from pydantic import BaseModel, Field
 
-PROMPT_VERSION = "2026-11-24.6"
+PROMPT_VERSION = "2026-11-25.1"
 ROOT = Path(__file__).resolve().parent
 CACHE_DIR = ROOT / ".cache" / "openai"
 DEFAULT_MODEL = "gpt-4.1-mini-2025-04-14"
@@ -95,7 +95,7 @@ MATCH_PROMPT = """You compare ONE tender with ONE company profile for a bidder-s
 STATUS RULES
 1. "Potentially does not meet" ONLY when the tender condition is explicit and unconditional AND the profile clearly lacks what is required. Missing, unclear, conditional or conflicting information is "Needs verification". "Needs verification" never rejects.
 1a. Missing profile data is "Needs verification", NOT a failure, except two values: a missing turnover and a missing number of years of experience count as 0. The profile then says so itself (annual_turnover_inr 0 with turnover_source "not provided — treated as 0"; years_experience 0 with years_experience_source "not provided — treated as 0"): compare that 0 with the requirement and say in the reason that it is treated as 0 because the profile has no value. Every other missing field (net worth, EMD limit, GST number, certificates, "history not established", "requires verification") is "Needs verification" and the reason names the missing profile field. "Potentially does not meet" otherwise needs a profile value that contradicts the requirement (for example 1 year of experience against 3 required) or an explicit statement that the company has none ("completed_projects: Not any").
-1d. Profile facts to use: annual_turnover_inr is the average of the latest financial years named in turnover_financial_years; net_worth_inr; years_experience with its years_experience_source; max_emd_inr is the largest EMD the company accepts (0 = none): an EMD above it is "Potentially does not meet" (earnest_money_deposit), an EMD at or below it "Potentially meets", unless an EMD exemption applies to the company; company_status_detail gives the separate Startup and MSE status with its basis (document-verified, self-declared in profile, onboarding mode) and the onboarding mode; completed_projects (company_profile_v1.projects) list quantity, unit, completion date and scope: past-performance conditions are judged from them, and with no project quantities the row is "Needs verification".
+1d. Profile facts to use: annual_turnover_inr is the average of the latest financial years named in turnover_financial_years; net_worth_inr; years_experience with its years_experience_source; max_emd_inr is the largest EMD the company accepts (0 = none): an EMD above it is "Potentially does not meet" (earnest_money_deposit), an EMD at or below it "Potentially meets"; this applies to Startups and MSEs too (a relaxation of turnover or experience never waives the EMD); company_status_detail gives the separate Startup and MSE status with its basis (document-verified, self-declared in profile, onboarding mode) and the onboarding mode; completed_projects (company_profile_v1.projects) list quantity, unit, completion date and scope: past-performance conditions are judged from them, and with no project quantities the row is "Needs verification".
 1b. Rows that only describe applicability, benefits or obligations never reject: policy_applicability (EMD, MSE preference, Startup provisions, MII, integrity pact, tender fee: "not applicable to this company" is information, not a failure), mandatory_compliance (declarations, invoicing and payment rules, delivery duties), experience_client_type and bec_bcc_requirement. Use "Potentially meets" or "Needs verification" for them.
 1c. A requirement that can be met by someone other than the bidder, or in several ways, is not unconditional: "the bidder or the OEM must have ISO 9001", "manufacturer / authorized dealer / trader", "or equivalent", "any one of". Use "Needs verification" unless every alternative is ruled out.
 2. Startup / MSE relaxation (categories startup_relaxation and mse_relaxation).
@@ -559,6 +559,8 @@ def profile_data_for(category: str, profile: Optional[dict]) -> Optional[tuple]:
         return _positive(p.get("years_experience")) or usable((v1.get("experience") or {}).get("projects")), "years_experience"
     if category == "minimum_turnover":
         return _positive(p.get("annual_turnover_inr")) or money("turnover"), "annual_turnover_inr"
+    if category == "earnest_money_deposit" and isinstance(p.get("max_emd_inr"), (int, float)) and not isinstance(p.get("max_emd_inr"), bool) and p["max_emd_inr"] >= 0:
+        return True, "max_emd_inr"
     if category in ("earnest_money_deposit", "performance_security"):
         return _positive(p.get("financial_capacity")) or _positive(p.get("net_worth_inr")) or money("net_worth") or money("turnover"), "financial_capacity"
     if category == "prior_similar_work":
