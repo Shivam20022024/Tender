@@ -6,6 +6,8 @@ import { Backdrop } from "./components/Backdrop";
 import { Sidebar } from "./components/Sidebar";
 import { TopBar } from "./components/TopBar";
 import { RuntimeStatus } from "./components/RuntimeStatus";
+import BiharEligibility from "./routes/BiharEligibility";
+import BiharTenders from "./routes/BiharTenders";
 import Eligibility from "./routes/Eligibility";
 import GailEligibility from "./routes/GailEligibility";
 import GailTenders from "./routes/GailTenders";
@@ -58,6 +60,8 @@ export default function App() {
                 <Route path="/logs" element={<Logs />} />
                 <Route path="/gail/tenders" element={<GailTenders />} />
                 <Route path="/gail/eligibility" element={<GailEligibility />} />
+                <Route path="/bihar/tenders" element={<BiharTenders />} />
+                <Route path="/bihar/eligibility" element={<BiharEligibility />} />
                 <Route path="*" element={<Navigate to="/" replace />} />
               </Routes>
             </main>

@@ -1,0 +1,865 @@
+{
+  "company_name": "NOVALANTIS LLP",
+  "generated_at": "2026-11-27T08:33:59.490244+00:00",
+  "method": "Bihar tenders screened with the same matcher as GeM and GAIL, using the tender data the Bihar portal's View page shows (payments, required documents, terms, BOQ). Tender PDFs are not downloaded. Human verification remains required.",
+  "profile_terms_compared": 15,
+  "tenders_evaluated": 2,
+  "pdfs_with_extractable_text": 2,
+  "tenders_with_corrigendum": 0,
+  "tenders_with_bid_parameters": 2,
+  "bihar_keywords": [
+    "software"
+  ],
+  "prequalification_counts": {
+    "POTENTIAL": 0,
+    "NON_POTENTIAL": 2,
+    "REJECTED_EARLY": 0,
+    "CLOSED": 0
+  },
+  "recommendation_counts": {
+    "Strong Candidate": 0,
+    "Proceed with Caution": 0,
+    "Manual Review Required": 0,
+    "Not Recommended": 2
+  },
+  "prefilter_skip_stage2": true,
+  "matching_engine_summary": {
+    "engine": "openai",
+    "model": "gpt-4.1-mini-2025-04-14",
+    "tenders_matched": 0,
+    "tenders_skipped": 2,
+    "calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "seconds": 0.0,
+    "cached": 0,
+    "errors": 0,
+    "truncated_tenders": 0
+  },
+  "source": "bihar",
+  "bihar_root": "/Users/akshayanurag/Desktop/TenderCrawl/TenderCrawl-FINAL-INTEGRATED/BiharTenderCrawler",
+  "results": [
+    {
+      "bid_id": "BIHAR:142886",
+      "item_description": "REQUEST FOR PROPOSAL (RFP) for “Selection of System Integrator for Design, Development, Implementation, Operation, and Maintenance of the Child Labour Tracking System (CLTS) for the Department of Labour Resources & Migrant Workers Welfare, Government of Bihar”",
+      "department": "Bihar eProcurement — LABOUR RESOURCES AND MIGRANT WORKERS WELFARE DEPARTMENT",
+      "bid_url": "https://eproc2.bihar.gov.in/EPSV2Web/openarea/tenderListingPage.action#tender-142886",
+      "start_date": "10-11-2026 11:30 AM",
+      "end_date": "07-12-2026 06:00 PM",
+      "suitability_score": 0.0,
+      "match_level": "Not potential",
+      "score_components": {
+        "token_overlap": null,
+        "sector_heuristics": null,
+        "tfidf_cosine_similarity": null,
+        "semantic_similarity": null,
+        "weights_used": {
+          "token_overlap": 0,
+          "sector_heuristics": 0,
+          "tfidf_cosine_similarity": 0,
+          "semantic_similarity": 0
+        }
+      },
+      "matched_capabilities": [],
+      "matched_sector_hints": [],
+      "evidence_snippets": [],
+      "potential_requirements": [
+        {
+          "category": "gem_bid_deadline",
+          "clause": "Bid ends 07-12-2026 18:00 (bihar_view)",
+          "status": "Potentially meets",
+          "reason": "Bid is open; 10 day(s) left until the latest end date.",
+          "criterion_tier": "mandatory"
+        },
+        {
+          "category": "gem_emd",
+          "clause": "EMD ₹1,000,000 (bihar_view)",
+          "status": "Potentially does not meet",
+          "reason": "EMD ₹10,00,000 exceeds the company's maximum acceptable EMD ₹5,00,000.",
+          "criterion_tier": "mandatory"
+        },
+        {
+          "category": "startup_exemption_check",
+          "clause": "Startup exemption check",
+          "status": "Potentially meets",
+          "reason": "Company status — Startup: yes (onboarding mode; Upload DPIIT proof with the bid.). Exemption found — turnover: none; experience: none. Action: The tender has no turnover or experience criterion to relax.",
+          "criterion_tier": "benefit"
+        },
+        {
+          "category": "mse_exemption_check",
+          "clause": "MSE exemption check",
+          "status": "Needs verification",
+          "reason": "Company status — MSE: no. Exemption found — turnover: none; experience: none. Action: Not applicable: the company profile does not show a MSE registration.",
+          "criterion_tier": "potential"
+        }
+      ],
+      "requirement_summary": {
+        "Potentially meets": 2,
+        "Potentially does not meet": 1,
+        "Needs verification": 1
+      },
+      "unmatched_profile_terms": [],
+      "pdf_text_status": "text_extracted_bihar_view",
+      "pdf_filename": null,
+      "pdf_pages": null,
+      "similarity_notes": [
+        "Similarity and scoring skipped: prequalification stage NON_POTENTIAL. The score 0.0 is a placeholder, not a match result."
+      ],
+      "review_flags": [
+        "Suitability is a screening score, not a legal eligibility decision."
+      ],
+      "bid_parameters": {
+        "emd_amount": {
+          "label": "EMD amount",
+          "value": 1000000.0,
+          "raw": "1000000",
+          "source": "bihar_view"
+        },
+        "emd_required": {
+          "label": "EMD required",
+          "value": true,
+          "raw": "1000000",
+          "source": "bihar_view"
+        },
+        "bid_end_datetime": {
+          "label": "Bid end date/time",
+          "value": "2026-12-07T18:00:03",
+          "raw": "2026-12-07T12:30:03+00:00",
+          "source": "bihar_view"
+        },
+        "bid_opening_datetime": {
+          "label": "Bid opening date/time",
+          "value": "2026-12-09T15:00:03",
+          "raw": "2026-12-09T09:30:03+00:00",
+          "source": "bihar_view"
+        }
+      },
+      "exemption_assessment": {
+        "company_status": {
+          "startup": {
+            "is": true,
+            "evidence": [
+              "onboarding mode; Upload DPIIT proof with the bid."
+            ],
+            "basis": "onboarding mode"
+          },
+          "mse": {
+            "is": false,
+            "evidence": [],
+            "notes": [],
+            "basis": null
+          }
+        },
+        "onboarding_mode": "Startup",
+        "startup": {
+          "company_is": true,
+          "applies": true,
+          "status": "Potentially meets",
+          "basis": "onboarding mode",
+          "turnover": {
+            "type": "none",
+            "denied": false,
+            "relaxed_turnover_inr": null,
+            "relaxed_experience_years": null,
+            "source": null,
+            "confidence": 0.0,
+            "note": null,
+            "evidence": [],
+            "criterion_present": false,
+            "action": "tender has no turnover criterion",
+            "row_status": null,
+            "required_value": null,
+            "compared_value": null,
+            "basis": null
+          },
+          "experience": {
+            "type": "none",
+            "denied": false,
+            "relaxed_turnover_inr": null,
+            "relaxed_experience_years": null,
+            "source": null,
+            "confidence": 0.0,
+            "note": null,
+            "evidence": [],
+            "criterion_present": false,
+            "action": "tender has no experience criterion",
+            "row_status": null,
+            "required_value": null,
+            "compared_value": null,
+            "basis": null
+          }
+        },
+        "mse": {
+          "company_is": false,
+          "applies": false,
+          "status": "Needs verification",
+          "basis": null,
+          "turnover": {
+            "type": "none",
+            "denied": false,
+            "relaxed_turnover_inr": null,
+            "relaxed_experience_years": null,
+            "source": null,
+            "confidence": 0.0,
+            "note": null,
+            "evidence": [],
+            "criterion_present": false,
+            "action": "company is not a MSE",
+            "row_status": null,
+            "required_value": null,
+            "compared_value": null,
+            "basis": null
+          },
+          "experience": {
+            "type": "none",
+            "denied": false,
+            "relaxed_turnover_inr": null,
+            "relaxed_experience_years": null,
+            "source": null,
+            "confidence": 0.0,
+            "note": null,
+            "evidence": [],
+            "criterion_present": false,
+            "action": "company is not a MSE",
+            "row_status": null,
+            "required_value": null,
+            "compared_value": null,
+            "basis": null
+          }
+        },
+        "applied": [],
+        "conflicts": [],
+        "criteria_present": {
+          "turnover": false,
+          "experience": false
+        },
+        "criteria_basis": "document text",
+        "method": "rules",
+        "early_comparison": {
+          "turnover": {
+            "criterion_present": false,
+            "required_value": null,
+            "compared_value": null,
+            "effective_required_value": null,
+            "applied": null,
+            "basis": null,
+            "result": "not applicable",
+            "beneficiaries": {}
+          },
+          "experience": {
+            "criterion_present": false,
+            "required_value": null,
+            "compared_value": null,
+            "effective_required_value": null,
+            "applied": null,
+            "basis": null,
+            "result": "not applicable",
+            "beneficiaries": {}
+          }
+        },
+        "policy": {
+          "startup_reject_without_exemption": false,
+          "mse_reject_without_exemption": false
+        }
+      },
+      "corrigendum": {
+        "available": false,
+        "entries": [],
+        "latest_bid_end_datetime": "2026-12-07T18:00:03"
+      },
+      "status": "non_potential",
+      "prequalification": {
+        "stage": "NON_POTENTIAL",
+        "reason": "Fails: EMD above the acceptable limit or financial capacity",
+        "failed": [
+          {
+            "category": "gem_emd",
+            "clause": "EMD ₹1,000,000 (bihar_view)",
+            "reason": "EMD ₹10,00,000 exceeds the company's maximum acceptable EMD ₹5,00,000."
+          }
+        ],
+        "needs_verification": 1,
+        "stage2_ran": false,
+        "skipped_stages": [
+          "openai_matching",
+          "token_overlap",
+          "sector_heuristics",
+          "similarity",
+          "scoring",
+          "evidence_snippets"
+        ]
+      },
+      "why_potential": [
+        "Bid open"
+      ],
+      "why_non_potential": [
+        "EMD above the acceptable limit or financial capacity"
+      ],
+      "stage1": {
+        "stage1_status": "NON_POTENTIAL",
+        "potential_score": 50.0,
+        "matched_criteria": [
+          {
+            "criterion": "Bid open",
+            "categories": [
+              "gem_bid_deadline"
+            ],
+            "count": 1,
+            "clause": "Bid ends 07-12-2026 18:00 (bihar_view)"
+          }
+        ],
+        "failed_criteria": [
+          {
+            "criterion": "EMD above the acceptable limit or financial capacity",
+            "categories": [
+              "gem_emd"
+            ],
+            "count": 1,
+            "clause": "EMD ₹1,000,000 (bihar_view)"
+          }
+        ],
+        "needs_verification": [],
+        "missing_information": []
+      },
+      "gap_analysis": {
+        "matched": [
+          "Bid open"
+        ],
+        "failed": [
+          "EMD above the acceptable limit or financial capacity"
+        ],
+        "needs_verification": [],
+        "by_tier": {
+          "early_rejection": [],
+          "mandatory": [
+            "EMD above the acceptable limit or financial capacity"
+          ],
+          "potential": [],
+          "benefit": []
+        }
+      },
+      "deep_analysis": null,
+      "recommendation": {
+        "recommendation": "Not Recommended",
+        "strengths": [
+          "Bid open"
+        ],
+        "risks": [],
+        "missing_requirements": [
+          "EMD above the acceptable limit or financial capacity"
+        ],
+        "recommended_actions": [
+          "Resolve: EMD above the acceptable limit or financial capacity"
+        ]
+      },
+      "matching_engine": {
+        "name": "openai",
+        "model": "gpt-4.1-mini-2025-04-14",
+        "calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "seconds": 0.0,
+        "cached": false,
+        "truncated": false,
+        "errors": [],
+        "skipped": "early checks failed"
+      },
+      "source": "bihar",
+      "bihar_tender_id": "142886",
+      "bihar_reference_no": "LRMWWD/CLTS Software/2026-27/04 Dated 06.11.2026",
+      "bihar_department": "LABOUR RESOURCES AND MIGRANT WORKERS WELFARE DEPARTMENT",
+      "bihar_organisation": "Government of Bihar",
+      "bihar_matched_keywords": [
+        "software"
+      ],
+      "bihar_attachments": [
+        {
+          "label": "CLTS RFP.pdf",
+          "filename": "CLTS RFP.pdf"
+        },
+        {
+          "label": "CLTS_Pre-bid_Queries_with_Responses_23.11.2026 Signed Copy.pdf",
+          "filename": "CLTS_Pre-bid_Queries_with_Responses_23.11.2026 Signed Copy.pdf"
+        }
+      ],
+      "bihar_payments": [
+        {
+          "payment_type": "EMD",
+          "amount": "1000000",
+          "currency": "INR",
+          "payment_mode": "Internet Payment Gateway(IPG),Challan|Bank Guarantee",
+          "exemption_allowed_disallowed": "N",
+          "exemption_reason": "",
+          "raw_fields": {
+            "payment type": "EMD",
+            "amount": "1000000",
+            "payment mode": "Internet Payment Gateway(IPG),Challan|Bank Guarantee",
+            "payment currency": "INR",
+            "exemption allowed/disallowed": "N",
+            "exemption reason": ""
+          }
+        },
+        {
+          "payment_type": "Tender Fee",
+          "amount": "5900",
+          "currency": "INR",
+          "payment_mode": "Internet Payment Gateway(IPG),Challan|",
+          "exemption_allowed_disallowed": "N",
+          "exemption_reason": "",
+          "raw_fields": {
+            "payment type": "Tender Fee",
+            "amount": "5900",
+            "payment mode": "Internet Payment Gateway(IPG),Challan|",
+            "payment currency": "INR",
+            "exemption allowed/disallowed": "N",
+            "exemption reason": ""
+          }
+        },
+        {
+          "payment_type": "Tender Processing Fee",
+          "amount": "1180",
+          "currency": "INR",
+          "payment_mode": "Internet Payment Gateway(IPG),Challan|",
+          "exemption_allowed_disallowed": "N",
+          "exemption_reason": "",
+          "raw_fields": {
+            "payment type": "Tender Processing Fee",
+            "amount": "1180",
+            "payment mode": "Internet Payment Gateway(IPG),Challan|",
+            "payment currency": "INR",
+            "exemption allowed/disallowed": "N",
+            "exemption reason": ""
+          }
+        }
+      ],
+      "bihar_published_at": "2026-11-10T11:24:23",
+      "bihar_submission_deadline": "2026-12-07T18:00:03"
+    },
+    {
+      "bid_id": "BIHAR:143972",
+      "item_description": "Work of Supply, installation and commissioning of SAMAST Hardware (DC & DRC) along with AMC for 2 years and AMC of existing SAMAST software for 3 years.",
+      "department": "Bihar eProcurement — Bihar State Power Transmission Company Limited",
+      "bid_url": "https://eproc2.bihar.gov.in/EPSV2Web/openarea/tenderListingPage.action#tender-143972",
+      "start_date": "24-11-2026 03:00 PM",
+      "end_date": "14-12-2026 05:00 PM",
+      "suitability_score": 0.0,
+      "match_level": "Not potential",
+      "score_components": {
+        "token_overlap": null,
+        "sector_heuristics": null,
+        "tfidf_cosine_similarity": null,
+        "semantic_similarity": null,
+        "weights_used": {
+          "token_overlap": 0,
+          "sector_heuristics": 0,
+          "tfidf_cosine_similarity": 0,
+          "semantic_similarity": 0
+        }
+      },
+      "matched_capabilities": [],
+      "matched_sector_hints": [],
+      "evidence_snippets": [],
+      "potential_requirements": [
+        {
+          "category": "gem_bid_deadline",
+          "clause": "Bid ends 14-12-2026 17:00 (bihar_view)",
+          "status": "Potentially meets",
+          "reason": "Bid is open; 17 day(s) left until the latest end date.",
+          "criterion_tier": "mandatory"
+        },
+        {
+          "category": "gem_emd",
+          "clause": "EMD ₹1,741,729 (bihar_view)",
+          "status": "Potentially does not meet",
+          "reason": "EMD ₹17,41,729 exceeds the company's maximum acceptable EMD ₹5,00,000.",
+          "criterion_tier": "mandatory"
+        },
+        {
+          "category": "startup_exemption_turnover",
+          "clause": "Startup exemption of turnover",
+          "status": "Needs verification",
+          "reason": "Startup: tender gives no Startup relaxation for turnover (no relaxation was found in the tender text); The full requirement applies and is compared with the profile in the Stage-0b comparison.",
+          "criterion_tier": "potential"
+        },
+        {
+          "category": "startup_exemption_check",
+          "clause": "Startup exemption check",
+          "status": "Needs verification",
+          "reason": "Company status — Startup: yes (onboarding mode; Upload DPIIT proof with the bid.). Exemption found — turnover: none; experience: none. Action: Some exemption points need manual verification.",
+          "criterion_tier": "potential"
+        },
+        {
+          "category": "mse_exemption_check",
+          "clause": "MSE exemption check",
+          "status": "Needs verification",
+          "reason": "Company status — MSE: no. Exemption found — turnover: none; experience: none. Action: Not applicable: the company profile does not show a MSE registration.",
+          "criterion_tier": "potential"
+        }
+      ],
+      "requirement_summary": {
+        "Potentially meets": 1,
+        "Potentially does not meet": 1,
+        "Needs verification": 3
+      },
+      "unmatched_profile_terms": [],
+      "pdf_text_status": "text_extracted_bihar_view",
+      "pdf_filename": null,
+      "pdf_pages": null,
+      "similarity_notes": [
+        "Similarity and scoring skipped: prequalification stage NON_POTENTIAL. The score 0.0 is a placeholder, not a match result."
+      ],
+      "review_flags": [
+        "Suitability is a screening score, not a legal eligibility decision."
+      ],
+      "bid_parameters": {
+        "emd_amount": {
+          "label": "EMD amount",
+          "value": 1741729.0,
+          "raw": "1741729",
+          "source": "bihar_view"
+        },
+        "emd_required": {
+          "label": "EMD required",
+          "value": true,
+          "raw": "1741729",
+          "source": "bihar_view"
+        },
+        "estimated_bid_value": {
+          "label": "Estimated bid value",
+          "value": 174172911.0,
+          "raw": "174172911.0",
+          "source": "bihar_view"
+        },
+        "bid_end_datetime": {
+          "label": "Bid end date/time",
+          "value": "2026-12-14T17:00:00",
+          "raw": "2026-12-14T11:30:00+00:00",
+          "source": "bihar_view"
+        },
+        "bid_opening_datetime": {
+          "label": "Bid opening date/time",
+          "value": "2026-12-15T16:00:00",
+          "raw": "2026-12-15T10:30:00+00:00",
+          "source": "bihar_view"
+        }
+      },
+      "exemption_assessment": {
+        "company_status": {
+          "startup": {
+            "is": true,
+            "evidence": [
+              "onboarding mode; Upload DPIIT proof with the bid."
+            ],
+            "basis": "onboarding mode"
+          },
+          "mse": {
+            "is": false,
+            "evidence": [],
+            "notes": [],
+            "basis": null
+          }
+        },
+        "onboarding_mode": "Startup",
+        "startup": {
+          "company_is": true,
+          "applies": true,
+          "status": "Needs verification",
+          "basis": "onboarding mode",
+          "turnover": {
+            "type": "none",
+            "denied": false,
+            "relaxed_turnover_inr": null,
+            "relaxed_experience_years": null,
+            "source": null,
+            "confidence": 0.0,
+            "note": null,
+            "evidence": [],
+            "criterion_present": true,
+            "action": "no Startup relaxation, full requirement compared",
+            "row_status": "Needs verification",
+            "required_value": null,
+            "compared_value": null,
+            "basis": null
+          },
+          "experience": {
+            "type": "none",
+            "denied": false,
+            "relaxed_turnover_inr": null,
+            "relaxed_experience_years": null,
+            "source": null,
+            "confidence": 0.0,
+            "note": null,
+            "evidence": [],
+            "criterion_present": false,
+            "action": "tender has no experience criterion",
+            "row_status": null,
+            "required_value": null,
+            "compared_value": null,
+            "basis": null
+          }
+        },
+        "mse": {
+          "company_is": false,
+          "applies": false,
+          "status": "Needs verification",
+          "basis": null,
+          "turnover": {
+            "type": "none",
+            "denied": false,
+            "relaxed_turnover_inr": null,
+            "relaxed_experience_years": null,
+            "source": null,
+            "confidence": 0.0,
+            "note": null,
+            "evidence": [],
+            "criterion_present": true,
+            "action": "company is not a MSE",
+            "row_status": null,
+            "required_value": null,
+            "compared_value": null,
+            "basis": null
+          },
+          "experience": {
+            "type": "none",
+            "denied": false,
+            "relaxed_turnover_inr": null,
+            "relaxed_experience_years": null,
+            "source": null,
+            "confidence": 0.0,
+            "note": null,
+            "evidence": [],
+            "criterion_present": false,
+            "action": "company is not a MSE",
+            "row_status": null,
+            "required_value": null,
+            "compared_value": null,
+            "basis": null
+          }
+        },
+        "applied": [],
+        "conflicts": [],
+        "criteria_present": {
+          "turnover": true,
+          "experience": false
+        },
+        "criteria_basis": "document text",
+        "method": "rules",
+        "early_comparison": {
+          "turnover": {
+            "criterion_present": true,
+            "required_value": null,
+            "compared_value": null,
+            "effective_required_value": null,
+            "applied": null,
+            "basis": null,
+            "result": "not applicable",
+            "beneficiaries": {}
+          },
+          "experience": {
+            "criterion_present": false,
+            "required_value": null,
+            "compared_value": null,
+            "effective_required_value": null,
+            "applied": null,
+            "basis": null,
+            "result": "not applicable",
+            "beneficiaries": {}
+          }
+        },
+        "policy": {
+          "startup_reject_without_exemption": false,
+          "mse_reject_without_exemption": false
+        }
+      },
+      "corrigendum": {
+        "available": false,
+        "entries": [],
+        "latest_bid_end_datetime": "2026-12-14T17:00:00"
+      },
+      "status": "non_potential",
+      "prequalification": {
+        "stage": "NON_POTENTIAL",
+        "reason": "Fails: EMD above the acceptable limit or financial capacity",
+        "failed": [
+          {
+            "category": "gem_emd",
+            "clause": "EMD ₹1,741,729 (bihar_view)",
+            "reason": "EMD ₹17,41,729 exceeds the company's maximum acceptable EMD ₹5,00,000."
+          }
+        ],
+        "needs_verification": 3,
+        "stage2_ran": false,
+        "skipped_stages": [
+          "openai_matching",
+          "token_overlap",
+          "sector_heuristics",
+          "similarity",
+          "scoring",
+          "evidence_snippets"
+        ]
+      },
+      "why_potential": [
+        "Bid open"
+      ],
+      "why_non_potential": [
+        "EMD above the acceptable limit or financial capacity"
+      ],
+      "stage1": {
+        "stage1_status": "NON_POTENTIAL",
+        "potential_score": 33.3,
+        "matched_criteria": [
+          {
+            "criterion": "Bid open",
+            "categories": [
+              "gem_bid_deadline"
+            ],
+            "count": 1,
+            "clause": "Bid ends 14-12-2026 17:00 (bihar_view)"
+          }
+        ],
+        "failed_criteria": [
+          {
+            "criterion": "EMD above the acceptable limit or financial capacity",
+            "categories": [
+              "gem_emd"
+            ],
+            "count": 1,
+            "clause": "EMD ₹1,741,729 (bihar_view)"
+          }
+        ],
+        "needs_verification": [
+          {
+            "criterion": "Startup turnover relaxation to verify",
+            "categories": [
+              "startup_exemption_turnover"
+            ],
+            "count": 1,
+            "clause": "Startup exemption of turnover"
+          }
+        ],
+        "missing_information": []
+      },
+      "gap_analysis": {
+        "matched": [
+          "Bid open"
+        ],
+        "failed": [
+          "EMD above the acceptable limit or financial capacity"
+        ],
+        "needs_verification": [
+          "Startup turnover relaxation to verify"
+        ],
+        "by_tier": {
+          "early_rejection": [],
+          "mandatory": [
+            "EMD above the acceptable limit or financial capacity"
+          ],
+          "potential": [
+            "Startup turnover relaxation to verify"
+          ],
+          "benefit": []
+        }
+      },
+      "deep_analysis": null,
+      "recommendation": {
+        "recommendation": "Not Recommended",
+        "strengths": [
+          "Bid open"
+        ],
+        "risks": [],
+        "missing_requirements": [
+          "EMD above the acceptable limit or financial capacity"
+        ],
+        "recommended_actions": [
+          "Resolve: EMD above the acceptable limit or financial capacity"
+        ]
+      },
+      "matching_engine": {
+        "name": "openai",
+        "model": "gpt-4.1-mini-2025-04-14",
+        "calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "seconds": 0.0,
+        "cached": false,
+        "truncated": false,
+        "errors": [],
+        "skipped": "early checks failed"
+      },
+      "source": "bihar",
+      "bihar_tender_id": "143972",
+      "bihar_reference_no": "NIT NO. 48/PR/BSPTCL/2026",
+      "bihar_department": "Bihar State Power Transmission Company Limited",
+      "bihar_organisation": "Government of Bihar",
+      "bihar_matched_keywords": [
+        "software"
+      ],
+      "bihar_attachments": [
+        {
+          "label": "tender notice.pdf",
+          "filename": "tender notice.pdf"
+        },
+        {
+          "label": "Vol-1 for NIT-48, SAMAST.pdf",
+          "filename": "Vol-1 for NIT-48, SAMAST.pdf"
+        },
+        {
+          "label": "vol-II for NIT-48, SAMAST.pdf",
+          "filename": "vol-II for NIT-48, SAMAST.pdf"
+        }
+      ],
+      "bihar_payments": [
+        {
+          "payment_type": "EMD",
+          "amount": "1741729",
+          "currency": "INR",
+          "payment_mode": "Internet Payment Gateway(IPG),Challan|Bank Guarantee",
+          "exemption_allowed_disallowed": "N",
+          "exemption_reason": "",
+          "raw_fields": {
+            "payment type": "EMD",
+            "amount": "1741729",
+            "payment mode": "Internet Payment Gateway(IPG),Challan|Bank Guarantee",
+            "payment currency": "INR",
+            "exemption allowed/disallowed": "N",
+            "exemption reason": ""
+          }
+        },
+        {
+          "payment_type": "Tender Fee",
+          "amount": "5900",
+          "currency": "INR",
+          "payment_mode": "Internet Payment Gateway(IPG),Challan|",
+          "exemption_allowed_disallowed": "N",
+          "exemption_reason": "",
+          "raw_fields": {
+            "payment type": "Tender Fee",
+            "amount": "5900",
+            "payment mode": "Internet Payment Gateway(IPG),Challan|",
+            "payment currency": "INR",
+            "exemption allowed/disallowed": "N",
+            "exemption reason": ""
+          }
+        },
+        {
+          "payment_type": "Tender Processing Fee",
+          "amount": "11800",
+          "currency": "INR",
+          "payment_mode": "Internet Payment Gateway(IPG),Challan|",
+          "exemption_allowed_disallowed": "N",
+          "exemption_reason": "",
+          "raw_fields": {
+            "payment type": "Tender Processing Fee",
+            "amount": "11800",
+            "payment mode": "Internet Payment Gateway(IPG),Challan|",
+            "payment currency": "INR",
+            "exemption allowed/disallowed": "N",
+            "exemption reason": ""
+          }
+        }
+      ],
+      "bihar_published_at": "2026-11-23T17:11:50",
+      "bihar_submission_deadline": "2026-12-14T17:00:00"
+    }
+  ]
+}

@@ -43,10 +43,12 @@ export function assessmentFreshness(root: string): RequestHandler {
   return (req, res, next) => {
     if (req.method !== "GET") return next();
     const gail = req.path.startsWith("/api/gail/");
+    const bihar = req.path.startsWith("/api/bihar/");
     const relevant = ["/api/overview", "/api/eligibility", "/api/eligibility/download",
-      "/api/gail/eligibility", "/api/gail/eligibility/download", "/api/gail/status"].includes(req.path);
+      "/api/gail/eligibility", "/api/gail/eligibility/download", "/api/gail/status",
+      "/api/bihar/eligibility", "/api/bihar/eligibility/download", "/api/bihar/status"].includes(req.path);
     if (!relevant) return next();
-    const file = path.join(root, gail ? "gail_eligibility_results.json" : "eligibility_results.json");
+    const file = path.join(root, bihar ? "bihar_eligibility_results.json" : gail ? "gail_eligibility_results.json" : "eligibility_results.json");
     if (!fs.existsSync(file)) return next();
     let stale = true;
     try {
@@ -57,13 +59,13 @@ export function assessmentFreshness(root: string): RequestHandler {
         !(Date.parse(report.generated_at) >= fs.statSync(profileFile).mtimeMs);
     } catch { /* Missing or unreadable identity/date cannot establish freshness. */ }
     if (!stale) return next();
-    const warning = `Saved ${gail ? "GAIL" : "GeM"} assessments are preserved but need refreshing for the current company profile. Run the existing matching action before viewing results or downloading reports.`;
+    const warning = `Saved ${bihar ? "Bihar" : gail ? "GAIL" : "GeM"} assessments are preserved but need refreshing for the current company profile. Run the existing matching action before viewing results or downloading reports.`;
     if (req.path.endsWith("/download")) { res.status(409).json({ error: warning }); return; }
     const json = res.json.bind(res);
     res.json = ((data: Dict) => {
       const clean: Dict = { ...data, warnings: [...(data.warnings || []), warning], assessmentsStale: true };
       if (req.path === "/api/overview") clean.eligibility = { exists: false, results: [] };
-      else if (req.path === "/api/gail/status") clean.matcherReport = { ...data.matcherReport, exists: false, stale: true };
+      else if (req.path === "/api/gail/status" || req.path === "/api/bihar/status") clean.matcherReport = { ...data.matcherReport, exists: false, stale: true };
       else Object.assign(clean, { exists: false, report: {}, results: [] });
       return json(clean);
     }) as typeof res.json;

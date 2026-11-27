@@ -484,7 +484,7 @@ app.use((req: Request, res: Response, next: NextFunction) => {
 });
 app.use("/api", express.json({ limit: "2mb" }));
 app.use((req, _res, next) => {
-  if (MODE === "preview" && req.method === "POST" && /^\/api\/(?:gail\/)?run(?:\/|-|$)/.test(req.path)) {
+  if (MODE === "preview" && req.method === "POST" && /^\/api\/(?:gail\/|bihar\/)?run(?:\/|-|$)/.test(req.path)) {
     next(new HttpError(503, "Saved-data preview: crawler jobs are unavailable here. Use Start-Live.cmd and http://127.0.0.1:8798 for live jobs."));
     return;
   }
@@ -492,7 +492,7 @@ app.use((req, _res, next) => {
 });
 
 const onboarding = createCompanyOnboarding({ root: ROOT,
-  busy: () => Object.keys(runningJobs()).length > 0 || Object.keys(runningGailJobs()).length > 0,
+  busy: () => Object.keys(runningJobs()).length > 0 || Object.keys(runningGailJobs()).length > 0 || Object.keys(runningBiharJobs()).length > 0,
   read: () => readProfile([]), build: buildProfile,
   write: profile => writeJsonSafely(COMPANY_PROFILE, profile),
 });
@@ -1036,6 +1036,294 @@ app.get("/api/gail/document/:tenderId/:category/:filename", (req, res) => {
   res.sendFile(real);
 });
 // ---------------- end GAIL ----------------
+
+// ---------------- BIHAR (additive) ----------------
+// Bihar tenders live in a separate project folder (see bihar_config.json). Its two runner scripts run there with its
+// own Python; matching runs here through bihar_matcher.py. Nothing below touches the GeM or GAIL jobs, routes or files.
+
+const BIHAR_CONFIG = path.join(ROOT, "bihar_config.json");
+const BIHAR_MATCH_RESULTS = path.join(ROOT, "bihar_eligibility_results.json");
+
+/** TENDERCRAWL_BIHAR_ROOT, else bihar_config.json's bihar_root, else null. */
+function biharRoot(): string | null {
+  const env = process.env.TENDERCRAWL_BIHAR_ROOT;
+  if (env) return path.resolve(env);
+  try {
+    const config = JSON.parse(fs.readFileSync(BIHAR_CONFIG, "utf8")) as unknown;
+    if (isDict(config) && typeof config.bihar_root === "string" && config.bihar_root) return path.resolve(config.bihar_root);
+  } catch {
+    /* missing or invalid bihar_config.json: Bihar is simply not configured */
+  }
+  return null;
+}
+
+const BIHAR_PY = (): string | null => {
+  const root = biharRoot();
+  return root ? resolvePython(root, process.env.TENDERCRAWL_BIHAR_PYTHON) : null;
+};
+
+const BIHAR_JOBS = {
+  bihar_listing: { script: "run_listing_crawler.py", log: "bihar_listing.log", own: false },
+  bihar_details: { script: "run_view_extractor.py", log: "bihar_details.log", own: false },
+  bihar_matcher: { script: "bihar_matcher.py", log: "bihar_matcher.log", own: true },
+} as const;
+type BiharJob = keyof typeof BIHAR_JOBS;
+const BIHAR_ORDER: BiharJob[] = ["bihar_listing", "bihar_details", "bihar_matcher"];
+const BIHAR_OUTPUTS = {
+  listing: "bihar_tender_listings.json",
+  details: "bihar_tender_view_results.json",
+} as const;
+
+/** The Bihar folder, or a clear 503 so the dashboard can explain what to configure. */
+function requireBihar(): string {
+  const root = biharRoot();
+  if (!root) throw new HttpError(503, "Bihar is not configured. Set bihar_root in bihar_config.json (or TENDERCRAWL_BIHAR_ROOT).");
+  if (!fs.existsSync(root) || !fs.statSync(root).isDirectory()) throw new HttpError(503, `Bihar folder not found: ${root}`);
+  return root;
+}
+
+const biharStarted = new Map<BiharJob, RunInfo>();
+
+/** Where a Bihar job's script lives and which Python and working folder it uses. */
+function biharJobPaths(job: BiharJob, root: string): { python: string; script: string; cwd: string } {
+  const spec = BIHAR_JOBS[job];
+  return spec.own
+    ? { python: PYTHON, script: path.join(ROOT, spec.script), cwd: ROOT }
+    : { python: BIHAR_PY() ?? path.join(root, ".venv", "bin", "python"), script: path.join(root, spec.script), cwd: root };
+}
+
+/** Bihar scripts running right now, whoever started them. */
+function biharExternalRuns(): Map<BiharJob, number> {
+  const found = new Map<BiharJob, number>();
+  const root = biharRoot();
+  if (!root) return found;
+  for (const { pid, command } of pythonProcesses()) {
+    for (const job of BIHAR_ORDER) {
+      const { script } = biharJobPaths(job, root);
+      if (runsScript(command, script) && !found.has(job)) found.set(job, pid);
+    }
+  }
+  return found;
+}
+
+function runningBiharJobs(): Partial<Record<BiharJob, RunInfo>> {
+  const result: Partial<Record<BiharJob, RunInfo>> = {};
+  for (const [job, info] of biharStarted) {
+    if (isAlive(info.pid)) result[job] = info;
+    else biharStarted.delete(job);
+  }
+  for (const [job, pid] of biharExternalRuns()) {
+    if (!result[job]) result[job] = { pid, startedAt: "", source: "external" };
+  }
+  return result;
+}
+
+/** Same as launchGail(), for a Bihar job. The runner scripts enforce the gaps between requests and between runs. */
+function launchBihar(job: BiharJob, onExit?: (code: number | null) => void): string {
+  const root = requireBihar();
+  const { script: name, log } = BIHAR_JOBS[job];
+  const { python, script, cwd } = biharJobPaths(job, root);
+  const problem = pythonProblem(python, BIHAR_JOBS[job].own ? "TENDERCRAWL_PYTHON" : "TENDERCRAWL_BIHAR_PYTHON");
+  if (problem) throw new HttpError(503, problem);
+  if (!fs.existsSync(script)) throw new HttpError(500, `${name} not found in ${path.dirname(script)}`);
+  const current = runningBiharJobs()[job];
+  if (current) throw new HttpError(409, `${name} is already running (PID ${current.pid}).`);
+
+  fs.mkdirSync(LOGS, { recursive: true });
+  const logPath = path.join(LOGS, log);
+  fs.appendFileSync(logPath, `\n\n===== Started ${isoLocalSeconds()} =====\n`, "utf8");
+  const fd = fs.openSync(logPath, "a");
+  try {
+    const child = spawn(python, ["-B", "-u", script], {
+      cwd,
+      env: { ...process.env, PYTHONUNBUFFERED: "1", PYTHONIOENCODING: "utf-8", PYTHONDONTWRITEBYTECODE: "1", TENDERCRAWL_ROOT: ROOT, TENDERCRAWL_BIHAR_ROOT: root },
+      windowsHide: true,
+      stdio: ["ignore", fd, fd],
+      detached: true,
+    });
+    child.on("error", (error) => { completed[job] = { exitCode: null, signal: null, finishedAt: new Date().toISOString(), error: error.message }; fs.appendFileSync(logPath, `Launch failed: ${error.message}\n`); });
+    if (!child.pid) throw new HttpError(500, `Could not start ${name}.`);
+    const pid = child.pid;
+    delete completed[job];
+    biharStarted.set(job, { pid, startedAt: new Date().toISOString(), source: "bridge" });
+    const forget = () => {
+      if (biharStarted.get(job)?.pid === pid) biharStarted.delete(job);
+    };
+    child.on("exit", (code, signal) => {
+      completed[job] = { exitCode: code, signal, finishedAt: new Date().toISOString() };
+      fs.appendFileSync(logPath, `\n===== ${name} finished: exit=${code}, signal=${signal ?? "none"} =====\n`);
+      forget();
+      onExit?.(code);
+    });
+    child.on("error", forget);
+    child.unref();
+  } finally {
+    fs.closeSync(fd);
+  }
+  return `${name} started. See dashboard_logs/${log}.`;
+}
+
+/** First timestamp-like field near the top of a (possibly very large) JSON file, without parsing the whole file. */
+function biharHeadTimestamp(file: string, key: "checked_at" | "generated_at"): string | null {
+  try {
+    const fd = fs.openSync(file, "r");
+    try {
+      const buffer = Buffer.alloc(4096);
+      const bytes = fs.readSync(fd, buffer, 0, buffer.length, 0);
+      const match = buffer.toString("utf8", 0, bytes).match(new RegExp(`"${key}"\\s*:\\s*"([^"]+)"`));
+      return match ? match[1] : null;
+    } finally {
+      fs.closeSync(fd);
+    }
+  } catch {
+    return null;
+  }
+}
+
+app.get("/api/bihar/status", (_req, res) => {
+  const root = biharRoot();
+  const configured = Boolean(root && fs.existsSync(root) && fs.statSync(root).isDirectory());
+  if (!configured || !root) {
+    res.json({
+      configured: false, biharRoot: root, pythonFound: false, scriptsFound: {}, running: {}, outputs: {},
+      matcherReport: { exists: fs.existsSync(BIHAR_MATCH_RESULTS), generated_at: biharHeadTimestamp(BIHAR_MATCH_RESULTS, "generated_at") },
+    });
+    return;
+  }
+  const scriptsFound: Record<string, boolean> = {};
+  for (const job of BIHAR_ORDER) scriptsFound[job] = fs.existsSync(biharJobPaths(job, root).script);
+  const outputs: Record<string, { exists: boolean; run_timestamp: string | null }> = {};
+  for (const [key, file] of Object.entries(BIHAR_OUTPUTS)) {
+    const full = path.join(root, file);
+    outputs[key] = { exists: fs.existsSync(full), run_timestamp: biharHeadTimestamp(full, "checked_at") };
+  }
+  res.json({
+    configured: true,
+    biharRoot: root,
+    pythonFound: Boolean(BIHAR_PY() && fs.existsSync(BIHAR_PY()!)),
+    scriptsFound,
+    running: runningBiharJobs(),
+    completed: Object.fromEntries(Object.entries(completed).filter(([name]) => Object.hasOwn(BIHAR_JOBS, name))),
+    outputs,
+    matcherReport: { exists: fs.existsSync(BIHAR_MATCH_RESULTS), generated_at: biharHeadTimestamp(BIHAR_MATCH_RESULTS, "generated_at") },
+  });
+});
+
+app.get("/api/bihar/tenders", (_req, res) => {
+  const root = requireBihar();
+  const warnings: string[] = [];
+  const detailsFile = path.join(root, BIHAR_OUTPUTS.details);
+  const detailsData = readJson(detailsFile, {}, warnings);
+  const tenders = (isDict(detailsData) && Array.isArray(detailsData.tenders) ? detailsData.tenders.filter(isDict) : []).map((tender) => {
+    const view = isDict(tender.view_details) ? tender.view_details : {};
+    const organisation = isDict(view.organisation) ? view.organisation : {};
+    const financial = isDict(view.financial_details) ? view.financial_details : {};
+    const payments = Array.isArray(financial.payments) ? financial.payments.filter(isDict) : [];
+    const emd = payments.find((payment) => /\bemd\b|earnest/i.test(pyStr(payment.payment_type)));
+    const fields = isDict(tender.template_fields) ? tender.template_fields : {};
+    const attachments = Object.entries(fields)
+      .filter(([name, value]) => name.startsWith("Attachments") && isDict(value))
+      .map(([, value]) => pyStr((value as Dict)["File Name"]).trim())
+      .filter(Boolean);
+    return {
+      tender_id: pyStr(tender.tender_id),
+      bid_id: pyStr(tender.bid_id),
+      reference_no: pyStr(tender.reference_no) || null,
+      subject: tender.subject ?? null,
+      department: organisation.department_name ?? null,
+      organisation: organisation.organisation_name ?? null,
+      published_at: tender.published_at ?? null,
+      submission_deadline: tender.submission_deadline ?? null,
+      bid_open_at: tender.bid_open_at ?? null,
+      estimated_value_inr: tender.estimated_value_inr instanceof PyFloat ? tender.estimated_value_inr.value : typeof tender.estimated_value_inr === "number" ? tender.estimated_value_inr : null,
+      emd_amount: emd ? pyStr(emd.amount) || null : null,
+      matched_keywords: Array.isArray(tender.matched_keywords) ? tender.matched_keywords.map(pyStr) : [],
+      attachments,
+      detail_url: tender.detail_url ?? null,
+    };
+  });
+  res.json({
+    exists: fs.existsSync(detailsFile),
+    run_timestamp: isDict(detailsData) ? detailsData.checked_at ?? null : null,
+    keywords: isDict(detailsData) && Array.isArray(detailsData.keywords) ? detailsData.keywords.map(pyStr) : [],
+    tenders,
+    warnings,
+  });
+});
+
+app.get("/api/bihar/eligibility", (_req, res) => {
+  const root = requireBihar();
+  const warnings: string[] = [];
+  const report = readJson(BIHAR_MATCH_RESULTS, {}, warnings);
+  res.json({
+    exists: fs.existsSync(BIHAR_MATCH_RESULTS),
+    profileReady: profileReady(warnings),
+    tendersExist: fs.existsSync(path.join(root, BIHAR_OUTPUTS.details)),
+    report,
+    results: records(report),
+    warnings,
+  });
+});
+
+app.get("/api/bihar/eligibility/download", (_req, res) => {
+  requireBihar();
+  if (!fs.existsSync(BIHAR_MATCH_RESULTS)) {
+    res.status(404).json({ error: "No Bihar matching report yet." });
+    return;
+  }
+  res.download(BIHAR_MATCH_RESULTS, "bihar_eligibility_results.json");
+});
+
+app.post("/api/bihar/run/:job", (req, res) => {
+  const job = req.params.job;
+  if (!Object.hasOwn(BIHAR_JOBS, job)) throw new HttpError(400, "Unknown Bihar job.");
+  const root = requireBihar();
+  if (job === "bihar_matcher") {
+    if (!profileReady([])) throw new HttpError(400, "Save a complete Company Profile first.");
+    if (!fs.existsSync(path.join(root, BIHAR_OUTPUTS.details))) {
+      throw new HttpError(400, "No Bihar tender data found. Run the Bihar crawler steps first.");
+    }
+  }
+  const message = launchBihar(job as BiharJob);
+  res.json({ message, running: runningBiharJobs() });
+});
+
+/** Three Bihar steps in order; each starts only if the previous one exited 0. Independent of the GeM and GAIL pipelines. */
+app.post("/api/bihar/run-pipeline", (_req, res) => {
+  requireBihar();
+  const running = runningBiharJobs();
+  for (const job of BIHAR_ORDER) {
+    if (running[job]) throw new HttpError(409, `${BIHAR_JOBS[job].script} is already running (PID ${running[job]!.pid}).`);
+  }
+  if (!profileReady([])) throw new HttpError(400, "Save a complete Company Profile first.");
+  const note = (job: BiharJob, text: string) => fs.appendFileSync(path.join(LOGS, BIHAR_JOBS[job].log), `${text}\n`, "utf8");
+  const step = (index: number): string =>
+    launchBihar(BIHAR_ORDER[index], (code) => {
+      const next = BIHAR_ORDER[index + 1];
+      if (!next) return;
+      const current = BIHAR_ORDER[index];
+      if (code !== 0) {
+        note(current, `${BIHAR_JOBS[next].script} skipped: ${BIHAR_JOBS[current].script} exited with code ${code}.`);
+        return;
+      }
+      try {
+        step(index + 1);
+      } catch (error) {
+        note(current, `${BIHAR_JOBS[next].script} could not start: ${(error as Error).message}`);
+      }
+    });
+  const message = step(0);
+  res.json({ message: `${message} The remaining Bihar steps will follow.`, running: runningBiharJobs() });
+});
+
+app.get("/api/bihar/logs/:name", (req, res) => {
+  requireBihar();
+  const name = req.params.name;
+  if (!Object.hasOwn(BIHAR_JOBS, name)) throw new HttpError(400, "Unknown log.");
+  const file = path.join(LOGS, BIHAR_JOBS[name as BiharJob].log);
+  res.json({ name, file: `dashboard_logs/${BIHAR_JOBS[name as BiharJob].log}`, exists: fs.existsSync(file), text: tail(file) });
+});
+// ---------------- end BIHAR ----------------
 
 app.use("/api", (_req, res) => {
   res.status(404).json({ error: "Not found." });

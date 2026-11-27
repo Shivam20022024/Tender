@@ -431,7 +431,7 @@ export function useSaveProfile() {
     mutationFn: (body: Record<string, unknown>) =>
       request<{ saved: Profile; path: string; version: string }>("/api/profile", { method: "PUT", body: JSON.stringify(body) }),
     onSuccess: () => {
-      for (const key of ["profile", "overview", "eligibility", "gail"]) queryClient.invalidateQueries({ queryKey: [key] });
+      for (const key of ["profile", "overview", "eligibility", "gail", "bihar"]) queryClient.invalidateQueries({ queryKey: [key] });
     },
   });
 }
@@ -604,3 +604,129 @@ export function useReloadGailWhenJobsFinish() {
 
 export const gailDocumentUrl = (tenderId: string, category: string, filename: string) =>
   `/api/gail/document/${encodeURIComponent(tenderId)}/${category}/${encodeURIComponent(filename)}`;
+
+// ------------------------------------------------------------ Bihar (additive)
+
+export type BiharJobName = "bihar_listing" | "bihar_details" | "bihar_matcher";
+export type BiharRunning = Partial<Record<BiharJobName, RunInfo>>;
+
+/** Pipeline order and plain-language names of the Bihar steps. */
+export const BIHAR_STEPS: { job: BiharJobName; label: string }[] = [
+  { job: "bihar_listing", label: "Crawl Bihar listing (keywords)" },
+  { job: "bihar_details", label: "Extract tender details" },
+  { job: "bihar_matcher", label: "Match with company profile" },
+];
+
+export interface BiharStatus {
+  completed?: Record<string, JobCompletion>;
+  configured: boolean;
+  biharRoot: string | null;
+  pythonFound: boolean;
+  scriptsFound: Record<string, boolean>;
+  running: BiharRunning;
+  outputs: Record<string, { exists: boolean; run_timestamp: string | null }>;
+  matcherReport: { exists: boolean; generated_at: string | null };
+}
+
+export interface BiharTender {
+  tender_id: string;
+  bid_id: string;
+  reference_no: string | null;
+  subject: string | null;
+  department: string | null;
+  organisation: string | null;
+  published_at: string | null;
+  submission_deadline: string | null;
+  bid_open_at: string | null;
+  estimated_value_inr: number | null;
+  emd_amount: string | null;
+  matched_keywords: string[];
+  attachments: string[];
+  detail_url: string | null;
+}
+
+export interface BiharTendersData {
+  exists: boolean;
+  run_timestamp: string | null;
+  keywords: string[];
+  tenders: BiharTender[];
+  warnings: string[];
+}
+
+/** Bihar-only keys that bihar_matcher.py adds to each result. */
+export interface BiharExtras {
+  source?: string;
+  bihar_tender_id?: string;
+  bihar_reference_no?: string | null;
+  bihar_department?: string | null;
+  bihar_organisation?: string | null;
+  bihar_matched_keywords?: string[];
+  bihar_attachments?: { label: string; filename: string }[];
+  bihar_payments?: Record<string, unknown>[];
+  bihar_published_at?: string | null;
+  bihar_submission_deadline?: string | null;
+}
+
+/** Job status; polls every 3 s only while a Bihar job is running. */
+export function useBiharStatus() {
+  return useQuery({
+    queryKey: ["bihar", "status"],
+    queryFn: () => request<BiharStatus>("/api/bihar/status"),
+    refetchInterval: (query) => (Object.keys(query.state.data?.running ?? {}).length > 0 ? 3_000 : false),
+  });
+}
+
+export const useBiharTenders = () =>
+  useQuery({ queryKey: ["bihar", "tenders"], queryFn: () => request<BiharTendersData>("/api/bihar/tenders") });
+
+export const useBiharEligibility = () =>
+  useQuery({ queryKey: ["bihar", "eligibility"], queryFn: () => request<EligibilityData>("/api/bihar/eligibility") });
+
+export const useBiharLog = (name: BiharJobName, live: boolean) =>
+  useQuery({
+    queryKey: ["bihar", "log", name],
+    queryFn: () => request<LogData>(`/api/bihar/logs/${name}`),
+    refetchInterval: live ? 10_000 : false,
+  });
+
+export function useRunBiharJob() {
+  const queryClient = useQueryClient();
+  const toast = useToast();
+  return useMutation({
+    mutationFn: (job: BiharJobName) => request<{ message: string; running: BiharRunning }>(`/api/bihar/run/${job}`, { method: "POST" }),
+    onSuccess: (data) => {
+      queryClient.setQueryData(["bihar", "status"], (previous: BiharStatus | undefined) => ({ ...previous, running: data.running }));
+      queryClient.invalidateQueries({ queryKey: ["bihar", "status"] });
+      toast.push({ tone: "success", title: data.message });
+    },
+    onError: (error) => toast.push({ tone: "error", title: error.message }),
+  });
+}
+
+export function useRunBiharPipeline() {
+  const queryClient = useQueryClient();
+  const toast = useToast();
+  return useMutation({
+    mutationFn: () => request<{ message: string; running: BiharRunning }>("/api/bihar/run-pipeline", { method: "POST" }),
+    onSuccess: (data) => {
+      queryClient.setQueryData(["bihar", "status"], (previous: BiharStatus | undefined) => ({ ...previous, running: data.running }));
+      queryClient.invalidateQueries({ queryKey: ["bihar", "status"] });
+      toast.push({ tone: "success", title: data.message });
+    },
+    onError: (error) => toast.push({ tone: "error", title: error.message }),
+  });
+}
+
+/** When a Bihar job finishes, reload only the bihar* data queries (never GeM's or GAIL's). */
+export function useReloadBiharWhenJobsFinish() {
+  const status = useBiharStatus();
+  const queryClient = useQueryClient();
+  const previous = useRef<Set<string>>(new Set());
+  useEffect(() => {
+    if (!status.data) return;
+    const now = new Set(Object.keys(status.data.running));
+    const finished = [...previous.current].some((job) => !now.has(job));
+    previous.current = now;
+    if (finished) queryClient.invalidateQueries({ predicate: (query) => query.queryKey[0] === "bihar" && query.queryKey[1] !== "status" });
+  }, [status.data, queryClient]);
+}

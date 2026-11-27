@@ -1,0 +1,9 @@
+{
+  "bihar_root": "/Users/akshayanurag/Desktop/TenderCrawl/TenderCrawl-FINAL-INTEGRATED/BiharTenderCrawler",
+  "max_tenders_per_keyword": 25,
+  "request_delay_seconds": 5,
+  "request_jitter_seconds": 3,
+  "keyword_gap_seconds": 20,
+  "stage_gap_seconds": 20,
+  "min_seconds_between_runs": 300
+}

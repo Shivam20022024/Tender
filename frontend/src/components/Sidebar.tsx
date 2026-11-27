@@ -29,6 +29,13 @@ const NAV: { group: string; items: NavItem[] }[] = [
     ],
   },
   {
+    group: "Bihar",
+    items: [
+      { to: "/bihar/tenders", label: "Bihar tenders", icon: FileText },
+      { to: "/bihar/eligibility", label: "Bihar eligibility", icon: ScanSearch },
+    ],
+  },
+  {
     group: "Workspace",
     items: [
       { to: "/profile", label: "Company Profile", icon: Building2 },

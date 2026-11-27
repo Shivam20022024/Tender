@@ -3,11 +3,11 @@
   "time": "12:30",
   "run_pdf_after_crawl": true,
   "keywords": [
-    "Artificial Intelligence"
+    "software"
   ],
-  "max_pages": 10,
-  "max_results": 10,
-  "max_tenders_to_check": 10,
+  "max_pages": 5,
+  "max_results": 5,
+  "max_tenders_to_check": 5,
   "max_pdf_size_mb": 20,
   "request_delay_seconds": 1,
   "page_delay_seconds": 2

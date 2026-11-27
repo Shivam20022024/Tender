@@ -2,148 +2,88 @@
   "source": "https://bidplus.gem.gov.in/all-bids",
   "search_endpoint": "https://bidplus.gem.gov.in/all-bids-data",
   "search_mode": "GeM native Contains search (fullText)",
-  "scraped_at": "2026-11-25T05:02:12.037553+00:00",
+  "scraped_at": "2026-11-26T04:51:59.181874+00:00",
   "keywords": [
-    "Artificial Intelligence"
+    "software development"
   ],
-  "max_pages": 10,
-  "max_results": 10,
+  "max_pages": 5,
+  "max_results": 5,
   "page_delay_seconds": 2,
   "pages_visited_total": 1,
   "unique_tenders_collected": 10,
   "records_matching_keywords": 10,
-  "records_saved": 10,
+  "records_saved": 5,
   "searches": [
     {
-      "keyword": "Artificial Intelligence",
+      "keyword": "software development",
       "pages_visited": 1,
       "unique_bid_ids_for_keyword": 10,
       "stop_reason": "maximum_results_reached"
     }
   ],
   "stop_reasons": {
-    "Artificial Intelligence": "maximum_results_reached"
+    "software development": "maximum_results_reached"
   },
   "note": "Results were collected using GeM's own Contains search. Only successfully visited search pages are included; GeM listings may change over time.",
   "tenders": [
     {
-      "bid_id": "GEM/2026/B/8251264",
-      "bid_url": "https://bidplus.gem.gov.in/showbidDocument/10139384",
-      "item_description": "Artificial intelligence, Machine Learning, and Deep Learning as a Service - Development, Integratio",
+      "bid_id": "GEM/2026/B/7848527",
+      "bid_url": "https://bidplus.gem.gov.in/showbidDocument/9677257",
+      "item_description": "Processor CPU,Barebone 1 SKU,Memory,Storage OS,Storage Data,GPU,Raid Controller,Firewall,Subscripti",
+      "quantity": "331",
+      "department": "",
+      "start_date": "21-11-2026 11:00 AM",
+      "end_date": "26-11-2026 10:36 AM",
+      "matched_keywords": [
+        "software development"
+      ]
+    },
+    {
+      "bid_id": "GEM/2026/B/8213138",
+      "bid_url": "https://bidplus.gem.gov.in/showbidDocument/10095651",
+      "item_description": "200 m depth rated USBL based acoustic modem for Ship,USBL tracking software,200m depth rated Suitab",
+      "quantity": "34",
+      "department": "",
+      "start_date": "28-10-2026 8:27 PM",
+      "end_date": "26-11-2026 11:00 AM",
+      "matched_keywords": [
+        "software development"
+      ]
+    },
+    {
+      "bid_id": "GEM/2026/B/8231979",
+      "bid_url": "https://bidplus.gem.gov.in/showbidDocument/10117667",
+      "item_description": null,
       "quantity": "1",
       "department": "",
-      "start_date": "06-11-2026 5:30 PM",
-      "end_date": "25-11-2026 3:00 PM",
+      "start_date": "04-11-2026 9:20 AM",
+      "end_date": "26-11-2026 11:00 AM",
       "matched_keywords": [
-        "Artificial Intelligence"
+        "software development"
       ]
     },
     {
-      "bid_id": "GEM/2026/B/8273337",
-      "bid_url": "https://bidplus.gem.gov.in/showbidDocument/10164901",
-      "item_description": "Artificial Insemination Sheath Conforming to IS 13181",
-      "quantity": "1218",
+      "bid_id": "GEM/2026/B/8242819",
+      "bid_url": "https://bidplus.gem.gov.in/showbidDocument/10129831",
+      "item_description": "Office Productivity Suite Software",
+      "quantity": "80",
       "department": "",
-      "start_date": "16-11-2026 12:48 PM",
-      "end_date": "26-11-2026 1:00 PM",
+      "start_date": "05-11-2026 12:12 PM",
+      "end_date": "26-11-2026 11:00 AM",
       "matched_keywords": [
-        "Artificial Intelligence"
+        "software development"
       ]
     },
     {
-      "bid_id": "GEM/2026/B/8022541",
-      "bid_url": "https://bidplus.gem.gov.in/showbidDocument/9876655",
-      "item_description": "Artificial intelligence, Machine Learning, and Deep Learning as a Service - Development, O&M; As pe",
-      "quantity": "1",
+      "bid_id": "GEM/2026/B/8197425",
+      "bid_url": "https://bidplus.gem.gov.in/showbidDocument/10077336",
+      "item_description": "Perpetual Office Suite Software Standard Edition",
+      "quantity": "7",
       "department": "",
-      "start_date": "10-09-2026 6:27 PM",
-      "end_date": "26-11-2026 2:00 PM",
+      "start_date": "16-11-2026 10:52 AM",
+      "end_date": "26-11-2026 11:00 AM",
       "matched_keywords": [
-        "Artificial Intelligence"
-      ]
-    },
-    {
-      "bid_id": "GEM/2026/B/8204776",
-      "bid_url": "https://bidplus.gem.gov.in/showbidDocument/10086120",
-      "item_description": "Artificial Insemination Sheath Conforming to IS 13181",
-      "quantity": "20000",
-      "department": "",
-      "start_date": "12-11-2026 12:57 PM",
-      "end_date": "26-11-2026 5:00 PM",
-      "matched_keywords": [
-        "Artificial Intelligence"
-      ]
-    },
-    {
-      "bid_id": "GEM/2026/B/8281075",
-      "bid_url": "https://bidplus.gem.gov.in/showbidDocument/10174102",
-      "item_description": "Floor Mirror,Floor Lamp,Painting Frame Pair,Wooden Base with artificial Flower Candles,Mirror Base",
-      "quantity": "22",
-      "department": "",
-      "start_date": "16-11-2026 6:16 PM",
-      "end_date": "26-11-2026 7:00 PM",
-      "matched_keywords": [
-        "Artificial Intelligence"
-      ]
-    },
-    {
-      "bid_id": "GEM/2026/B/8265782",
-      "bid_url": "https://bidplus.gem.gov.in/showbidDocument/10156330",
-      "item_description": "Towel Large 60 inch x 30 inch,Towel Hand 24 inch x 30 inch,Cloth,Drill Machine,Rabit Mat,Bed side c",
-      "quantity": "445",
-      "department": "",
-      "start_date": "12-11-2026 11:15 AM",
-      "end_date": "27-11-2026 11:00 AM",
-      "matched_keywords": [
-        "Artificial Intelligence"
-      ]
-    },
-    {
-      "bid_id": "GEM/2026/B/8266639",
-      "bid_url": "https://bidplus.gem.gov.in/showbidDocument/10157314",
-      "item_description": "ARTIFICIAL GRASS VOLLEYBALL COURT",
-      "quantity": "1",
-      "department": "",
-      "start_date": "17-11-2026 11:47 AM",
-      "end_date": "27-11-2026 12:00 PM",
-      "matched_keywords": [
-        "Artificial Intelligence"
-      ]
-    },
-    {
-      "bid_id": "GEM/2026/B/8251647",
-      "bid_url": "https://bidplus.gem.gov.in/showbidDocument/10139812",
-      "item_description": "Artificial intelligence, Machine Learning, and Deep Learning as a Service - Integration with pre-de",
-      "quantity": "1",
-      "department": "",
-      "start_date": "06-11-2026 6:12 PM",
-      "end_date": "27-11-2026 6:00 PM",
-      "matched_keywords": [
-        "Artificial Intelligence"
-      ]
-    },
-    {
-      "bid_id": "GEM/2026/B/8286218",
-      "bid_url": "https://bidplus.gem.gov.in/showbidDocument/10180006",
-      "item_description": "Fine sand,ClayModeling Clay,Plaster of Paris,Thermocol Sheets,Green Artificial Grass,Blue Colour Sh",
-      "quantity": "1183",
-      "department": "",
-      "start_date": "17-11-2026 6:40 PM",
-      "end_date": "27-11-2026 7:00 PM",
-      "matched_keywords": [
-        "Artificial Intelligence"
-      ]
-    },
-    {
-      "bid_id": "GEM/2026/B/8043291",
-      "bid_url": "https://bidplus.gem.gov.in/showbidDocument/9900826",
-      "item_description": "Construction of Football Court with Artificial Grass, Lighting, Fencing and Allied Accessories",
-      "quantity": "1",
-      "department": "",
-      "start_date": "09-11-2026 4:01 PM",
-      "end_date": "30-11-2026 11:00 AM",
-      "matched_keywords": [
-        "Artificial Intelligence"
+        "software development"
       ]
     }
   ]
