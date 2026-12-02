@@ -14,6 +14,10 @@ interface SettingsForm {
   max_tenders_to_check: string;
 }
 
+/** A saved limit as form text; null or missing means no limit (empty field). */
+const limitText = (value: unknown) => (value === null || value === undefined || value === "" || !Number.isFinite(Number(value)) ? "" : String(Math.trunc(Number(value))));
+const limitValue = (text: string) => (text.trim() === "" ? null : Number(text));
+
 function initialSettings(config: Config): SettingsForm {
   const time = typeof config.time === "string" && /^([01]\d|2[0-3]):[0-5]\d$/.test(config.time) ? config.time : "09:30";
   return {
@@ -21,9 +25,9 @@ function initialSettings(config: Config): SettingsForm {
     time,
     run_pdf_after_crawl: Boolean(config.run_pdf_after_crawl),
     keywords: Array.isArray(config.keywords) ? config.keywords.map(String) : ["solar", "construction", "electrical"],
-    max_pages: String(Number.isFinite(Number(config.max_pages)) ? Math.trunc(Number(config.max_pages)) : 10),
-    max_results: String(Number.isFinite(Number(config.max_results)) ? Math.trunc(Number(config.max_results)) : 100),
-    max_tenders_to_check: String(Number.isFinite(Number(config.max_tenders_to_check)) ? Math.trunc(Number(config.max_tenders_to_check)) : 100),
+    max_pages: limitText(config.max_pages),
+    max_results: limitText(config.max_results),
+    max_tenders_to_check: limitText(config.max_tenders_to_check),
   };
 }
 
@@ -98,7 +102,7 @@ export default function Schedule() {
     event.preventDefault();
     if (!form) return;
     save.mutate(
-      { ...form, max_pages: Number(form.max_pages), max_results: Number(form.max_results), max_tenders_to_check: Number(form.max_tenders_to_check) },
+      { ...form, max_pages: limitValue(form.max_pages), max_results: limitValue(form.max_results), max_tenders_to_check: limitValue(form.max_tenders_to_check) },
       {
         onSuccess: (result) => {
           setErrors([]);
@@ -142,13 +146,13 @@ export default function Schedule() {
                       id="max_pages"
                       type="number"
                       min={1}
-                      max={500}
                       step={1}
+                      placeholder="No limit"
                       value={form.max_pages}
                       onChange={(event) => setForm({ ...form, max_pages: event.target.value })}
                       className="field-input"
                     />
-                    <p className="meta mt-1">Use a reasonable cap to avoid excessive requests.</p>
+                    <p className="meta mt-1">Leave empty for no limit (every page is crawled).</p>
                   </div>
                   <div>
                     <label htmlFor="max_results" className="field-label">
@@ -158,13 +162,13 @@ export default function Schedule() {
                       id="max_results"
                       type="number"
                       min={1}
-                      max={5000}
                       step={1}
+                      placeholder="No limit"
                       value={form.max_results}
                       onChange={(event) => setForm({ ...form, max_results: event.target.value })}
                       className="field-input"
                     />
-                    <p className="meta mt-1">The crawl stops once this many tenders are collected, even if pages remain.</p>
+                    <p className="meta mt-1">Leave empty for no limit (every matching tender is collected).</p>
                   </div>
                   <div>
                     <label htmlFor="max_tenders_to_check" className="field-label">
@@ -174,13 +178,13 @@ export default function Schedule() {
                       id="max_tenders_to_check"
                       type="number"
                       min={1}
-                      max={5000}
                       step={1}
+                      placeholder="No limit"
                       value={form.max_tenders_to_check}
                       onChange={(event) => setForm({ ...form, max_tenders_to_check: event.target.value })}
                       className="field-input"
                     />
-                    <p className="meta mt-1">How many saved tenders the PDF scraper looks at.</p>
+                    <p className="meta mt-1">Leave empty to check every saved tender.</p>
                   </div>
                 </div>
                 <label className="flex cursor-pointer items-center gap-3">

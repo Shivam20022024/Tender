@@ -326,6 +326,7 @@ def build_profile_payload(profile: dict) -> dict:
             "credentials": [{k: r.get(k) for k in ("name", "type", "issuer", "scope", "status", "issue_date", "expiry_date")} for r in usable(v1.get("credentials"))],
             "projects": [{k: r.get(k) for k in ("title", "scope", "client", "client_category", "contract_value_raw", "executed_value_raw", "currency", "completion_date", "status", "quantity", "unit")}
                          for r in usable((v1.get("experience") or {}).get("projects"))],
+            "past_work_service_types": [{k: r.get(k) for k in ("label", "project_count")} for r in ((v1.get("experience") or {}).get("service_types") or []) if isinstance(r, dict)],
         })
     payload.update(_fact_payload(profile))
     payload["gstin_present"] = gstin_present(profile)

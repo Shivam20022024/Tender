@@ -5,6 +5,7 @@ import { useBiharEligibility, useBiharStatus, useReloadBiharWhenJobsFinish, type
 import { Card } from "../components/Card";
 import { Chip, RecommendationChip, StageChip } from "../components/Chip";
 import { filterByStage, StageFilter, type StageFilterValue } from "../components/StageFilter";
+import { daysLeftColumn } from "../components/DaysLeft";
 import { DataTable, type Column } from "../components/DataTable";
 import { VerdictChip } from "../components/DiagnosticReport";
 import { Drawer } from "../components/Drawer";
@@ -167,7 +168,7 @@ export default function BiharEligibility() {
                       ))}
                     </div>
                     <StageFilter rows={results} value={stageFilter} onChange={setStageFilter} />
-                    <DataTable columns={columns} rows={shown} rowKey={keyOf} onRowClick={(row) => setOpenId(keyOf(row))} activeKey={openId} pageSize={10} compact minWidth={820} />
+                    <DataTable columns={[...columns, daysLeftColumn<BiharRow>()]} rows={shown} rowKey={keyOf} onRowClick={(row) => setOpenId(keyOf(row))} activeKey={openId} pageSize={10} compact minWidth={820} />
                   </Card>
                 </>
               )}

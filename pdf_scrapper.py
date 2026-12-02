@@ -27,8 +27,8 @@ def load_config():
     defaults = {
         "keywords": ["solar", "construction", "electrical"],
         "pdf_keywords": None,
-        "max_tenders_to_check": 100,
-        "max_pdf_size_mb": 20,
+        "max_tenders_to_check": None,
+        "max_pdf_size_mb": None,
         "request_delay_seconds": 1,
         "fetch_corrigenda": True,
     }
@@ -49,13 +49,17 @@ KEYWORDS = [
 if not KEYWORDS:
     KEYWORDS = ["solar", "construction", "electrical"]
 
-MAX_TENDERS_TO_CHECK = int(CONFIG.get("max_tenders_to_check", 100))
-MAX_PDF_SIZE_MB = int(CONFIG.get("max_pdf_size_mb", 20))
+MAX_TENDERS_TO_CHECK = CONFIG.get("max_tenders_to_check")  # None = check every tender
+MAX_PDF_SIZE_MB = CONFIG.get("max_pdf_size_mb")  # None = no size limit
+if MAX_TENDERS_TO_CHECK is not None:
+    MAX_TENDERS_TO_CHECK = int(MAX_TENDERS_TO_CHECK)
+if MAX_PDF_SIZE_MB is not None:
+    MAX_PDF_SIZE_MB = int(MAX_PDF_SIZE_MB)
 REQUEST_DELAY_SECONDS = max(1, int(CONFIG.get("request_delay_seconds", 1)))
 
 DOWNLOAD_DIR.mkdir(exist_ok=True)
 
-MAX_PDF_BYTES = MAX_PDF_SIZE_MB * 1024 * 1024
+MAX_PDF_BYTES = float("inf") if MAX_PDF_SIZE_MB is None else MAX_PDF_SIZE_MB * 1024 * 1024
 
 
 def matches_keywords(text):
@@ -232,10 +236,10 @@ def main():
             "No tenders found. Check the keywords and records in tender_results.json."
         )
 
-    if MAX_TENDERS_TO_CHECK < 1:
-        raise SystemExit("MAX_TENDERS_TO_CHECK must be at least 1.")
+    if MAX_TENDERS_TO_CHECK is not None and MAX_TENDERS_TO_CHECK < 1:
+        raise SystemExit("MAX_TENDERS_TO_CHECK must be at least 1 or None.")
 
-    selected_tenders = tenders[:MAX_TENDERS_TO_CHECK]
+    selected_tenders = tenders if MAX_TENDERS_TO_CHECK is None else tenders[:MAX_TENDERS_TO_CHECK]
     results = []
 
     session = requests.Session()

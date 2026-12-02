@@ -249,8 +249,8 @@ export interface Config {
   time?: string;
   run_pdf_after_crawl?: boolean;
   keywords?: string[];
-  max_pages?: number;
-  max_results?: number;
+  max_pages?: number | null;
+  max_results?: number | null;
   [key: string]: unknown;
 }
 

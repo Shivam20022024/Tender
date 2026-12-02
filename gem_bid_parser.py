@@ -166,6 +166,23 @@ def _clean_text(text: str) -> str:
     return "\n".join(ln for ln in text.split("\n") if not PAGE_FOOTER.match(ln))
 
 
+def _gemarpts_block(text: str, heading: str) -> Optional[str]:
+    """Lines under the English 'Strings used in GeMARPTS' / 'Result generated in GeMARPTS' heading, up to the next
+    GeMARPTS heading, Hindi (garbled) heading or '/' label. The Hindi text of these headings is unusable, so only the English label is matched."""
+    m = re.search(heading, text, re.I)
+    if not m:
+        return None
+    nl = text.find("\n", m.end())
+    lines: List[str] = []
+    for ln in (text[nl + 1:].split("\n") if nl != -1 else []):
+        if not ln.strip():
+            continue
+        if _is_stop(ln) or ln.strip().casefold() == "gemarpts" or len(lines) >= 6:
+            break
+        lines.append(ln.strip())
+    return " ".join(lines) or None
+
+
 def _is_stop(line: str) -> bool:
     if DEVANAGARI.search(line) or PAGE_FOOTER.match(line) or PAGE_MARKER.match(line):
         return True
@@ -373,6 +390,20 @@ def parse_bid_text(text: str, source: str = "bid_document") -> Dict[str, Any]:
                     if venue:
                         v = " ".join(venue)
                         out["pre_bid_venue"] = _param("Pre-bid venue", v, v, source)
+
+        # The portal's GeMARPTS category search: what was searched and the catalogue categories it returned.
+        for key in ("item_category", "primary_product_category", "similar_category"):
+            field = out.get(key)
+            if isinstance(field, dict) and isinstance(field.get("value"), str):
+                cleaned = re.sub(r"\s*GeMARPTS\s*$", "", field["value"]).strip()  # the next block's heading can stick to the value
+                if cleaned and cleaned != field["value"]:
+                    field["value"] = cleaned
+        searched = _gemarpts_block(text, r"Strings\s+used\s+in\s+GeMARPTS")
+        if searched:
+            out["gemarpts_search_strings"] = _param("GeMARPTS searched strings", split_outside_parens(searched), searched, source)
+        found = _gemarpts_block(text, r"Result\s+generated\s+in\s+GeMARPTS")
+        if found:
+            out["gemarpts_result_categories"] = _param("GeMARPTS result categories", split_outside_parens(found), found, source)
 
         m = re.search(r"Bid\s+Number\s*:\s*(GEM/\d{4}/B/\d+)", text, re.I)
         if m:

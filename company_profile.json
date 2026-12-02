@@ -44,7 +44,7 @@
   },
   "custom_fields_text": "",
   "custom_fields": [],
-  "updated_at": "2026-11-24T15:59:41",
+  "updated_at": "2026-12-02T10:08:38",
   "company_profile_v1": {
     "version": 1,
     "mode": "Startup",
@@ -311,7 +311,7 @@
       ]
     },
     "preferences": {
-      "max_emd_inr": 500000
+      "max_emd_inr": 0
     },
     "sources": [
       {
@@ -439,6 +439,6 @@
     "subject_index": 0,
     "skipped": [],
     "manual_paths": [],
-    "saved_at": "2026-11-24T10:29:41.244Z"
+    "saved_at": "2026-12-02T04:38:38.849Z"
   }
 }

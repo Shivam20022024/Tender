@@ -5,6 +5,7 @@ import { useEligibility, type DeepAnalysis, type ExemptionBeneficiary, type Exem
 import { Card } from "../components/Card";
 import { Chip, RecommendationChip, requirementTone, StageChip } from "../components/Chip";
 import { filterByStage, StageFilter, type StageFilterValue } from "../components/StageFilter";
+import { daysLeftColumn } from "../components/DaysLeft";
 import { DataTable, type Column } from "../components/DataTable";
 import { DecisionBlock, DiagnosticReport, groupByTier, hasTiers, VerdictChip } from "../components/DiagnosticReport";
 import { Drawer } from "../components/Drawer";
@@ -130,7 +131,7 @@ export default function Eligibility() {
                     </div>
                     <StageFilter rows={results} value={stageFilter} onChange={setStageFilter} />
                     <DataTable
-                      columns={columns}
+                      columns={[...columns, daysLeftColumn<MatchResult>()]}
                       rows={shown}
                       rowKey={(row) => String(row.bid_id ?? "")}
                       onRowClick={(row) => setOpenBid(String(row.bid_id ?? ""))}

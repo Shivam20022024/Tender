@@ -2,22 +2,48 @@
   "source": "https://bidplus.gem.gov.in/all-bids",
   "search_endpoint": "https://bidplus.gem.gov.in/all-bids-data",
   "search_mode": "GeM native Contains search (fullText)",
-  "scraped_at": "2026-11-26T04:51:59.181874+00:00",
+  "scraped_at": "2026-12-02T07:25:32.671572+00:00",
   "keywords": [
-    "software development"
+    "software development",
+    "e-governance solution",
+    "automation system",
+    "it software",
+    "application development",
+    "web application",
+    "Custom Software",
+    "Enterprise Application",
+    "Software Support Services",
+    "Managed IT Services",
+    "IT AMC",
+    "System Integration",
+    "Digital Transformation",
+    "Data Analytics",
+    "Data Processing",
+    "Dashboard Development",
+    "MIS Reporting System",
+    "Business Intelligence",
+    "AI-Based System",
+    "Machine Learning Solution",
+    "Cloud Services",
+    "SaaS Solution",
+    "Cloud Deployment",
+    "Server Management",
+    "Portal Development",
+    "Website Development and Maintenance",
+    "Mobile App Development"
   ],
-  "max_pages": 5,
-  "max_results": 5,
+  "max_pages": 50,
+  "max_results": 50,
   "page_delay_seconds": 2,
-  "pages_visited_total": 1,
-  "unique_tenders_collected": 10,
-  "records_matching_keywords": 10,
-  "records_saved": 5,
+  "pages_visited_total": 5,
+  "unique_tenders_collected": 50,
+  "records_matching_keywords": 50,
+  "records_saved": 50,
   "searches": [
     {
       "keyword": "software development",
-      "pages_visited": 1,
-      "unique_bid_ids_for_keyword": 10,
+      "pages_visited": 5,
+      "unique_bid_ids_for_keyword": 50,
       "stop_reason": "maximum_results_reached"
     }
   ],
@@ -27,61 +53,601 @@
   "note": "Results were collected using GeM's own Contains search. Only successfully visited search pages are included; GeM listings may change over time.",
   "tenders": [
     {
-      "bid_id": "GEM/2026/B/7848527",
-      "bid_url": "https://bidplus.gem.gov.in/showbidDocument/9677257",
-      "item_description": "Processor CPU,Barebone 1 SKU,Memory,Storage OS,Storage Data,GPU,Raid Controller,Firewall,Subscripti",
-      "quantity": "331",
-      "department": "",
-      "start_date": "21-11-2026 11:00 AM",
-      "end_date": "26-11-2026 10:36 AM",
-      "matched_keywords": [
-        "software development"
-      ]
-    },
-    {
-      "bid_id": "GEM/2026/B/8213138",
-      "bid_url": "https://bidplus.gem.gov.in/showbidDocument/10095651",
-      "item_description": "200 m depth rated USBL based acoustic modem for Ship,USBL tracking software,200m depth rated Suitab",
-      "quantity": "34",
-      "department": "",
-      "start_date": "28-10-2026 8:27 PM",
-      "end_date": "26-11-2026 11:00 AM",
-      "matched_keywords": [
-        "software development"
-      ]
-    },
-    {
-      "bid_id": "GEM/2026/B/8231979",
-      "bid_url": "https://bidplus.gem.gov.in/showbidDocument/10117667",
+      "bid_id": "GEM/2026/B/8216852",
+      "bid_url": "https://bidplus.gem.gov.in/showbidDocument/10099902",
       "item_description": null,
       "quantity": "1",
       "department": "",
-      "start_date": "04-11-2026 9:20 AM",
-      "end_date": "26-11-2026 11:00 AM",
+      "start_date": "11-11-2026 12:21 PM",
+      "end_date": "02-12-2026 1:00 PM",
       "matched_keywords": [
         "software development"
       ]
     },
     {
-      "bid_id": "GEM/2026/B/8242819",
-      "bid_url": "https://bidplus.gem.gov.in/showbidDocument/10129831",
-      "item_description": "Office Productivity Suite Software",
-      "quantity": "80",
+      "bid_id": "GEM/2026/B/8147926",
+      "bid_url": "https://bidplus.gem.gov.in/showbidDocument/10020606",
+      "item_description": "Designing Software (V3),Designing Software (V3)",
+      "quantity": "100",
       "department": "",
-      "start_date": "05-11-2026 12:12 PM",
-      "end_date": "26-11-2026 11:00 AM",
+      "start_date": "01-12-2026 1:00 PM",
+      "end_date": "02-12-2026 1:00 PM",
       "matched_keywords": [
         "software development"
       ]
     },
     {
-      "bid_id": "GEM/2026/B/8197425",
-      "bid_url": "https://bidplus.gem.gov.in/showbidDocument/10077336",
-      "item_description": "Perpetual Office Suite Software Standard Edition",
+      "bid_id": "GEM/2026/B/8252548",
+      "bid_url": "https://bidplus.gem.gov.in/showbidDocument/10140876",
+      "item_description": "Cyber power director software,Adobe photo shop,Adobe PDF editor,Micro soft office 2024,Micro soft w",
       "quantity": "7",
       "department": "",
-      "start_date": "16-11-2026 10:52 AM",
-      "end_date": "26-11-2026 11:00 AM",
+      "start_date": "01-12-2026 1:00 PM",
+      "end_date": "02-12-2026 1:00 PM",
+      "matched_keywords": [
+        "software development"
+      ]
+    },
+    {
+      "bid_id": "GEM/2026/B/8095344",
+      "bid_url": "https://bidplus.gem.gov.in/showbidDocument/9960384",
+      "item_description": null,
+      "quantity": "1",
+      "department": "",
+      "start_date": "01-12-2026 10:00 AM",
+      "end_date": "02-12-2026 1:07 PM",
+      "matched_keywords": [
+        "software development"
+      ]
+    },
+    {
+      "bid_id": "GEM/2026/B/8160153",
+      "bid_url": "https://bidplus.gem.gov.in/showbidDocument/10034345",
+      "item_description": "Office Productivity Suite Software",
+      "quantity": "11",
+      "department": "",
+      "start_date": "01-12-2026 1:00 PM",
+      "end_date": "02-12-2026 1:07 PM",
+      "matched_keywords": [
+        "software development"
+      ]
+    },
+    {
+      "bid_id": "GEM/2026/B/8095178",
+      "bid_url": "https://bidplus.gem.gov.in/showbidDocument/9960201",
+      "item_description": null,
+      "quantity": "1",
+      "department": "",
+      "start_date": "01-12-2026 10:00 AM",
+      "end_date": "02-12-2026 1:07 PM",
+      "matched_keywords": [
+        "software development"
+      ]
+    },
+    {
+      "bid_id": "GEM/2026/B/8288815",
+      "bid_url": "https://bidplus.gem.gov.in/showbidDocument/10183020",
+      "item_description": "Desktop, Laptop and Workstation Operating System Software",
+      "quantity": "4",
+      "department": "",
+      "start_date": "18-11-2026 1:55 PM",
+      "end_date": "02-12-2026 2:00 PM",
+      "matched_keywords": [
+        "software development"
+      ]
+    },
+    {
+      "bid_id": "GEM/2026/B/8259382",
+      "bid_url": "https://bidplus.gem.gov.in/showbidDocument/10149025",
+      "item_description": "Office Productivity Suite Software",
+      "quantity": "180",
+      "department": "",
+      "start_date": "19-11-2026 10:21 AM",
+      "end_date": "02-12-2026 2:00 PM",
+      "matched_keywords": [
+        "software development"
+      ]
+    },
+    {
+      "bid_id": "GEM/2026/B/8261873",
+      "bid_url": "https://bidplus.gem.gov.in/showbidDocument/10151840",
+      "item_description": "Custom Bid for Services - Change Management - Software Modification / Development of Additional Mod",
+      "quantity": "1",
+      "department": "",
+      "start_date": "11-11-2026 12:53 PM",
+      "end_date": "02-12-2026 2:00 PM",
+      "matched_keywords": [
+        "software development"
+      ]
+    },
+    {
+      "bid_id": "GEM/2026/B/7971403",
+      "bid_url": "https://bidplus.gem.gov.in/showbidDocument/9818036",
+      "item_description": "RFID UHF Tags with Sticker with Pasting,RFID Library Staff Station with Complete Setup,RFID UHF Sec",
+      "quantity": "65028",
+      "department": "",
+      "start_date": "01-12-2026 2:00 PM",
+      "end_date": "02-12-2026 2:00 PM",
+      "matched_keywords": [
+        "software development"
+      ]
+    },
+    {
+      "bid_id": "GEM/2026/B/8302532",
+      "bid_url": "https://bidplus.gem.gov.in/showbidDocument/10198854",
+      "item_description": "Claude Pro AI Software License for 1 Year Subscription,Codex Plus AI Software License for 1 Year Su",
+      "quantity": "4",
+      "department": "",
+      "start_date": "21-11-2026 12:38 PM",
+      "end_date": "02-12-2026 3:00 PM",
+      "matched_keywords": [
+        "software development"
+      ]
+    },
+    {
+      "bid_id": "GEM/2026/B/8263534",
+      "bid_url": "https://bidplus.gem.gov.in/showbidDocument/10153748",
+      "item_description": "Warehousing Service - Per MT - Monthly Basis - Food grain storage; Dry /normal warehouse.; Godown w",
+      "quantity": "31000",
+      "department": "",
+      "start_date": "11-11-2026 2:34 PM",
+      "end_date": "02-12-2026 3:00 PM",
+      "matched_keywords": [
+        "software development"
+      ]
+    },
+    {
+      "bid_id": "GEM/2026/B/8263265",
+      "bid_url": "https://bidplus.gem.gov.in/showbidDocument/10153436",
+      "item_description": "Executive Conference Table,Executive Revolving Chairs,Interactive Digital Display,Professional Vide",
+      "quantity": "18",
+      "department": "",
+      "start_date": "11-11-2026 2:10 PM",
+      "end_date": "02-12-2026 3:00 PM",
+      "matched_keywords": [
+        "software development"
+      ]
+    },
+    {
+      "bid_id": "GEM/2026/B/8263653",
+      "bid_url": "https://bidplus.gem.gov.in/showbidDocument/10153879",
+      "item_description": "Warehousing Service - Per MT - Monthly Basis - Food grain storage; Dry /normal warehouse.; Godown w",
+      "quantity": "34000",
+      "department": "",
+      "start_date": "11-11-2026 2:52 PM",
+      "end_date": "02-12-2026 3:00 PM",
+      "matched_keywords": [
+        "software development"
+      ]
+    },
+    {
+      "bid_id": "GEM/2026/B/7651806",
+      "bid_url": "https://bidplus.gem.gov.in/showbidDocument/9454123",
+      "item_description": "data wall display,LED Controller,LED Software,Stabilizer,Data Processing Unit,Online UPS,POE Switch",
+      "quantity": "1102",
+      "department": "",
+      "start_date": "22-06-2026 7:59 PM",
+      "end_date": "02-12-2026 3:00 PM",
+      "matched_keywords": [
+        "software development"
+      ]
+    },
+    {
+      "bid_id": "GEM/2026/B/8238032",
+      "bid_url": "https://bidplus.gem.gov.in/showbidDocument/10124473",
+      "item_description": "Hiring of all weather outdoor Giant LED Screen FHD of size 24 ft x 14 ft x 10 ft x 3 with watch out",
+      "quantity": "4020",
+      "department": "",
+      "start_date": "01-12-2026 3:00 PM",
+      "end_date": "02-12-2026 3:00 PM",
+      "matched_keywords": [
+        "software development"
+      ]
+    },
+    {
+      "bid_id": "GEM/2026/B/8189454",
+      "bid_url": "https://bidplus.gem.gov.in/showbidDocument/10068205",
+      "item_description": "Laboratory Information Management System Software",
+      "quantity": "1",
+      "department": "",
+      "start_date": "27-10-2026 6:22 PM",
+      "end_date": "02-12-2026 4:00 PM",
+      "matched_keywords": [
+        "software development"
+      ]
+    },
+    {
+      "bid_id": "GEM/2026/B/8264000",
+      "bid_url": "https://bidplus.gem.gov.in/showbidDocument/10154266",
+      "item_description": "Warehousing Service - Per MT - Monthly Basis - Food grain storage; Dry /normal warehouse.; Godown w",
+      "quantity": "50000",
+      "department": "",
+      "start_date": "11-11-2026 3:51 PM",
+      "end_date": "02-12-2026 4:00 PM",
+      "matched_keywords": [
+        "software development"
+      ]
+    },
+    {
+      "bid_id": "GEM/2026/B/8130474",
+      "bid_url": "https://bidplus.gem.gov.in/showbidDocument/10000445",
+      "item_description": "Mobile Device Forensic Extraction Software",
+      "quantity": "8",
+      "department": "",
+      "start_date": "01-12-2026 5:00 PM",
+      "end_date": "02-12-2026 5:00 PM",
+      "matched_keywords": [
+        "software development"
+      ]
+    },
+    {
+      "bid_id": "GEM/2026/B/8222778",
+      "bid_url": "https://bidplus.gem.gov.in/showbidDocument/10106712",
+      "item_description": "SMART CLASS EQUIPMENT WITH DIGITAL CONTENTS SOFTWARE",
+      "quantity": "2",
+      "department": "",
+      "start_date": "10-11-2026 8:08 PM",
+      "end_date": "02-12-2026 6:00 PM",
+      "matched_keywords": [
+        "software development"
+      ]
+    },
+    {
+      "bid_id": "GEM/2026/B/8280815",
+      "bid_url": "https://bidplus.gem.gov.in/showbidDocument/10173803",
+      "item_description": "Similarity Checking and Plagiarism Detection Software",
+      "quantity": "1",
+      "department": "",
+      "start_date": "17-11-2026 11:31 AM",
+      "end_date": "02-12-2026 6:00 PM",
+      "matched_keywords": [
+        "software development"
+      ]
+    },
+    {
+      "bid_id": "GEM/2026/B/8230961",
+      "bid_url": "https://bidplus.gem.gov.in/showbidDocument/10116453",
+      "item_description": null,
+      "quantity": "2",
+      "department": "",
+      "start_date": "04-11-2026 5:30 PM",
+      "end_date": "02-12-2026 6:00 PM",
+      "matched_keywords": [
+        "software development"
+      ]
+    },
+    {
+      "bid_id": "GEM/2026/B/8305240",
+      "bid_url": "https://bidplus.gem.gov.in/showbidDocument/10202006",
+      "item_description": "Facility Management Services - LumpSum Based - RRate Contract for Supply of RFID injectable Microch",
+      "quantity": "1",
+      "department": "",
+      "start_date": "22-11-2026 6:52 PM",
+      "end_date": "02-12-2026 7:00 PM",
+      "matched_keywords": [
+        "software development"
+      ]
+    },
+    {
+      "bid_id": "GEM/2026/B/8177532",
+      "bid_url": "https://bidplus.gem.gov.in/showbidDocument/10054086",
+      "item_description": "Security Drone,Patrolling Drone,Response Drone,Payload Device Bundle Camera Day Night,Charging Plat",
+      "quantity": "360",
+      "department": "",
+      "start_date": "01-12-2026 7:00 PM",
+      "end_date": "02-12-2026 7:00 PM",
+      "matched_keywords": [
+        "software development"
+      ]
+    },
+    {
+      "bid_id": "GEM/2026/B/8218224",
+      "bid_url": "https://bidplus.gem.gov.in/showbidDocument/10101497",
+      "item_description": "75 inch LED television display,8 TB Hard Disk Drive,Network attached storage NAS unit,Wireless keyb",
+      "quantity": "44",
+      "department": "",
+      "start_date": "21-11-2026 7:32 PM",
+      "end_date": "02-12-2026 8:00 PM",
+      "matched_keywords": [
+        "software development"
+      ]
+    },
+    {
+      "bid_id": "GEM/2026/B/8300977",
+      "bid_url": "https://bidplus.gem.gov.in/showbidDocument/10196967",
+      "item_description": "HANDHELD TERMINAL WITH GS1 SOFTWARE",
+      "quantity": "1",
+      "department": "",
+      "start_date": "21-11-2026 7:09 PM",
+      "end_date": "02-12-2026 8:00 PM",
+      "matched_keywords": [
+        "software development"
+      ]
+    },
+    {
+      "bid_id": "GEM/2026/B/8275137",
+      "bid_url": "https://bidplus.gem.gov.in/showbidDocument/10166975",
+      "item_description": "SMART CLASS EQUIPMENT WITH DIGITAL CONTENTS SOFTWARE",
+      "quantity": "3",
+      "department": "",
+      "start_date": "28-11-2026 9:00 PM",
+      "end_date": "02-12-2026 8:00 PM",
+      "matched_keywords": [
+        "software development"
+      ]
+    },
+    {
+      "bid_id": "GEM/2026/B/8130148",
+      "bid_url": "https://bidplus.gem.gov.in/showbidDocument/10000086",
+      "item_description": "Mobile Device Forensic Extraction Software",
+      "quantity": "17",
+      "department": "",
+      "start_date": "28-11-2026 7:00 PM",
+      "end_date": "02-12-2026 8:00 PM",
+      "matched_keywords": [
+        "software development"
+      ]
+    },
+    {
+      "bid_id": "GEM/2026/B/8305329",
+      "bid_url": "https://bidplus.gem.gov.in/showbidDocument/10202107",
+      "item_description": "Velcro Straps,Platform casing,Thread Roads,Micro USB Cable,Thrust Mate software",
+      "quantity": "5",
+      "department": "",
+      "start_date": "22-11-2026 8:11 PM",
+      "end_date": "02-12-2026 9:00 PM",
+      "matched_keywords": [
+        "software development"
+      ]
+    },
+    {
+      "bid_id": "GEM/2026/B/8024942",
+      "bid_url": "https://bidplus.gem.gov.in/showbidDocument/9879482",
+      "item_description": "Devp of authorised web based software to coundcut online examination",
+      "quantity": "1",
+      "department": "",
+      "start_date": "01-12-2026 9:00 PM",
+      "end_date": "02-12-2026 9:00 PM",
+      "matched_keywords": [
+        "software development"
+      ]
+    },
+    {
+      "bid_id": "GEM/2026/B/8246250",
+      "bid_url": "https://bidplus.gem.gov.in/showbidDocument/10133662",
+      "item_description": "Geographic Information System (GIS) Software (V3)",
+      "quantity": "1",
+      "department": "",
+      "start_date": "06-11-2026 5:39 PM",
+      "end_date": "03-12-2026 9:00 AM",
+      "matched_keywords": [
+        "software development"
+      ]
+    },
+    {
+      "bid_id": "GEM/2026/B/7680190",
+      "bid_url": "https://bidplus.gem.gov.in/showbidDocument/9485940",
+      "item_description": "Windows Server PC,Video Conferencing Software,PTZ Camera for VC,5kVA double Conversion UPS,High End",
+      "quantity": "12",
+      "department": "",
+      "start_date": "01-12-2026 10:00 PM",
+      "end_date": "03-12-2026 9:00 AM",
+      "matched_keywords": [
+        "software development"
+      ]
+    },
+    {
+      "bid_id": "GEM/2026/B/8179594",
+      "bid_url": "https://bidplus.gem.gov.in/showbidDocument/10056650",
+      "item_description": "ARTIFICIAL INTELLIGENCE (AI) ASSISTED SOFTWARE DEVELOPMENT LIFE CYCLE (SDLC) MANAGEMENT PLATFORM",
+      "quantity": "1",
+      "department": "",
+      "start_date": "28-10-2026 3:30 PM",
+      "end_date": "03-12-2026 10:00 AM",
+      "matched_keywords": [
+        "software development"
+      ]
+    },
+    {
+      "bid_id": "GEM/2026/B/8200203",
+      "bid_url": "https://bidplus.gem.gov.in/showbidDocument/10080665",
+      "item_description": "Custom Bid for Services - Upgradation of Platform Software for Multi Band Communication System,Cust",
+      "quantity": "2",
+      "department": "",
+      "start_date": "29-10-2026 10:12 AM",
+      "end_date": "03-12-2026 10:00 AM",
+      "matched_keywords": [
+        "software development"
+      ]
+    },
+    {
+      "bid_id": "GEM/2026/B/8269284",
+      "bid_url": "https://bidplus.gem.gov.in/showbidDocument/10160277",
+      "item_description": "Warehousing Service - Per MT - Monthly Basis - Food grain storage; Dry /normal warehouse.; Godown w",
+      "quantity": "35000",
+      "department": "",
+      "start_date": "12-11-2026 5:51 PM",
+      "end_date": "03-12-2026 11:00 AM",
+      "matched_keywords": [
+        "software development"
+      ]
+    },
+    {
+      "bid_id": "GEM/2026/B/8269235",
+      "bid_url": "https://bidplus.gem.gov.in/showbidDocument/10160226",
+      "item_description": "Warehousing Service - Per MT - Monthly Basis - Food grain storage; Dry /normal warehouse.; Godown w",
+      "quantity": "54000",
+      "department": "",
+      "start_date": "12-11-2026 5:38 PM",
+      "end_date": "03-12-2026 11:00 AM",
+      "matched_keywords": [
+        "software development"
+      ]
+    },
+    {
+      "bid_id": "GEM/2026/B/8266087",
+      "bid_url": "https://bidplus.gem.gov.in/showbidDocument/10156668",
+      "item_description": "Warehousing Service - Per MT - Monthly Basis - Food grain storage; Dry /normal warehouse.; Godown w",
+      "quantity": "81000",
+      "department": "",
+      "start_date": "12-11-2026 11:49 AM",
+      "end_date": "03-12-2026 11:00 AM",
+      "matched_keywords": [
+        "software development"
+      ]
+    },
+    {
+      "bid_id": "GEM/2026/B/8265994",
+      "bid_url": "https://bidplus.gem.gov.in/showbidDocument/10156560",
+      "item_description": "Warehousing Service - Per MT - Monthly Basis - Food grain storage; Dry /normal warehouse.; Godown w",
+      "quantity": "71000",
+      "department": "",
+      "start_date": "12-11-2026 11:17 AM",
+      "end_date": "03-12-2026 11:00 AM",
+      "matched_keywords": [
+        "software development"
+      ]
+    },
+    {
+      "bid_id": "GEM/2026/B/8265892",
+      "bid_url": "https://bidplus.gem.gov.in/showbidDocument/10156448",
+      "item_description": "Warehousing Service - Per MT - Monthly Basis - Food grain storage; Dry /normal warehouse.; Godown w",
+      "quantity": "57000",
+      "department": "",
+      "start_date": "12-11-2026 11:11 AM",
+      "end_date": "03-12-2026 11:00 AM",
+      "matched_keywords": [
+        "software development"
+      ]
+    },
+    {
+      "bid_id": "GEM/2026/B/8265830",
+      "bid_url": "https://bidplus.gem.gov.in/showbidDocument/10156379",
+      "item_description": "Schedule-1 Mine Planning Software with Installation & Commissioning, On Site Training Support for p",
+      "quantity": "8",
+      "department": "",
+      "start_date": "12-11-2026 5:40 PM",
+      "end_date": "03-12-2026 11:00 AM",
+      "matched_keywords": [
+        "software development"
+      ]
+    },
+    {
+      "bid_id": "GEM/2026/B/8265775",
+      "bid_url": "https://bidplus.gem.gov.in/showbidDocument/10156320",
+      "item_description": "Warehousing Service - Per MT - Monthly Basis - Food grain storage; Dry /normal warehouse.; Godown w",
+      "quantity": "99000",
+      "department": "",
+      "start_date": "12-11-2026 10:50 AM",
+      "end_date": "03-12-2026 11:00 AM",
+      "matched_keywords": [
+        "software development"
+      ]
+    },
+    {
+      "bid_id": "GEM/2026/B/8265712",
+      "bid_url": "https://bidplus.gem.gov.in/showbidDocument/10156253",
+      "item_description": "Warehousing Service - Per MT - Monthly Basis - Food grain storage; Dry /normal warehouse.; Godown w",
+      "quantity": "28000",
+      "department": "",
+      "start_date": "12-11-2026 10:41 AM",
+      "end_date": "03-12-2026 11:00 AM",
+      "matched_keywords": [
+        "software development"
+      ]
+    },
+    {
+      "bid_id": "GEM/2026/B/8265686",
+      "bid_url": "https://bidplus.gem.gov.in/showbidDocument/10156220",
+      "item_description": "Warehousing Service - Per MT - Monthly Basis - Food grain storage; Dry /normal warehouse.; Godown w",
+      "quantity": "26000",
+      "department": "",
+      "start_date": "12-11-2026 10:35 AM",
+      "end_date": "03-12-2026 11:00 AM",
+      "matched_keywords": [
+        "software development"
+      ]
+    },
+    {
+      "bid_id": "GEM/2026/B/8265645",
+      "bid_url": "https://bidplus.gem.gov.in/showbidDocument/10156169",
+      "item_description": "Warehousing Service - Per MT - Monthly Basis - Food grain storage; Dry /normal warehouse.; Godown w",
+      "quantity": "60000",
+      "department": "",
+      "start_date": "12-11-2026 10:29 AM",
+      "end_date": "03-12-2026 11:00 AM",
+      "matched_keywords": [
+        "software development"
+      ]
+    },
+    {
+      "bid_id": "GEM/2026/B/8265566",
+      "bid_url": "https://bidplus.gem.gov.in/showbidDocument/10156082",
+      "item_description": "Warehousing Service - Per MT - Monthly Basis - Food grain storage; Dry /normal warehouse.; Godown w",
+      "quantity": "55000",
+      "department": "",
+      "start_date": "12-11-2026 10:13 AM",
+      "end_date": "03-12-2026 11:00 AM",
+      "matched_keywords": [
+        "software development"
+      ]
+    },
+    {
+      "bid_id": "GEM/2026/B/8265516",
+      "bid_url": "https://bidplus.gem.gov.in/showbidDocument/10156024",
+      "item_description": "Warehousing Service - Per MT - Monthly Basis - Food grain storage; Dry /normal warehouse.; Godown w",
+      "quantity": "55000",
+      "department": "",
+      "start_date": "12-11-2026 10:03 AM",
+      "end_date": "03-12-2026 11:00 AM",
+      "matched_keywords": [
+        "software development"
+      ]
+    },
+    {
+      "bid_id": "GEM/2026/B/8268661",
+      "bid_url": "https://bidplus.gem.gov.in/showbidDocument/10159578",
+      "item_description": "Warehousing Service - Per MT - Monthly Basis - Food grain storage; Dry /normal warehouse.; Godown w",
+      "quantity": "130000",
+      "department": "",
+      "start_date": "12-11-2026 4:33 PM",
+      "end_date": "03-12-2026 11:00 AM",
+      "matched_keywords": [
+        "software development"
+      ]
+    },
+    {
+      "bid_id": "GEM/2026/B/8268549",
+      "bid_url": "https://bidplus.gem.gov.in/showbidDocument/10159453",
+      "item_description": "Warehousing Service - Per MT - Monthly Basis - Food grain storage; Dry /normal warehouse.; Godown w",
+      "quantity": "131000",
+      "department": "",
+      "start_date": "12-11-2026 4:22 PM",
+      "end_date": "03-12-2026 11:00 AM",
+      "matched_keywords": [
+        "software development"
+      ]
+    },
+    {
+      "bid_id": "GEM/2026/B/8268492",
+      "bid_url": "https://bidplus.gem.gov.in/showbidDocument/10159384",
+      "item_description": "Warehousing Service - Per MT - Monthly Basis - Food grain storage; Dry /normal warehouse.; Godown w",
+      "quantity": "61000",
+      "department": "",
+      "start_date": "12-11-2026 4:14 PM",
+      "end_date": "03-12-2026 11:00 AM",
+      "matched_keywords": [
+        "software development"
+      ]
+    },
+    {
+      "bid_id": "GEM/2026/B/8268413",
+      "bid_url": "https://bidplus.gem.gov.in/showbidDocument/10159286",
+      "item_description": "Warehousing Service - Per MT - Monthly Basis - Food grain storage; Dry /normal warehouse.; Godown w",
+      "quantity": "103000",
+      "department": "",
+      "start_date": "12-11-2026 4:07 PM",
+      "end_date": "03-12-2026 11:00 AM",
       "matched_keywords": [
         "software development"
       ]

@@ -1725,6 +1725,20 @@ def tender_scope_text(params: dict[str, Any], tender: dict[str, Any], text: str)
     return " | ".join(parts), (snippet if len(snippet) >= 40 else "")
 
 
+def past_work_types(profile: dict[str, Any]) -> list[tuple[str, int]]:
+    """Service types derived from the company's completed projects and stored in the profile (company_profile_v1.company.experience.service_types)."""
+    block = profile.get("company_profile_v1") if isinstance(profile.get("company_profile_v1"), dict) else {}
+    company = block.get("company") if isinstance(block.get("company"), dict) else {}
+    experience = company.get("experience") if isinstance(company.get("experience"), dict) else {}
+    out: list[tuple[str, int]] = []
+    for row in experience.get("service_types") if isinstance(experience.get("service_types"), list) else []:
+        label = re.sub(r"\s+", " ", clean_text(row.get("label"))).strip() if isinstance(row, dict) else ""
+        count = row.get("project_count") if isinstance(row, dict) else None
+        if len(label) >= 3:
+            out.append((label[:200], count if isinstance(count, int) and not isinstance(count, bool) and count > 0 else 1))
+    return out
+
+
 def profile_capability_phrases(profile: dict[str, Any]) -> list[str]:
     """Capability phrases: description (split on lines, commas and sentences), business sectors and sector detail values."""
     raw: list[str] = []
@@ -1745,7 +1759,8 @@ def profile_capability_phrases(profile: dict[str, Any]) -> list[str]:
         for key, value in (sector_detail.items() if isinstance(sector_detail, dict) else []):
             if key not in _SECTOR_DETAIL_SKIP:
                 add(value)
-    return list(dict.fromkeys(raw))[:60]
+    base = list(dict.fromkeys(raw))[:60]
+    return base + [label for label, _ in past_work_types(profile) if label not in base]  # past-work service types come after the profile text
 
 
 def _phrase_in_scope(phrase: str, scope: str, scope_tokens: set[str]) -> bool:
@@ -1770,6 +1785,8 @@ def _check_scope_match(ctx: dict[str, Any]) -> list[dict[str, Any]]:
     label = labels[:160] or section[:160]
     clause = f'Tender scope: "{(labels or section)[:240]}" (' + ("listing / bid sheet" if labels else "Scope section of the bid document") + ")"
     phrases = profile_capability_phrases(profile)
+    past = dict(past_work_types(profile))
+    source = lambda phrase: f" (a past-work service type from {past[phrase]} completed project(s))" if phrase in past else ""  # noqa: E731
     if not phrases:
         return [_row("scope_match", clause, "Needs verification", "The company profile has no capability text (description, business sectors, sector details) to compare with the tender scope.")]
     scope_tokens = set(tokenize(scope))
@@ -1781,7 +1798,7 @@ def _check_scope_match(ctx: dict[str, Any]) -> list[dict[str, Any]]:
     model = _exemption_model()
     if model is None:
         if hit:
-            return [_row("scope_match", clause, "Needs verification" if limit_hit else PASS_STATUS, f"The tender scope mentions the company capability '{hit}' (profile description / sectors / sector details).{note}")]
+            return [_row("scope_match", clause, "Needs verification" if limit_hit else PASS_STATUS, f"The tender scope mentions the company capability '{hit}'{source(hit)} (profile description / sectors / sector details).{note}")]
         return [_row("scope_match", clause, "Needs verification", "No capability phrase appears in the tender scope and the semantic model is unavailable, so the scope could not be compared." + note)]
     # The item description is compared by meaning: the whole text and each of its parts (item descriptions often list several
     # items) against every capability phrase; the best pair decides. A literal phrase hit only supports it.
@@ -1797,9 +1814,16 @@ def _check_scope_match(ctx: dict[str, Any]) -> list[dict[str, Any]]:
     matched_part = parts[int(matrix[order[0]].argmax())]
     high, low = float(policy.get("scope_match_high", 0.55)), float(policy.get("scope_match_low", 0.30))
     if best >= high:
-        return [_row("scope_match", clause, "Needs verification" if limit_hit else PASS_STATUS, f"The tender item '{matched_part[:120]}' is close in meaning to the company capability '{top[0]}' (semantic similarity {best:.2f} >= {high:g}).{note}")]
+        return [_row("scope_match", clause, "Needs verification" if limit_hit else PASS_STATUS, f"The tender item '{matched_part[:120]}' is close in meaning to the company capability '{top[0]}'{source(top[0])} (semantic similarity {best:.2f} >= {high:g}).{note}")]
     if hit and best > low:
-        return [_row("scope_match", clause, "Needs verification" if limit_hit else PASS_STATUS, f"The tender scope mentions the company capability '{hit}' (profile description / sectors / sector details); semantic similarity {best:.2f}.{note}")]
+        return [_row("scope_match", clause, "Needs verification" if limit_hit else PASS_STATUS, f"The tender scope mentions the company capability '{hit}'{source(hit)} (profile description / sectors / sector details); semantic similarity {best:.2f}.{note}")]
+    categories = [str(c).strip() for c in (_pval(ctx["params"], "gemarpts_result_categories") or []) if str(c).strip()][:12]
+    if categories:  # GeMARPTS result categories (portal-generated) can only lift a row that did not already meet; they never lower or reject it
+        gem_matrix = np.dot(_PHRASE_EMBEDDINGS[key], model.encode(categories, normalize_embeddings=True).T)
+        gem_best = float(gem_matrix.max())
+        if gem_best >= high:
+            pair = np.unravel_index(int(gem_matrix.argmax()), gem_matrix.shape)
+            return [_row("scope_match", clause, "Needs verification" if limit_hit else PASS_STATUS, f"The tender item text alone gave similarity {best:.2f} (< {high:g}), but the GeMARPTS result category '{categories[int(pair[1])][:120]}' on the bid document is close in meaning to the company capability '{phrases[int(pair[0])]}'{source(phrases[int(pair[0])])} (semantic similarity {gem_best:.2f} >= {high:g}); GeMARPTS is supporting evidence only.{note}")]
     if best <= low:
         reason = f"Tender scope '{label}' does not match the company's capabilities ({', '.join(top)}); best semantic similarity {best:.2f} <= {low:g}." + (f" The words of '{label_hit}' appear in the item text but its meaning does not match." if label_hit else "")
         if not policy.get("scope_mismatch_rejects", False):

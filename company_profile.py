@@ -507,6 +507,14 @@ def normalize_company(raw, documents=None, baseline=None, skipped=None, manual_p
             old_path=item['path'];item['path']=path_map[match[1]]+match[2]
             if item['path']!=old_path:item['input_path']=old_path
     normalized.update(version=1,provenance=provenance,issues=issues)
+    # Past-work service types, derived from the completed projects and stored with them (nothing is stored without projects).
+    try:
+        from past_work_services import service_types
+        owner_id=identity(normalized['identity']['legal_name'])
+        completed=[p for p in normalized['experience']['projects'] if p.get('usable') and p.get('owner') and identity(p['owner'])==owner_id and p.get('status')=='completed']
+        types=service_types(completed)
+        if types: normalized['experience']['service_types']=types
+    except Exception: pass
     return normalized
 
 

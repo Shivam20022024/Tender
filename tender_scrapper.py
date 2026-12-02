@@ -21,8 +21,8 @@ def load_config():
         "time": "09:30",
         "run_pdf_after_crawl": False,
         "keywords": ["Portal Development"],
-        "max_results": 100,
-        "max_pages": 100,
+        "max_results": None,
+        "max_pages": None,
         "page_delay_seconds": 2,
     }
     try:
@@ -44,8 +44,8 @@ KEYWORDS = [
 if not KEYWORDS:
     KEYWORDS = ["solar", "construction", "electrical"]
 
-MAX_RESULTS = CONFIG.get("max_results", 100)
-MAX_PAGES = CONFIG.get("max_pages", 100)
+MAX_RESULTS = CONFIG.get("max_results")  # None = no limit
+MAX_PAGES = CONFIG.get("max_pages")  # None = no limit
 PAGE_DELAY_SECONDS = max(1, int(CONFIG.get("page_delay_seconds", 2)))
 
 

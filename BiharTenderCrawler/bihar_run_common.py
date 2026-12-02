@@ -15,7 +15,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 STATE_FILE = HERE / ".bihar_last_run.json"
 DEFAULTS = {
-    "max_tenders_per_keyword": 25,
+    "max_tenders_per_keyword": None,  # None = no limit
     "request_delay_seconds": 5.0,
     "request_jitter_seconds": 3.0,
     "keyword_gap_seconds": 20.0,
@@ -44,6 +44,8 @@ def load_settings() -> dict:
         for key in DEFAULTS:
             if isinstance(config.get(key), (int, float)) and config[key] >= 0:
                 settings[key] = config[key]
+            elif key == "max_tenders_per_keyword" and key in config and config[key] is None:
+                settings[key] = None
     settings["request_delay_seconds"] = max(3.0, float(settings["request_delay_seconds"]))
     settings["request_jitter_seconds"] = max(1.5, float(settings["request_jitter_seconds"]))
     return settings

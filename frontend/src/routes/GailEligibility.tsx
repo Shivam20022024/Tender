@@ -5,6 +5,7 @@ import { useGailEligibility, useGailStatus, useReloadGailWhenJobsFinish, type Ga
 import { Card } from "../components/Card";
 import { Chip, RecommendationChip, StageChip } from "../components/Chip";
 import { filterByStage, StageFilter, type StageFilterValue } from "../components/StageFilter";
+import { daysLeftColumn } from "../components/DaysLeft";
 import { DataTable, type Column } from "../components/DataTable";
 import { DiagnosticReport, VerdictChip } from "../components/DiagnosticReport";
 import { Drawer } from "../components/Drawer";
@@ -263,7 +264,7 @@ export default function GailEligibility() {
                         ))}
                       </div>
                     )}
-                    <DataTable columns={columns} rows={shown} rowKey={keyOf} onRowClick={(row) => setOpenId(keyOf(row))} activeKey={openId} pageSize={10} compact minWidth={920} />
+                    <DataTable columns={[...columns, daysLeftColumn<GailRow>()]} rows={shown} rowKey={keyOf} onRowClick={(row) => setOpenId(keyOf(row))} activeKey={openId} pageSize={10} compact minWidth={920} />
                   </Card>
                 </>
               )}

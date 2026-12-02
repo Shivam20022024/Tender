@@ -52,8 +52,8 @@ const CONFIG_DEFAULTS: Dict = {
   time: "09:30",
   run_pdf_after_crawl: false,
   keywords: ["solar", "construction", "electrical"],
-  max_pages: 10,
-  max_results: 100,
+  max_pages: null,
+  max_results: null,
 };
 
 const JOBS = {
@@ -419,23 +419,23 @@ function buildConfig(body: Dict): Dict {
   const fileData = readJson(CONFIG, null, warnings);
   const current = isDict(fileData) ? fileData : CONFIG_DEFAULTS;
   const carry = (key: string, fallback: number) => pyInt(current[key] === undefined ? fallback : current[key], key);
+  // Crawl and PDF limits: null (or empty) means no limit.
+  const carryLimit = (key: string): number | null => (current[key] === undefined || current[key] === null ? null : pyInt(current[key], key));
 
   const errors: string[] = [];
   const time = pyStr(body.time);
   if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(time)) errors.push("Daily run time must be in HH:MM (24-hour) format.");
-  const maxPages = Number(body.max_pages);
-  if (!Number.isInteger(maxPages) || maxPages < 1 || maxPages > 500) {
-    errors.push("Maximum listing pages per crawl must be a whole number from 1 to 500.");
-  }
-  // Tender limits come from the form when sent; otherwise the saved value is kept.
-  const limit = (key: string, fallback: number, label: string) => {
-    if (body[key] === undefined) return carry(key, fallback);
+  // Limits come from the form when sent (empty = no limit); otherwise the saved value is kept.
+  const limit = (key: string, label: string): number | null => {
+    if (body[key] === undefined) return carryLimit(key);
+    if (body[key] === null || body[key] === "") return null;
     const value = Number(body[key]);
-    if (!Number.isInteger(value) || value < 1 || value > 5000) errors.push(`${label} must be a whole number from 1 to 5000.`);
+    if (!Number.isInteger(value) || value < 1) errors.push(`${label} must be a whole number of at least 1, or empty for no limit.`);
     return value;
   };
-  const maxResults = limit("max_results", 100, "Maximum tenders per crawl");
-  const maxToCheck = limit("max_tenders_to_check", 100, "Maximum tenders to check for PDFs");
+  const maxPages = limit("max_pages", "Maximum listing pages per crawl");
+  const maxResults = limit("max_results", "Maximum tenders per crawl");
+  const maxToCheck = limit("max_tenders_to_check", "Maximum tenders to check for PDFs");
   if (errors.length) throw new HttpError(422, "Settings validation failed.", errors);
 
   // The dashboard edits keywords as one comma-separated string.
@@ -449,7 +449,7 @@ function buildConfig(body: Dict): Dict {
     max_pages: maxPages,
     max_results: maxResults,
     max_tenders_to_check: maxToCheck,
-    max_pdf_size_mb: carry("max_pdf_size_mb", 20),
+    max_pdf_size_mb: carryLimit("max_pdf_size_mb"),
     request_delay_seconds: carry("request_delay_seconds", 1),
     page_delay_seconds: carry("page_delay_seconds", 2),
   };

@@ -43,7 +43,7 @@ def main() -> int:
         try:
             report = scraper.crawl_listings(
                 keyword, float(settings["request_delay_seconds"]), float(settings["request_jitter_seconds"]),
-                temp, int(settings["max_tenders_per_keyword"]) or None,
+                temp, int(settings["max_tenders_per_keyword"]) if settings["max_tenders_per_keyword"] else None,
             )
         except RuntimeError as exc:
             message = str(exc)
@@ -86,7 +86,7 @@ def main() -> int:
         "category": "latest", "keywords": keywords,
         "keyword_filter_method": "Bihar portal native UI input + client-side More control (one run per configured keyword)",
         "listing_tenders_found": found, "portal_filtered_tenders_found": filtered,
-        "tenders_selected": len(tenders), "processing_limit": int(settings["max_tenders_per_keyword"]),
+        "tenders_selected": len(tenders), "processing_limit": int(settings["max_tenders_per_keyword"]) if settings["max_tenders_per_keyword"] else None,
         "unmatched_ui_tender_ids": [], "keywords_without_results": no_matches, "keywords_failed": failures,
         "tenders": tenders,
         "processing": {"stage": "listing_collection", "complete": not failures},
