@@ -465,17 +465,30 @@ if (process.env.RENDER || process.env.TRUST_PROXY === "1") {
 
 const LOCAL_HOSTS = new Set(["127.0.0.1", "localhost"]);
 const splitList = (value?: string) => (value ?? "").split(",").map((s) => s.trim()).filter(Boolean);
+const CORS_ORIGINS = splitList(process.env.CORS_ORIGINS);
+
+function originHostPattern(rule: string): string | null {
+  if (rule === "*") return "*";
+  if (!rule.includes("://")) return rule;
+  try {
+    return new URL(rule.replace("*.", "wildcard.")).hostname.replace("wildcard.", "*.");
+  } catch {
+    return null;
+  }
+}
+
 const ALLOWED_HOSTS = new Set([
   ...LOCAL_HOSTS,
   ...splitList(process.env.ALLOWED_HOSTS),
+  ...CORS_ORIGINS.map(originHostPattern).filter((host): host is string => Boolean(host)),
   ...(process.env.RENDER_EXTERNAL_HOSTNAME ? [process.env.RENDER_EXTERNAL_HOSTNAME] : []),
   ...(process.env.RENDER ? ["*.onrender.com"] : []),
 ]);
-const CORS_ORIGINS = splitList(process.env.CORS_ORIGINS);
 
 function matchHost(host: string, pattern: string): boolean {
   const h = host.toLowerCase();
   const p = pattern.toLowerCase();
+  if (p === "*") return true;
   if (p.startsWith("*.")) return h === p.slice(2) || h.endsWith(p.slice(1));
   return h === p;
 }
