@@ -544,7 +544,8 @@ app.use((req, _res, next) => {
   next();
 });
 
-const onboarding = createCompanyOnboarding({ root: ROOT,
+const onboarding = createCompanyOnboarding({
+  root: ROOT,
   busy: () => Object.keys(runningJobs()).length > 0 || Object.keys(runningGailJobs()).length > 0 || Object.keys(runningBiharJobs()).length > 0,
   read: () => readProfile([]), build: buildProfile,
   write: profile => writeJsonSafely(COMPANY_PROFILE, profile),
@@ -756,18 +757,27 @@ app.get("/api/corrigendum/:filename", (req, res) => {
 const GAIL_CONFIG = path.join(ROOT, "gail_config.json");
 const GAIL_MATCH_RESULTS = path.join(ROOT, "gail_eligibility_results.json");
 
-/** TENDERCRAWL_GAIL_ROOT, else gail_config.json's gail_root, else null. */
-function gailRoot(): string | null {
-  const env = process.env.TENDERCRAWL_GAIL_ROOT;
+/** Resolve an external crawler folder: explicit env var, else existing path in config JSON, else bundled fallback. */
+function resolveCrawlerRoot(envVar: string, configPath: string, configKey: string, ...fallbackSegments: string[]): string | null {
+  const env = process.env[envVar];
   if (env) return path.resolve(env);
+  let configured: string | null = null;
   try {
-    const config = JSON.parse(fs.readFileSync(GAIL_CONFIG, "utf8")) as unknown;
-    if (isDict(config) && typeof config.gail_root === "string" && config.gail_root) return path.resolve(config.gail_root);
+    const config = JSON.parse(fs.readFileSync(configPath, "utf8")) as unknown;
+    const raw = isDict(config) ? config[configKey] : null;
+    if (typeof raw === "string" && raw) {
+      configured = path.resolve(raw);
+      if (fs.existsSync(configured)) return configured;
+    }
   } catch {
-    /* missing or invalid gail_config.json: GAIL is simply not configured */
+    /* missing or invalid config JSON: try bundled folder */
   }
-  return null;
+  const bundled = path.join(ROOT, ...fallbackSegments);
+  return fs.existsSync(bundled) ? bundled : configured;
 }
+
+const gailRoot = (): string | null =>
+  resolveCrawlerRoot("TENDERCRAWL_GAIL_ROOT", GAIL_CONFIG, "gail_root", "Gail_crawler", "Gail_crawler2");
 
 const GAIL_PY = (): string | null => {
   const root = gailRoot();
@@ -1097,18 +1107,8 @@ app.get("/api/gail/document/:tenderId/:category/:filename", (req, res) => {
 const BIHAR_CONFIG = path.join(ROOT, "bihar_config.json");
 const BIHAR_MATCH_RESULTS = path.join(ROOT, "bihar_eligibility_results.json");
 
-/** TENDERCRAWL_BIHAR_ROOT, else bihar_config.json's bihar_root, else null. */
-function biharRoot(): string | null {
-  const env = process.env.TENDERCRAWL_BIHAR_ROOT;
-  if (env) return path.resolve(env);
-  try {
-    const config = JSON.parse(fs.readFileSync(BIHAR_CONFIG, "utf8")) as unknown;
-    if (isDict(config) && typeof config.bihar_root === "string" && config.bihar_root) return path.resolve(config.bihar_root);
-  } catch {
-    /* missing or invalid bihar_config.json: Bihar is simply not configured */
-  }
-  return null;
-}
+const biharRoot = (): string | null =>
+  resolveCrawlerRoot("TENDERCRAWL_BIHAR_ROOT", BIHAR_CONFIG, "bihar_root", "BiharTenderCrawler");
 
 const BIHAR_PY = (): string | null => {
   const root = biharRoot();
