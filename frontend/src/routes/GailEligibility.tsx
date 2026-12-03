@@ -1,7 +1,7 @@
 import { ArrowUpRight, ClipboardList, Download, FileSearch, ListChecks, Quote, ScanSearch, ShieldCheck } from "lucide-react";
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { useGailEligibility, useGailStatus, useReloadGailWhenJobsFinish, type GailCorrigendum, type GailExtras, type MatchResult } from "../api/client";
+import { apiUrl, useGailEligibility, useGailStatus, useReloadGailWhenJobsFinish, type GailCorrigendum, type GailExtras, type MatchResult } from "../api/client";
 import { Card } from "../components/Card";
 import { Chip, RecommendationChip, StageChip } from "../components/Chip";
 import { filterByStage, StageFilter, type StageFilterValue } from "../components/StageFilter";
@@ -221,7 +221,7 @@ export default function GailEligibility() {
                   </button>
                 )}
                 {data.exists && (
-                  <a href="/api/gail/eligibility/download" className="pill-secondary" download="gail_eligibility_results.json">
+                  <a href={apiUrl("/api/gail/eligibility/download")} className="pill-secondary" download="gail_eligibility_results.json">
                     <Download size={14} /> Download JSON
                   </a>
                 )}

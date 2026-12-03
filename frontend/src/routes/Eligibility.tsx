@@ -1,7 +1,7 @@
 import { AlertTriangle, ArrowUpRight, ClipboardList, Download, FileSearch, Info, ListChecks, Quote, ScanSearch, ShieldCheck } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { useEligibility, type DeepAnalysis, type ExemptionBeneficiary, type ExemptionScope, type MatchResult, type PrequalStage, type Requirement } from "../api/client";
+import { apiUrl, useEligibility, type DeepAnalysis, type ExemptionBeneficiary, type ExemptionScope, type MatchResult, type PrequalStage, type Requirement } from "../api/client";
 import { Card } from "../components/Card";
 import { Chip, RecommendationChip, requirementTone, StageChip } from "../components/Chip";
 import { filterByStage, StageFilter, type StageFilterValue } from "../components/StageFilter";
@@ -102,7 +102,7 @@ export default function Eligibility() {
                   </button>
                 )}
                 {data.exists && (
-                  <a href="/api/eligibility/download" className="pill-secondary" download="eligibility_results.json">
+                  <a href={apiUrl("/api/eligibility/download")} className="pill-secondary" download="eligibility_results.json">
                     <Download size={14} /> Download matching report (JSON)
                   </a>
                 )}
@@ -633,7 +633,7 @@ function BidParametersCard({ row }: { row: MatchResult }) {
                       )}
                     </div>
                     {entry.filename ? (
-                      <a href={`/api/corrigendum/${encodeURIComponent(entry.filename)}`} target="_blank" rel="noopener noreferrer" className="pill-secondary pill-sm">
+                      <a href={apiUrl(`/api/corrigendum/${encodeURIComponent(entry.filename)}`)} target="_blank" rel="noopener noreferrer" className="pill-secondary pill-sm">
                         Open PDF <ArrowUpRight size={12} />
                       </a>
                     ) : (

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ApiError, useProfile, useSaveProfile } from "../api/client";
+import { ApiError, apiUrl, useProfile, useSaveProfile } from "../api/client";
 import { Card } from "../components/Card";
 import { Callout, PageHeader, Warnings } from "../components/Feedback";
 import sectorFields from "../config/sectorFields.json";
@@ -27,7 +27,7 @@ const specs = sectorFields as Record<string, {
 const names: Record<string, string> = { legal_name: "Company name *", description: "Description / core offerings *", amount_raw: "Amount as stated", owner: "Company owning this record", holder: "Credential holder", financial_year: "Financial year (e.g. 2024-25)", scale: "Scale (e.g. lakh; blank = units)", stated_business_years: "Explicit business experience in years", employee_count: "Total employees (not EPF-covered count)", domain_experience: "Domain experience / existing notes", epf_esi_references: "EPF / ESI references" };
 const choices: Record<string, string[]> = { entity_type: ["Private limited", "Public limited", "LLP", "Partnership", "Proprietorship", "Trust / Society / NGO", "Government entity", "Other"], category: ["Micro", "Small", "Medium"], kind: ["turnover", "net_worth", "working_capital", "financial_capacity", "solvency", "credit_facility"] };
 async function api(url: string, body?: unknown) {
-    const response = await fetch(url, body instanceof FormData ? { method: "POST", body } : body ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : undefined);
+    const response = await fetch(apiUrl(url), body instanceof FormData ? { method: "POST", body } : body ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : undefined);
     const data = await response.json();
     if (!response.ok)
         throw new Error(data.error || "Request failed.");

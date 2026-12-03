@@ -1,7 +1,7 @@
 import { ArrowUpRight, ClipboardList, Download, FileSearch, ListChecks, ScanSearch, ShieldCheck } from "lucide-react";
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { useBiharEligibility, useBiharStatus, useReloadBiharWhenJobsFinish, type BiharExtras, type MatchResult } from "../api/client";
+import { apiUrl, useBiharEligibility, useBiharStatus, useReloadBiharWhenJobsFinish, type BiharExtras, type MatchResult } from "../api/client";
 import { Card } from "../components/Card";
 import { Chip, RecommendationChip, StageChip } from "../components/Chip";
 import { filterByStage, StageFilter, type StageFilterValue } from "../components/StageFilter";
@@ -140,7 +140,7 @@ export default function BiharEligibility() {
               <div className="flex flex-wrap items-center gap-2">
                 <BiharRunButton job="bihar_matcher" label="Run Bihar matching" variant="primary" leading={ScanSearch} />
                 {data.exists && (
-                  <a href="/api/bihar/eligibility/download" className="pill-secondary" download="bihar_eligibility_results.json">
+                  <a href={apiUrl("/api/bihar/eligibility/download")} className="pill-secondary" download="bihar_eligibility_results.json">
                     <Download size={14} /> Download JSON
                   </a>
                 )}

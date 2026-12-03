@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: tenderfilter-backend
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: standard
+    healthCheckPath: /api/status
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: TENDERCRAWL_MODE
+        value: live
+      - key: CORS_ORIGINS
+        value: https://*.vercel.app
+      - key: OPENAI_API_KEY
+        sync: false

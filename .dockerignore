@@ -1,0 +1,14 @@
+.git
+.venv
+.local
+__pycache__
+*.py[cod]
+.DS_Store
+dashboard_logs
+downloaded_pdfs
+frontend/node_modules
+frontend/dist
+.env
+BiharTenderCrawler/Testing
+Gail_crawler/Gail_crawler2/output
+.cache

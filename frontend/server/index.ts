@@ -31,7 +31,7 @@ const COMPANY_PROFILE = path.join(ROOT, "company_profile.json");
 const LOGS = path.join(ROOT, "dashboard_logs");
 const PDF_DIR = path.join(ROOT, "downloaded_pdfs");
 const DIST = path.resolve(__dirname, "../dist");
-const HOST = "127.0.0.1";
+const HOST = process.env.HOST || (process.env.RENDER ? "0.0.0.0" : "127.0.0.1");
 const PORT = Number(process.env.PORT || 8787);
 const SERVE_STATIC = process.argv.includes("--static");
 
@@ -459,23 +459,76 @@ function buildConfig(body: Dict): Dict {
 
 const app = express();
 app.disable("x-powered-by");
+if (process.env.RENDER || process.env.TRUST_PROXY === "1") {
+  app.set("trust proxy", 1);
+}
 
 const LOCAL_HOSTS = new Set(["127.0.0.1", "localhost"]);
-// Reject DNS-rebinding hosts and cross-site writes (e.g. a web page POSTing to /api/run).
+const splitList = (value?: string) => (value ?? "").split(",").map((s) => s.trim()).filter(Boolean);
+const ALLOWED_HOSTS = new Set([
+  ...LOCAL_HOSTS,
+  ...splitList(process.env.ALLOWED_HOSTS),
+  ...(process.env.RENDER_EXTERNAL_HOSTNAME ? [process.env.RENDER_EXTERNAL_HOSTNAME] : []),
+  ...(process.env.RENDER ? ["*.onrender.com"] : []),
+]);
+const CORS_ORIGINS = splitList(process.env.CORS_ORIGINS);
+
+function matchHost(host: string, pattern: string): boolean {
+  const h = host.toLowerCase();
+  const p = pattern.toLowerCase();
+  if (p.startsWith("*.")) return h === p.slice(2) || h.endsWith(p.slice(1));
+  return h === p;
+}
+
+function isAllowedHost(hostname: string): boolean {
+  for (const pattern of ALLOWED_HOSTS) {
+    if (matchHost(hostname, pattern)) return true;
+  }
+  return false;
+}
+
+function isAllowedOrigin(origin: string): boolean {
+  try {
+    const parsed = new URL(origin);
+    if (LOCAL_HOSTS.has(parsed.hostname)) return true;
+    if (process.env.RENDER_EXTERNAL_HOSTNAME && parsed.hostname === process.env.RENDER_EXTERNAL_HOSTNAME) return true;
+    for (const rule of CORS_ORIGINS) {
+      if (rule === "*") return true;
+      if (rule.includes("://")) {
+        const ruleUrl = new URL(rule.replace("*.", "wildcard."));
+        if (parsed.protocol === ruleUrl.protocol && matchHost(parsed.hostname, ruleUrl.hostname.replace("wildcard.", "*."))) {
+          if (!ruleUrl.port || parsed.port === ruleUrl.port) return true;
+        }
+      } else if (matchHost(parsed.hostname, rule)) {
+        return true;
+      }
+    }
+  } catch {
+    return false;
+  }
+  return false;
+}
+
+// Reject DNS-rebinding hosts and cross-site writes, while allowing configured Render/Vercel hosts and CORS origins.
 app.use((req: Request, res: Response, next: NextFunction) => {
-  if (!LOCAL_HOSTS.has(req.hostname)) {
+  if (!isAllowedHost(req.hostname)) {
     res.status(403).json({ error: "Forbidden host." });
     return;
   }
   const origin = req.get("origin");
-  if (origin && req.method !== "GET" && req.method !== "HEAD") {
-    let hostname = "";
-    try {
-      hostname = new URL(origin).hostname;
-    } catch {
-      /* invalid origin */
+  if (origin) {
+    const allowed = isAllowedOrigin(origin);
+    if (allowed) {
+      res.setHeader("Access-Control-Allow-Origin", CORS_ORIGINS.includes("*") ? "*" : origin);
+      res.setHeader("Vary", "Origin");
+      res.setHeader("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS");
+      res.setHeader("Access-Control-Allow-Headers", "Content-Type, Accept");
     }
-    if (!LOCAL_HOSTS.has(hostname)) {
+    if (req.method === "OPTIONS") {
+      res.status(allowed ? 204 : 403).end();
+      return;
+    }
+    if (req.method !== "GET" && req.method !== "HEAD" && !allowed) {
       res.status(403).json({ error: "Forbidden origin." });
       return;
     }

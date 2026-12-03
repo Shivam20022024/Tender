@@ -327,6 +327,11 @@ export interface LogData {
 
 // ------------------------------------------------------------ transport
 
+const API_BASE = (import.meta.env.VITE_API_URL ?? "").replace(/\/+$/, "");
+
+export const apiUrl = (path: string) =>
+  API_BASE && path.startsWith("/") ? `${API_BASE}${path}` : path;
+
 export class ApiError extends Error {
   constructor(
     message: string,
@@ -340,7 +345,7 @@ export class ApiError extends Error {
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   let response: Response;
   try {
-    response = await fetch(path, {
+    response = await fetch(apiUrl(path), {
       ...init,
       headers: {
         Accept: "application/json",
@@ -349,7 +354,12 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
       },
     });
   } catch {
-    throw new ApiError("Could not reach the TenderCrawl bridge on 127.0.0.1:8787.", 0);
+    throw new ApiError(
+      API_BASE
+        ? `Could not reach the TenderCrawl backend at ${API_BASE}.`
+        : "Could not reach the TenderCrawl bridge on 127.0.0.1:8787.",
+      0,
+    );
   }
   let body: unknown = null;
   try {
@@ -447,7 +457,7 @@ export function useSaveConfig() {
   });
 }
 
-export const pdfUrl = (filename: string) => `/api/pdf/${encodeURIComponent(filename)}`;
+export const pdfUrl = (filename: string) => apiUrl(`/api/pdf/${encodeURIComponent(filename)}`);
 
 // ------------------------------------------------------------ GAIL (additive)
 
@@ -603,7 +613,7 @@ export function useReloadGailWhenJobsFinish() {
 }
 
 export const gailDocumentUrl = (tenderId: string, category: string, filename: string) =>
-  `/api/gail/document/${encodeURIComponent(tenderId)}/${category}/${encodeURIComponent(filename)}`;
+  apiUrl(`/api/gail/document/${encodeURIComponent(tenderId)}/${category}/${encodeURIComponent(filename)}`);
 
 // ------------------------------------------------------------ Bihar (additive)
 
