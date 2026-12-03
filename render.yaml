@@ -3,7 +3,7 @@ services:
     name: tenderfilter-backend
     runtime: docker
     dockerfilePath: ./Dockerfile
-    plan: standard
+    plan: free
     healthCheckPath: /api/status
     envVars:
       - key: HOST
