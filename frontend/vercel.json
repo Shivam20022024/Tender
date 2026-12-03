@@ -3,7 +3,7 @@
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://tender-9941.onrender.com/api/:path*"
+      "destination": "https://tender-1-i35t.onrender.com/api/:path*"
     },
     {
       "source": "/(.*)",
