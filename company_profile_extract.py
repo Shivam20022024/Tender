@@ -107,8 +107,8 @@ def call_provider(documents):
     from openai import OpenAI
     env_path=Path(os.environ.get('COMPANY_ENV_FILE',Path(__file__).parent/'.env'))
     values=dotenv_values(env_path,interpolate=False) if env_path.is_file() else {}
-    key=values.get('OPENAI_API_KEY')
-    if not key or not key.strip(): raise ValueError('OpenAI configuration is unavailable. Manual onboarding remains available.')
+    key=(values.get('OPENAI_API_KEY') or os.environ.get('OPENAI_API_KEY') or '').strip()
+    if not key: raise ValueError('OpenAI configuration is unavailable. Manual onboarding remains available.')
     model=os.environ.get('COMPANY_MODEL','gpt-4.1-mini-2025-04-14')
     api=OpenAI(api_key=key,base_url='https://api.openai.com/v1',timeout=90,max_retries=0)
     started=time.perf_counter()
